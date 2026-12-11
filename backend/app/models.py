@@ -195,6 +195,23 @@ class AuditLog(Base):
     job: Mapped["DiscoveryJob | None"] = relationship(back_populates="audit_logs")
 
 
+class Suggestion(Base):
+    __tablename__ = "suggestions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    repository_url: Mapped[str] = mapped_column(String(500), index=True)
+    repository_full_name: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    status: Mapped[str] = mapped_column(String(30), index=True)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    application_id: Mapped[int | None] = mapped_column(
+        ForeignKey("applications.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+    application: Mapped["Application | None"] = relationship()
+
+
 class DiscoveryJob(Base):
     __tablename__ = "discovery_jobs"
 

@@ -114,7 +114,26 @@ class GitHubClient:
             "url": payload.get("html_url"),
             "published_at": _parse_date(payload.get("published_at")),
             "notes": (payload.get("body") or "")[:4000] or None,
+            "assets": [
+                asset.get("name") for asset in (payload.get("assets") or []) if asset.get("name")
+            ],
         }
 
     async def get_repository(self, owner: str, name: str) -> dict[str, Any] | None:
         return await self._get(f"/repos/{owner}/{name}")
+
+    async def get_readme_text(self, owner: str, name: str) -> str | None:
+        """Return the repository README as plain text, when available."""
+        payload = await self._get(f"/repos/{owner}/{name}/readme")
+        if not payload:
+            return None
+        content = payload.get("content")
+        if not content:
+            return None
+        try:
+            import base64
+
+            raw = base64.b64decode(content).decode("utf-8", "ignore")
+        except (ValueError, TypeError):
+            return None
+        return raw[:20000]

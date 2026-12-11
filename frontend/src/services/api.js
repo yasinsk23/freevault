@@ -103,6 +103,10 @@ export function getReleases(slug, signal) {
   return request(`/api/apps/${encodeURIComponent(slug)}/releases`, { signal });
 }
 
+export function suggestApp(payload) {
+  return request("/api/suggestions", { method: "POST", body: payload });
+}
+
 // Administrative operations. The token is supplied by the admin console and
 // is never bundled into the frontend or stored anywhere except sessionStorage.
 export function adminGetStats(token, signal) {

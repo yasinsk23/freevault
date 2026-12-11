@@ -116,6 +116,27 @@ class HealthResponse(BaseModel):
     timestamp: datetime
 
 
+class SuggestionRequest(BaseModel):
+    repository: str = Field(
+        min_length=3,
+        max_length=500,
+        description="GitHub repository URL or owner/repo.",
+    )
+    note: str | None = Field(default=None, max_length=500)
+
+
+class SuggestionOut(BaseModel):
+    status: str
+    repository_url: str
+    repository_full_name: str | None = None
+    name: str | None = None
+    slug: str | None = None
+    url: str | None = None
+    reason: str
+    stars: int | None = None
+    license: str | None = None
+
+
 class DiscoveryRequest(BaseModel):
     queries: list[str] | None = Field(
         default=None,

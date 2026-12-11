@@ -3732,6 +3732,79 @@ ol {
   font-size: 0.8rem;
 }
 
+.suggestion-result {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(30, 22, 25, 0.6);
+}
+
+.suggestion-result--ok {
+  border-color: rgba(134, 239, 172, 0.35);
+}
+
+.suggestion-result--ok .suggestion-result__head > svg {
+  color: #4ade80;
+}
+
+.suggestion-result--info {
+  border-color: rgba(224, 74, 112, 0.35);
+}
+
+.suggestion-result--info .suggestion-result__head > svg {
+  color: var(--accent);
+}
+
+.suggestion-result--warn {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.suggestion-result--warn .suggestion-result__head > svg {
+  color: #fbbf24;
+}
+
+.suggestion-result__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.suggestion-result__head > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.suggestion-result h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.suggestion-result__repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.suggestion-result > p {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.suggestion-result__meta {
+  color: var(--text-muted) !important;
+  font-size: 0.76rem !important;
+}
+
+.suggestion-result .button {
+  margin-top: 14px;
+}
+
 .contact-aside {
   display: flex;
   flex-direction: column;

@@ -15,6 +15,7 @@ import Home from "./pages/Home";
 import { Privacy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import Recent from "./pages/Recent";
+import Suggest from "./pages/Suggest";
 
 export default function App() {
   const location = useLocation();
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/categories" element={<Categories />} />
           <Route path="/alternatives" element={<Alternatives />} />
           <Route path="/recent" element={<Recent />} />
+          <Route path="/suggest" element={<Suggest />} />
           <Route path="/apps/:slug" element={<AppDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

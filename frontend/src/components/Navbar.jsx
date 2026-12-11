@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: "/categories", label: "Categories" },
   { to: "/alternatives", label: "Alternatives" },
   { to: "/recent", label: "Recently added" },
+  { to: "/suggest", label: "Suggest an app" },
   { to: "/about", label: "About" },
 ];
 

@@ -29,6 +29,7 @@ export default function Footer() {
             <Link to="/categories">Categories</Link>
             <Link to="/alternatives">Paid app alternatives</Link>
             <Link to="/recent">Recently added</Link>
+            <Link to="/suggest">Suggest an app</Link>
           </div>
           <div>
             <h2>FreeVault</h2>

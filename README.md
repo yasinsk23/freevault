@@ -16,6 +16,7 @@ The MVP ships with 32 curated applications across 8 categories, a full discovery
 - **Deterministic verification.** A license allowlist and repository-evidence policy decide what can be published. AI is never part of an approval decision, and uncertain projects stay unpublished.
 - **Beginner-first detail pages.** Plain-language summaries, features, limitations, install notes, license explanations, release history, and official links.
 - **Discovery with quarantine.** GitHub discovery normalizes license identifiers, checks repository evidence, detects duplicates, and records every decision in an audit log.
+- **Public suggestions.** Anyone can submit a GitHub repository at `/suggest`; eligible projects are verified and published immediately, and declined submissions show the exact reason.
 - **Monitoring that does not overclaim.** Release refreshes, project-health classification, and official-link checks run in the background. Link-check failures are recorded but never erase official URLs.
 - **Protected operations.** Administrative endpoints require a bearer token; the token is entered at runtime and never bundled into the frontend.
 - **Accessible dark design.** Near-black surfaces, burgundy accents, keyboard-visible focus states, reduced-motion support, and responsive layouts from 320 px up.
@@ -204,6 +205,12 @@ Publication is governed by deterministic code in `backend/app/services/verificat
 
 Duplicate detection prevents the same repository or normalized name from being published twice. Quarantined items are visible only in the admin console.
 
+### Public suggestions
+
+The `/suggest` page accepts `owner/repo` or a full github.com URL without an account. The server fetches public GitHub metadata plus the README and latest release assets, then applies the same policy with two extra gates: **at least 200 stars** and **activity within the last 12 months**. Eligible repositories are published immediately; everything else is recorded with a plain-language reason. Submissions are limited to five per hour per IP address. Persist any additions you want to keep by adding them to `backend/app/seed_data.py`, because free Render instances reset their SQLite database on restart.
+
+Set `GITHUB_TOKEN` in production to raise the GitHub API limit for suggestions (60 to 5,000 requests per hour).
+
 ---
 
 ## Scheduled jobs
@@ -222,7 +229,7 @@ Scheduled work is best-effort. Failures are logged and do not interrupt the API.
 
 ## API overview
 
-Public routes are read-only and only expose published applications.
+Public catalog routes are read-only and only expose published applications. The only public write endpoint is suggestion submission.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -241,6 +248,7 @@ Public routes are read-only and only expose published applications.
 | `GET` | `/api/licenses` | License catalog and policy notes |
 | `GET` | `/api/platforms` | Supported platforms |
 | `GET` | `/api/filters` | All filter options for the catalog UI |
+| `POST` | `/api/suggestions` | Submit a GitHub repository for automatic verification and publishing |
 
 Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type`, `health`, `sort`, `page`, `page_size`.
 
@@ -248,7 +256,7 @@ Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type
 
 ## Tests
 
-Backend (26 tests):
+Backend (30 tests):
 
 ```powershell
 cd backend
@@ -278,7 +286,7 @@ npm run build
 ```text
 backend/
   app/
-    routers/          Public catalog + protected admin APIs
+    routers/          Public catalog, suggestions, and protected admin APIs
     services/         Verification, discovery, search, releases, health, link checks
     workers/          APScheduler jobs
     main.py           FastAPI app, security middleware, SPA serving
@@ -289,7 +297,7 @@ backend/
 frontend/
   src/
     components/       Shared UI
-    pages/            Home, Explore, detail, categories, alternatives, recent, admin, legal
+    pages/            Home, Explore, detail, categories, alternatives, recent, suggest, admin, legal
     services/         API client
     test/             Vitest + Testing Library suite
     styles.css        Dark burgundy design system
