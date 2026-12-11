@@ -18,7 +18,7 @@ The MVP ships with 32 curated applications across 8 categories, a full discovery
 - **Discovery with quarantine.** GitHub discovery normalizes license identifiers, checks repository evidence, detects duplicates, and records every decision in an audit log.
 - **Monitoring that does not overclaim.** Release refreshes, project-health classification, and official-link checks run in the background. Link-check failures are recorded but never erase official URLs.
 - **Protected operations.** Administrative endpoints require a bearer token; the token is entered at runtime and never bundled into the frontend.
-- **Accessible dark design.** Near-black surfaces, emerald accents, keyboard-visible focus states, reduced-motion support, and responsive layouts from 320 px up.
+- **Accessible dark design.** Near-black surfaces, burgundy accents, keyboard-visible focus states, reduced-motion support, and responsive layouts from 320 px up.
 
 > Safety rule: FreeVault never downloads or executes project binaries, and no automated system is allowed to publish a project on its own judgment. The eligibility policy is code, not a model.
 
@@ -292,7 +292,7 @@ frontend/
     pages/            Home, Explore, detail, categories, alternatives, recent, admin, legal
     services/         API client
     test/             Vitest + Testing Library suite
-    styles.css        Dark emerald design system
+    styles.css        Dark burgundy design system
   dist/               Production build output (generated)
 .env.example          Safe local defaults
 ```
