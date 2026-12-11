@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: freevault
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:////data/freevault.db
+      - key: ADMIN_API_TOKEN
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+
+    # Free-plan note: /data is part of the ephemeral container filesystem, so
+    # the SQLite catalog is recreated and reseeded after a deploy or restart.
+    # For persistent data, switch the service to the Starter plan and add:
+    #
+    # disk:
+    #   name: freevault-data
+    #   mountPath: /data
+    #   sizeGB: 1

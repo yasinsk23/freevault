@@ -1,0 +1,171 @@
+from __future__ import annotations
+
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class CategorySummary(BaseModel):
+    id: int
+    name: str
+    slug: str
+    icon: str
+    accent: str
+
+
+class CategoryOut(CategorySummary):
+    description: str
+    application_count: int = 0
+
+
+class LicenseSummary(BaseModel):
+    id: int
+    spdx_id: str
+    name: str
+    osi_approved: bool
+    url: str | None = None
+
+
+class LicenseOut(LicenseSummary):
+    policy_notes: str | None = None
+
+
+class PlatformOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+
+
+class ReleaseOut(BaseModel):
+    id: int
+    version: str
+    release_url: str | None
+    published_at: datetime | None
+    fetched_at: datetime
+    notes: str | None = None
+
+
+class AppCard(BaseModel):
+    id: int
+    name: str
+    slug: str
+    short_description: str
+    category: CategorySummary
+    license: LicenseSummary | None
+    platforms: list[str]
+    tags: list[str]
+    software_types: list[str]
+    health_status: str
+    verification_status: str
+    latest_version: str | None
+    release_date: datetime | None
+    stars: int
+    is_featured: bool
+    website_url: str | None
+    download_url: str | None
+    repository_url: str
+    discovered_at: datetime
+    last_checked: datetime | None
+    last_activity: datetime | None
+
+
+class AppDetail(AppCard):
+    description: str
+    features: list[str]
+    limitations: list[str]
+    install_instructions: str | None
+    docs_url: str | None
+    license_evidence: str | None
+    verification_note: str | None
+    forks: int
+    open_issues: int
+    is_archived: bool
+    website_ok: bool | None
+    source: str
+    last_link_check: datetime | None
+    license_checked_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+    releases: list[ReleaseOut] = Field(default_factory=list)
+    similar_apps: list[AppCard] = Field(default_factory=list)
+
+
+class AppList(BaseModel):
+    items: list[AppCard]
+    page: int
+    page_size: int
+    total: int
+    total_pages: int
+
+
+class SearchResults(BaseModel):
+    results: list[AppCard]
+    page: int
+    page_size: int
+    total: int
+    total_pages: int
+    query: str
+
+
+class HealthResponse(BaseModel):
+    status: str
+    service: str
+    version: str
+    database: str
+    catalog: dict[str, int]
+    timestamp: datetime
+
+
+class DiscoveryRequest(BaseModel):
+    queries: list[str] | None = Field(
+        default=None,
+        description="Optional GitHub search queries. FreeVault defaults are used when omitted.",
+        max_length=12,
+    )
+    per_query: int = Field(default=5, ge=1, le=15)
+
+
+class RefreshRequest(BaseModel):
+    slugs: list[str] | None = Field(default=None, max_length=100)
+    limit: int = Field(default=50, ge=1, le=100)
+
+
+class AuditRequest(BaseModel):
+    check_links: bool = True
+    limit: int = Field(default=100, ge=1, le=500)
+
+
+class JobOut(BaseModel):
+    id: int
+    query: str
+    status: str
+    started_at: datetime
+    finished_at: datetime | None
+    repositories_found: int
+    projects_published: int
+    projects_quarantined: int
+    projects_rejected: int
+    error_details: str | None
+
+
+class QuarantineItem(BaseModel):
+    id: int
+    name: str
+    slug: str
+    repository_url: str
+    verification_status: str
+    verification_note: str | None
+    discovered_at: datetime
+
+
+class AdminStats(BaseModel):
+    published: int
+    quarantined: int
+    rejected: int
+    categories: int
+    releases_tracked: int
+    audit_events: int
+    last_discovery: datetime | None
+    last_successful_check: datetime | None
+    stale_applications: int
+    total_catalog: int

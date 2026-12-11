@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34
+SQLAlchemy>=2.0.36
+pydantic-settings>=2.7
+httpx>=0.28
+APScheduler>=3.11,<4
+python-dotenv>=1.0
+
+# Development and test tooling
+pytest>=8.3
+pytest-asyncio>=0.25
+pytest-cov>=6

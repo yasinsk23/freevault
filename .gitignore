@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Node and frontend build output
+node_modules/
+frontend/dist/
+frontend/coverage/
+.vite/
+
+# Logs and local tooling
+*.log
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

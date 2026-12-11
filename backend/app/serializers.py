@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+from .models import Application, Category, License, Release
+
+
+def category_summary(category: Category) -> dict:
+    return {
+        "id": category.id,
+        "name": category.name,
+        "slug": category.slug,
+        "icon": category.icon,
+        "accent": category.accent,
+    }
+
+
+def license_summary(license_obj: License | None) -> dict | None:
+    if license_obj is None:
+        return None
+    return {
+        "id": license_obj.id,
+        "spdx_id": license_obj.spdx_id,
+        "name": license_obj.name,
+        "osi_approved": license_obj.osi_approved,
+        "url": license_obj.url,
+    }
+
+
+def release_out(release: Release) -> dict:
+    return {
+        "id": release.id,
+        "version": release.version,
+        "release_url": release.release_url,
+        "published_at": release.published_at,
+        "fetched_at": release.fetched_at,
+        "notes": release.notes,
+    }
+
+
+def app_card(app: Application) -> dict:
+    return {
+        "id": app.id,
+        "name": app.name,
+        "slug": app.slug,
+        "short_description": app.short_description,
+        "category": category_summary(app.category),
+        "license": license_summary(app.license),
+        "platforms": [platform.name for platform in sorted(app.platforms, key=lambda p: p.sort_order)],
+        "tags": [tag.tag_name for tag in sorted(app.tags, key=lambda tag: tag.tag_name)],
+        "software_types": app.software_types or [],
+        "health_status": app.health_status,
+        "verification_status": app.verification_status,
+        "latest_version": app.latest_version,
+        "release_date": app.release_date,
+        "stars": app.stars,
+        "is_featured": app.is_featured,
+        "website_url": app.website_url,
+        "download_url": app.download_url,
+        "repository_url": app.repository_url,
+        "discovered_at": app.discovered_at,
+        "last_checked": app.last_checked,
+        "last_activity": app.last_activity,
+    }
+
+
+def app_detail(app: Application, similar: list[Application] | None = None) -> dict:
+    data = app_card(app)
+    data.update(
+        {
+            "description": app.description,
+            "features": app.features or [],
+            "limitations": app.limitations or [],
+            "install_instructions": app.install_instructions,
+            "docs_url": app.docs_url,
+            "license_evidence": app.license_evidence,
+            "verification_note": app.verification_note,
+            "forks": app.forks,
+            "open_issues": app.open_issues,
+            "is_archived": app.is_archived,
+            "website_ok": app.website_ok,
+            "source": app.source,
+            "last_link_check": app.last_link_check,
+            "license_checked_at": app.license_checked_at,
+            "created_at": app.created_at,
+            "updated_at": app.updated_at,
+            "releases": [
+                release_out(release)
+                for release in sorted(
+                    app.releases,
+                    key=lambda item: item.published_at or item.fetched_at,
+                    reverse=True,
+                )
+            ],
+            "similar_apps": [app_card(item) for item in (similar or [])],
+        }
+    )
+    return data

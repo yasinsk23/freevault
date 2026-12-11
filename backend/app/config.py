@@ -1,0 +1,56 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = BASE_DIR.parent
+
+
+class Settings(BaseSettings):
+    """Runtime configuration. Secrets must come from environment variables."""
+
+    app_name: str = "FreeVault API"
+    app_version: str = "1.0.0"
+    environment: str = "development"
+    debug: bool = False
+
+    database_url: str = f"sqlite:///{(BASE_DIR / 'freevault.db').as_posix()}"
+    frontend_origin: str = "http://localhost:5173"
+    allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    admin_api_token: str = "freevault-local-admin"
+    github_token: str | None = None
+    github_api_url: str = "https://api.github.com"
+    github_timeout_seconds: float = 20.0
+
+    enable_scheduler: bool = True
+    seed_demo_data: bool = True
+    rate_limit_enabled: bool = True
+
+    model_config = SettingsConfigDict(
+        env_file=(PROJECT_DIR / ".env", BASE_DIR / ".env"),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = {origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()}
+        if self.frontend_origin:
+            origins.add(self.frontend_origin)
+        return sorted(origins)
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.lower() == "production"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
