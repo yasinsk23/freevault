@@ -165,7 +165,7 @@ export default function AppDetail() {
 
   if (!app) return null;
 
-  const accent = app.category?.accent || "#34d399";
+  const accent = app.category?.accent || "#e04a70";
   const latestRelease = app.releases?.[0];
   const website = safeExternalUrl(app.website_url);
   const repository = safeExternalUrl(app.repository_url);

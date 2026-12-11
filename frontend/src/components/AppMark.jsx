@@ -6,7 +6,7 @@ function nameHash(value) {
 }
 
 export default function AppMark({ app, size = "md" }) {
-  const accent = app?.category?.accent || "#34d399";
+  const accent = app?.category?.accent || "#e04a70";
   const hash = nameHash(app?.name || "FreeVault");
   const rotation = (hash % 30) - 15;
   return (

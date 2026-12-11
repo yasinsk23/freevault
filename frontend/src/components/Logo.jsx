@@ -12,11 +12,11 @@ export function LogoMark({ size = 32, className = "" }) {
     >
       <defs>
         <linearGradient id="fv-logo-gradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#69f7c0" />
-          <stop offset="1" stopColor="#16b981" />
+          <stop offset="0" stopColor="#ff9db2" />
+          <stop offset="1" stopColor="#93032e" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="18" fill="#08120e" />
+      <rect width="64" height="64" rx="18" fill="#151515" />
       <rect x="1" y="1" width="62" height="62" rx="17" fill="none" stroke="url(#fv-logo-gradient)" strokeOpacity=".34" />
       <circle cx="32" cy="31" r="16.5" fill="none" stroke="url(#fv-logo-gradient)" strokeWidth="3.2" />
       <circle cx="32" cy="31" r="5.2" fill="url(#fv-logo-gradient)" />

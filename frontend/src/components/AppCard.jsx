@@ -6,7 +6,7 @@ import AppMark from "./AppMark";
 import { HealthBadge, VerificationBadge } from "./StatusBadge";
 
 export default function AppCard({ app, featured = false, compact = false }) {
-  const accent = app.category?.accent || "#34d399";
+  const accent = app.category?.accent || "#e04a70";
   return (
     <article
       className={`app-card ${featured ? "app-card--featured" : ""} ${compact ? "app-card--compact" : ""}`}
