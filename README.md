@@ -216,7 +216,7 @@ Set `GITHUB_TOKEN` in production to raise the GitHub API limit for suggestions (
 
 ### App comments
 
-Every published app page includes a public discussion thread. Visitors can post with an optional display name; the server trims the text, caps it at 1,200 characters, limits links, and allows five posts per IP every ten minutes. The admin console has a **Comments** tab to hide or restore any comment. Hidden comments stay in the database for moderation history and disappear from the public page immediately. Comment IP addresses are stored only as a salted hash.
+Every published app page includes a public discussion thread. Visitors can post with an optional display name; the server trims the text, caps it at 1,200 characters, limits links, and allows five posts per IP every ten minutes. The admin console has a **Comments** tab to hide or restore any comment. Hidden comments stay in the database for moderation history and disappear from the public page immediately. Comment IP addresses are stored only as a salted hash. On free Render, comments reset when the container restarts, so treat them as temporary until the service moves to persistent storage.
 
 ---
 
