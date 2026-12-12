@@ -28,6 +28,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import AppMark from "../components/AppMark";
 import AppCard from "../components/AppCard";
 import CommentSection from "../components/CommentSection";
+import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
 import {
   ErrorState,
   SectionHeader,
@@ -69,6 +70,27 @@ function ExternalButton({ href, children, variant = "secondary", icon: Icon = Ex
       {children}
       <ArrowUpRight size={14} aria-hidden="true" className="button-tail" />
     </a>
+  );
+}
+
+function DownloadAction({ app, onOpenGuide, children, variant = "primary" }) {
+  const url = safeExternalUrl(app.download_url);
+  if (!url) return null;
+
+  if (/github\.com/i.test(url)) {
+    return (
+      <button type="button" className={`button button--${variant}`} onClick={onOpenGuide}>
+        <Download size={16} aria-hidden="true" />
+        {children}
+        <ArrowUpRight size={14} aria-hidden="true" className="button-tail" />
+      </button>
+    );
+  }
+
+  return (
+    <ExternalButton href={url} variant={variant} icon={Download}>
+      {children}
+    </ExternalButton>
   );
 }
 
@@ -119,6 +141,7 @@ export default function AppDetail() {
   const [installOpen, setInstallOpen] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [downloadGuideOpen, setDownloadGuideOpen] = useState(false);
 
   usePageMeta(
     app ? `${app.name} — free and open source` : "Application",
@@ -128,6 +151,7 @@ export default function AppDetail() {
   useEffect(() => {
     setInstallOpen(false);
     setShowLicense(false);
+    setDownloadGuideOpen(false);
   }, [slug]);
 
   const copyLink = async () => {
@@ -215,9 +239,9 @@ export default function AppDetail() {
           </div>
 
           <div className="detail-actions">
-            <ExternalButton href={app.download_url} variant="primary" icon={Download}>
+            <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
               Official download
-            </ExternalButton>
+            </DownloadAction>
             <ExternalButton href={app.website_url} icon={Globe}>
               Visit website
             </ExternalButton>
@@ -351,9 +375,9 @@ export default function AppDetail() {
             <div className="side-card side-card--download">
               <span className="side-eyebrow">Ready to try it?</span>
               <h2>Get {app.name} from the official source.</h2>
-              <ExternalButton href={app.download_url} variant="primary" icon={Download}>
+              <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
                 Download {app.name}
-              </ExternalButton>
+              </DownloadAction>
               {website && (
                 <ExternalButton href={app.website_url} icon={Globe}>
                   Official website
@@ -469,6 +493,10 @@ export default function AppDetail() {
           </aside>
         </div>
       </section>
+
+      {downloadGuideOpen && (
+        <GitHubDownloadGuide app={app} onClose={() => setDownloadGuideOpen(false)} />
+      )}
     </main>
   );
 }

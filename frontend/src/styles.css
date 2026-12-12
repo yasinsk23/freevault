@@ -5085,3 +5085,295 @@ ol {
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+
+/* ============================================================
+   GitHub download guide
+   ============================================================ */
+
+.download-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 6, 7, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+.download-guide {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(700px 320px at 100% 0%, rgba(147, 3, 46, 0.28), transparent 62%),
+    linear-gradient(160deg, #21181b, #171214 70%);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.95);
+}
+
+.download-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.download-guide-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+}
+
+.download-guide-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.download-guide-lede {
+  max-width: 58ch;
+  margin: 9px 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.download-guide-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: rgba(20, 15, 16, 0.7);
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.download-guide-close:hover {
+  border-color: rgba(224, 74, 112, 0.45);
+  color: var(--text);
+}
+
+.download-guide-glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 24px;
+}
+
+.download-guide-glance span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 214, 222, 0.04);
+  color: var(--text-soft);
+  font-size: 0.76rem;
+}
+
+.download-guide-glance svg {
+  color: var(--accent);
+}
+
+.download-guide-glance strong {
+  color: var(--text);
+}
+
+.download-guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.download-guide-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin-top: 1px;
+  border: 1px solid rgba(224, 74, 112, 0.36);
+  border-radius: 50%;
+  background: rgba(147, 3, 46, 0.22);
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.download-guide-steps h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.download-guide-steps p {
+  margin: 5px 0 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.download-guide-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.download-guide-platform {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 214, 222, 0.04);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.download-guide-platform:hover {
+  border-color: rgba(224, 74, 112, 0.4);
+  color: var(--text);
+}
+
+.download-guide-platform.is-active {
+  border-color: rgba(224, 74, 112, 0.66);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.download-guide-platform-panel {
+  margin-top: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 13, 15, 0.6);
+}
+
+.download-guide-platform-panel p {
+  margin: 0;
+  font-size: 0.83rem;
+}
+
+.download-guide-platform-panel p + p {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.download-guide-platform-panel p:first-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--text-soft);
+}
+
+.download-guide-platform-panel svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.download-guide-warning,
+.download-guide-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.download-guide-warning {
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.06);
+  color: var(--text-soft);
+}
+
+.download-guide-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--warning);
+}
+
+.download-guide-warning strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.download-guide-warning p,
+.download-guide-note p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.download-guide-note {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 214, 222, 0.035);
+  color: var(--text-muted);
+}
+
+.download-guide-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.download-guide-note p {
+  margin: 0;
+}
+
+.download-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.download-guide-footnote {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .download-guide-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .download-guide {
+    width: 100%;
+    max-height: 92vh;
+    padding: 22px 18px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+
+  .download-guide-actions .button {
+    flex: 1 1 100%;
+  }
+}

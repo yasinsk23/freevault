@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import AppCard from "../components/AppCard";
+import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
 import SearchBar from "../components/SearchBar";
 import { HealthBadge, VerificationBadge } from "../components/StatusBadge";
 
@@ -65,6 +66,32 @@ describe("StatusBadge", () => {
     );
     expect(screen.getByText("Maintained")).toBeInTheDocument();
     expect(screen.getByText("License checked")).toBeInTheDocument();
+  });
+});
+
+describe("GitHubDownloadGuide", () => {
+  it("explains GitHub assets and switches platform tips", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    const githubApp = {
+      ...APP,
+      download_url: "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+      platforms: ["Windows", "Linux"],
+    };
+
+    render(<GitHubDownloadGuide app={githubApp} onClose={onClose} />);
+
+    expect(screen.getByRole("dialog", { name: /how to download ollama/i })).toBeInTheDocument();
+    expect(screen.getByText(/Do not download/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /open the release page/i }),
+    ).toHaveAttribute("href", githubApp.download_url);
+
+    await user.click(screen.getByRole("tab", { name: "Linux" }));
+    expect(screen.getByText(/AppImage usually runs without installing/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /close download guide/i }));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -15,6 +15,7 @@ The MVP ships with 259 curated applications across 9 categories, a full discover
 - **Curated, not scraped blindly.** 259 real applications, 9 categories, 6 platforms, and 17 licenses are seeded on first start. The larger catalog is built from curated source lists and verified against each project's public GitHub metadata.
 - **Deterministic verification.** A license allowlist and repository-evidence policy decide what can be published. AI is never part of an approval decision, and uncertain projects stay unpublished.
 - **Beginner-first detail pages.** Plain-language summaries, features, limitations, install notes, license explanations, release history, and official links.
+- **GitHub release guide.** When a download opens a GitHub release page, the download button opens a plain-English walkthrough of Releases, Assets, platform-specific file types, and the difference between app files and source code.
 - **Discovery with quarantine.** GitHub discovery normalizes license identifiers, checks repository evidence, detects duplicates, and records every decision in an audit log.
 - **Public suggestions.** Anyone can submit a GitHub repository at `/suggest`; eligible projects are verified and published immediately, and declined submissions show the exact reason.
 - **App discussions.** Each published app has a public, rate-limited comment thread. Comments are moderated from the admin console and hidden rather than deleted, preserving the audit trail.
