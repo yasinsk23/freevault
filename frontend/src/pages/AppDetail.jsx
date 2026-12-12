@@ -278,37 +278,6 @@ export default function AppDetail() {
               </div>
             </section>
 
-            <section className="detail-section detail-columns" aria-label="Features and limitations">
-              <div className="feature-panel feature-panel--good">
-                <h2>
-                  <span className="panel-icon panel-icon--good"><Check size={16} /></span>
-                  What it does well
-                </h2>
-                <ul className="check-list">
-                  {(app.features || []).map((feature) => (
-                    <li key={feature}>
-                      <Check size={14} aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="feature-panel feature-panel--caution">
-                <h2>
-                  <span className="panel-icon panel-icon--caution"><AlertTriangle size={15} /></span>
-                  Honest limitations
-                </h2>
-                <ul className="check-list check-list--caution">
-                  {(app.limitations || []).map((limitation) => (
-                    <li key={limitation}>
-                      <AlertTriangle size={13} aria-hidden="true" />
-                      {limitation}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
             <section className="detail-section" aria-labelledby="install-heading">
               <button
                 type="button"
@@ -339,6 +308,37 @@ export default function AppDetail() {
                   </div>
                 </div>
               )}
+            </section>
+
+            <section className="detail-section detail-columns" aria-label="Features and limitations">
+              <div className="feature-panel feature-panel--good">
+                <h2>
+                  <span className="panel-icon panel-icon--good"><Check size={16} /></span>
+                  What it does well
+                </h2>
+                <ul className="check-list">
+                  {(app.features || []).map((feature) => (
+                    <li key={feature}>
+                      <Check size={14} aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="feature-panel feature-panel--caution">
+                <h2>
+                  <span className="panel-icon panel-icon--caution"><AlertTriangle size={15} /></span>
+                  Honest limitations
+                </h2>
+                <ul className="check-list check-list--caution">
+                  {(app.limitations || []).map((limitation) => (
+                    <li key={limitation}>
+                      <AlertTriangle size={13} aria-hidden="true" />
+                      {limitation}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
 
             <section className="detail-section" aria-labelledby="releases-heading">
