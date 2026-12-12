@@ -137,6 +137,29 @@ class SuggestionOut(BaseModel):
     license: str | None = None
 
 
+class CommentCreate(BaseModel):
+    author: str | None = Field(default=None, max_length=60)
+    body: str = Field(min_length=2, max_length=1200)
+
+
+class CommentOut(BaseModel):
+    id: int
+    author: str
+    body: str
+    created_at: datetime
+
+
+class CommentAdminOut(CommentOut):
+    application_id: int
+    application_name: str | None = None
+    application_slug: str | None = None
+    is_hidden: bool
+
+
+class CommentModeration(BaseModel):
+    hidden: bool = True
+
+
 class DiscoveryRequest(BaseModel):
     queries: list[str] | None = Field(
         default=None,

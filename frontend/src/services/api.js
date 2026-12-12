@@ -107,6 +107,17 @@ export function suggestApp(payload) {
   return request("/api/suggestions", { method: "POST", body: payload });
 }
 
+export function getComments(slug, signal) {
+  return request(`/api/apps/${encodeURIComponent(slug)}/comments`, { signal });
+}
+
+export function postComment(slug, payload) {
+  return request(`/api/apps/${encodeURIComponent(slug)}/comments`, {
+    method: "POST",
+    body: payload,
+  });
+}
+
 // Administrative operations. The token is supplied by the admin console and
 // is never bundled into the frontend or stored anywhere except sessionStorage.
 export function adminGetStats(token, signal) {
@@ -135,4 +146,19 @@ export function adminRefreshReleases(token, payload) {
 
 export function adminAudit(token, payload) {
   return request("/api/admin/audit", { method: "POST", token, body: payload });
+}
+
+export function adminGetComments(token, signal, visibility = "all", limit = 100) {
+  return request(
+    `/api/admin/comments?visibility=${visibility}&limit=${limit}`,
+    { token, signal },
+  );
+}
+
+export function adminModerateComment(token, commentId, hidden) {
+  return request(`/api/admin/comments/${commentId}/moderate`, {
+    method: "POST",
+    token,
+    body: { hidden },
+  });
 }

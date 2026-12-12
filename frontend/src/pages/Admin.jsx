@@ -10,6 +10,7 @@ import {
   Loader2,
   LockKeyhole,
   LogOut,
+  MessageCircle,
   Play,
   RefreshCw,
   ScanSearch,
@@ -24,9 +25,11 @@ import {
   adminAudit,
   adminDiscover,
   adminGetAuditLogs,
+  adminGetComments,
   adminGetJobs,
   adminGetQuarantine,
   adminGetStats,
+  adminModerateComment,
   adminRefreshReleases,
 } from "../services/api";
 import { formatDate, formatRelativeDate, pluralize } from "../utils";
@@ -36,6 +39,7 @@ const EMPTY_DATA = {
   jobs: [],
   quarantine: [],
   logs: [],
+  comments: [],
 };
 
 function formatDuration(startedAt, finishedAt) {
@@ -123,13 +127,14 @@ export default function Admin() {
       setLoading(true);
       setError(null);
       try {
-        const [stats, jobs, quarantine, logs] = await Promise.all([
+        const [stats, jobs, quarantine, logs, comments] = await Promise.all([
           adminGetStats(activeToken),
           adminGetJobs(activeToken, undefined, 20),
           adminGetQuarantine(activeToken, undefined, "all"),
           adminGetAuditLogs(activeToken, undefined, 40),
+          adminGetComments(activeToken, undefined, "all", 100),
         ]);
-        setData({ stats, jobs, quarantine, logs });
+        setData({ stats, jobs, quarantine, logs, comments });
       } catch (requestError) {
         if (requestError.status === 401) {
           clearToken();
@@ -156,13 +161,14 @@ export default function Admin() {
       await adminGetStats(candidate);
       saveToken(candidate);
       setLoading(true);
-      const [stats, jobs, quarantine, logs] = await Promise.all([
+      const [stats, jobs, quarantine, logs, comments] = await Promise.all([
         adminGetStats(candidate),
         adminGetJobs(candidate, undefined, 20),
         adminGetQuarantine(candidate, undefined, "all"),
         adminGetAuditLogs(candidate, undefined, 40),
+        adminGetComments(candidate, undefined, "all", 100),
       ]);
-      setData({ stats, jobs, quarantine, logs });
+      setData({ stats, jobs, quarantine, logs, comments });
     } catch (requestError) {
       setLoginError(
         requestError.status === 401
@@ -182,6 +188,20 @@ export default function Admin() {
     try {
       const result = await operation(token, payload);
       setActionResult({ key, result });
+      await loadAll(token);
+    } catch (requestError) {
+      if (requestError.status === 401) clearToken();
+      setError(requestError);
+    } finally {
+      setAction(null);
+    }
+  };
+
+  const handleModerate = async (commentId, hidden) => {
+    setAction(`comment-${commentId}`);
+    setError(null);
+    try {
+      await adminModerateComment(token, commentId, hidden);
       await loadAll(token);
     } catch (requestError) {
       if (requestError.status === 401) clearToken();
@@ -320,6 +340,7 @@ export default function Admin() {
           <div className="admin-tabs" role="tablist" aria-label="Admin data views">
             {[
               ["quarantine", `Quarantine (${quarantined.length})`],
+              ["comments", `Comments (${data.comments.length})`],
               ["jobs", `Discovery jobs (${data.jobs.length})`],
               ["audit", `Audit log (${data.logs.length})`],
             ].map(([key, label]) => (
@@ -364,6 +385,62 @@ export default function Admin() {
                         <td><AdminStatusBadge status={item.verification_status} /></td>
                         <td className="admin-reason">{item.verification_note || "No note recorded."}</td>
                         <td>{formatRelativeDate(item.discovered_at)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+
+          {tab === "comments" && (
+            <div className="admin-table-wrap" role="tabpanel">
+              {loading && <Spinner label="Loading comments" />}
+              {!loading && data.comments.length === 0 && (
+                <p className="admin-empty">No comments have been posted yet.</p>
+              )}
+              {!loading && data.comments.length > 0 && (
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Comment</th>
+                      <th>Application</th>
+                      <th>Posted</th>
+                      <th>Visibility</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.comments.map((comment) => (
+                      <tr key={comment.id}>
+                        <td className="admin-comment-cell">
+                          <strong>{comment.author}</strong>
+                          <p>{comment.body}</p>
+                        </td>
+                        <td>
+                          <a href={`/apps/${comment.application_slug}`} className="admin-repo-link">
+                            {comment.application_name || `#${comment.application_id}`}
+                          </a>
+                        </td>
+                        <td>{formatRelativeDate(comment.created_at)}</td>
+                        <td>{comment.is_hidden ? "Hidden" : "Public"}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="button button--ghost button--small"
+                            disabled={Boolean(action)}
+                            onClick={() => handleModerate(comment.id, !comment.is_hidden)}
+                          >
+                            {action === `comment-${comment.id}` ? (
+                              <Loader2 size={14} className="spin" />
+                            ) : comment.is_hidden ? (
+                              <MessageCircle size={14} />
+                            ) : (
+                              <ShieldAlert size={14} />
+                            )}
+                            {comment.is_hidden ? "Restore" : "Hide"}
+                          </button>
+                        </td>
                       </tr>
                     ))}
                   </tbody>

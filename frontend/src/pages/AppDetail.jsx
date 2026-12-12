@@ -27,6 +27,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import AppMark from "../components/AppMark";
 import AppCard from "../components/AppCard";
+import CommentSection from "../components/CommentSection";
 import {
   ErrorState,
   SectionHeader,
@@ -325,6 +326,8 @@ export default function AppDetail() {
               />
               <ReleaseTimeline releases={app.releases} />
             </section>
+
+            <CommentSection slug={app.slug} appName={app.name} />
 
             {hasAlternatives && (
               <section className="detail-section" aria-labelledby="alternatives-heading">

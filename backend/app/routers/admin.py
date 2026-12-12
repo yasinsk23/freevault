@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..dependencies import require_admin
-from ..models import Application, AuditLog, Category, DiscoveryJob, Release
+from ..models import Application, AuditLog, Category, Comment, DiscoveryJob, Release
 from ..schemas import (
     AdminStats,
     AuditRequest,
+    CommentModeration,
     DiscoveryRequest,
     JobOut,
     QuarantineItem,
@@ -196,3 +197,44 @@ def audit_logs(
         }
         for log in logs
     ]
+
+
+@router.get("/comments")
+def list_comments(
+    visibility: str = Query(default="all", pattern="^(all|visible|hidden)$"),
+    limit: int = Query(default=100, ge=1, le=200),
+    db: Session = Depends(get_db),
+):
+    query = select(Comment).order_by(Comment.created_at.desc()).limit(limit)
+    if visibility == "visible":
+        query = query.where(Comment.is_hidden.is_(False))
+    elif visibility == "hidden":
+        query = query.where(Comment.is_hidden.is_(True))
+    comments = db.scalars(query).all()
+    return [
+        {
+            "id": comment.id,
+            "application_id": comment.application_id,
+            "application_name": comment.application.name if comment.application else None,
+            "application_slug": comment.application.slug if comment.application else None,
+            "author": comment.author_name,
+            "body": comment.body,
+            "is_hidden": comment.is_hidden,
+            "created_at": comment.created_at,
+        }
+        for comment in comments
+    ]
+
+
+@router.post("/comments/{comment_id}/moderate")
+def moderate_comment(
+    comment_id: int,
+    payload: CommentModeration,
+    db: Session = Depends(get_db),
+):
+    comment = db.get(Comment, comment_id)
+    if comment is None:
+        raise HTTPException(status_code=404, detail="Comment not found.")
+    comment.is_hidden = payload.hidden
+    db.commit()
+    return {"id": comment.id, "is_hidden": comment.is_hidden}

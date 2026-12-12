@@ -17,6 +17,7 @@ The MVP ships with 32 curated applications across 8 categories, a full discovery
 - **Beginner-first detail pages.** Plain-language summaries, features, limitations, install notes, license explanations, release history, and official links.
 - **Discovery with quarantine.** GitHub discovery normalizes license identifiers, checks repository evidence, detects duplicates, and records every decision in an audit log.
 - **Public suggestions.** Anyone can submit a GitHub repository at `/suggest`; eligible projects are verified and published immediately, and declined submissions show the exact reason.
+- **App discussions.** Each published app has a public, rate-limited comment thread. Comments are moderated from the admin console and hidden rather than deleted, preserving the audit trail.
 - **Monitoring that does not overclaim.** Release refreshes, project-health classification, and official-link checks run in the background. Link-check failures are recorded but never erase official URLs.
 - **Protected operations.** Administrative endpoints require a bearer token; the token is entered at runtime and never bundled into the frontend.
 - **Accessible dark design.** Near-black surfaces, burgundy accents, keyboard-visible focus states, reduced-motion support, and responsive layouts from 320 px up.
@@ -183,6 +184,8 @@ The same operations are available through protected endpoints:
 | `GET` | `/api/admin/quarantine` | Projects awaiting evidence |
 | `GET` | `/api/admin/stats` | Catalog and operations summary |
 | `GET` | `/api/admin/audit-logs` | Paginated audit events |
+| `GET` | `/api/admin/comments` | Comments for moderation (`visibility=all|visible|hidden`) |
+| `POST` | `/api/admin/comments/{id}/moderate` | Hide or restore a comment |
 
 Example:
 
@@ -210,6 +213,10 @@ Duplicate detection prevents the same repository or normalized name from being p
 The `/suggest` page accepts `owner/repo` or a full github.com URL without an account. The server fetches public GitHub metadata plus the README and latest release assets, then applies the same policy with two extra gates: **at least 200 stars** and **activity within the last 12 months**. Eligible repositories are published immediately; everything else is recorded with a plain-language reason. Submissions are limited to five per hour per IP address. Persist any additions you want to keep by adding them to `backend/app/seed_data.py`, because free Render instances reset their SQLite database on restart.
 
 Set `GITHUB_TOKEN` in production to raise the GitHub API limit for suggestions (60 to 5,000 requests per hour).
+
+### App comments
+
+Every published app page includes a public discussion thread. Visitors can post with an optional display name; the server trims the text, caps it at 1,200 characters, limits links, and allows five posts per IP every ten minutes. The admin console has a **Comments** tab to hide or restore any comment. Hidden comments stay in the database for moderation history and disappear from the public page immediately. Comment IP addresses are stored only as a salted hash.
 
 ---
 
@@ -249,6 +256,8 @@ Public catalog routes are read-only and only expose published applications. The 
 | `GET` | `/api/platforms` | Supported platforms |
 | `GET` | `/api/filters` | All filter options for the catalog UI |
 | `POST` | `/api/suggestions` | Submit a GitHub repository for automatic verification and publishing |
+| `GET` | `/api/apps/{slug}/comments` | Visible comments for a published app |
+| `POST` | `/api/apps/{slug}/comments` | Post a comment (rate limited) |
 
 Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type`, `health`, `sort`, `page`, `page_size`.
 
@@ -256,7 +265,7 @@ Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type
 
 ## Tests
 
-Backend (30 tests):
+Backend (32 tests):
 
 ```powershell
 cd backend
@@ -270,7 +279,7 @@ cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, and admin authentication. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
