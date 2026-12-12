@@ -207,7 +207,7 @@ export default function Home() {
 
             <div className="hero-trust">
               <span>
-                <BadgeCheck size={15} aria-hidden="true" /> Human-reviewed listings
+                <BadgeCheck size={15} aria-hidden="true" /> Metadata-verified listings
               </span>
               <span>
                 <ShieldCheck size={15} aria-hidden="true" /> No account required

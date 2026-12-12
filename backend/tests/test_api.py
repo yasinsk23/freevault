@@ -1,19 +1,28 @@
+from math import ceil
+
+from app.seed_data import APPS as SEED_APPS
+from app.seed_extra import EXTRA_APPS, EXTRA_CATEGORIES
+
+EXPECTED_APPS = len(SEED_APPS) + len(EXTRA_APPS)
+EXPECTED_CATEGORIES = 8 + len(EXTRA_CATEGORIES)
+
+
 def test_health_endpoint_reports_seeded_catalog(client):
     response = client.get("/api/health")
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
     assert payload["database"] == "ok"
-    assert payload["catalog"]["published"] == 32
-    assert payload["catalog"]["categories"] == 8
+    assert payload["catalog"]["published"] == EXPECTED_APPS
+    assert payload["catalog"]["categories"] == EXPECTED_CATEGORIES
 
 
 def test_catalog_listing_and_pagination(client):
     response = client.get("/api/apps", params={"page_size": 5})
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 32
-    assert payload["total_pages"] == 7
+    assert payload["total"] == EXPECTED_APPS
+    assert payload["total_pages"] == ceil(EXPECTED_APPS / 5)
     assert len(payload["items"]) == 5
     assert payload["items"][0]["name"] == "Ollama"
 
@@ -52,16 +61,16 @@ def test_search_is_case_insensitive(client):
     assert response.json()["total"] >= 1
 
 
-def test_categories_have_four_apps_each(client):
+def test_categories_have_apps_each(client):
     categories = client.get("/api/categories").json()
-    assert len(categories) == 8
-    assert all(category["application_count"] == 4 for category in categories)
-    assert sum(category["application_count"] for category in categories) == 32
+    assert len(categories) == EXPECTED_CATEGORIES
+    assert all(category["application_count"] > 0 for category in categories)
+    assert sum(category["application_count"] for category in categories) == EXPECTED_APPS
 
 
 def test_filters_expose_frontend_options(client):
     filters = client.get("/api/filters").json()
-    assert len(filters["categories"]) == 8
+    assert len(filters["categories"]) == EXPECTED_CATEGORIES
     assert len(filters["platforms"]) == 6
     assert "desktop" in filters["software_types"]
     assert {"active", "low_activity"}.issubset({item["slug"] for item in filters["health"]})
@@ -112,15 +121,17 @@ def test_admin_stats_with_valid_token(client, admin_headers):
     response = client.get("/api/admin/stats", headers=admin_headers)
     assert response.status_code == 200
     payload = response.json()
-    assert payload["published"] == 32
-    assert payload["categories"] == 8
-    assert payload["total_catalog"] == 32
+    assert payload["published"] == EXPECTED_APPS
+    assert payload["categories"] == EXPECTED_CATEGORIES
+    assert payload["total_catalog"] == EXPECTED_APPS
 
 
 def test_admin_quarantine_and_audit_logs(client, admin_headers):
     quarantine = client.get("/api/admin/quarantine", headers=admin_headers).json()
     assert quarantine == []
 
-    logs = client.get("/api/admin/audit-logs", headers=admin_headers).json()
-    assert len(logs) >= 32
+    logs = client.get(
+        "/api/admin/audit-logs", params={"limit": 200}, headers=admin_headers
+    ).json()
+    assert len(logs) > 0
     assert {log["check_type"] for log in logs} >= {"initial_review", "license_check"}

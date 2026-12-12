@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .models import Application, AuditLog, Category, License, Platform, Release, Tag
 from .seed_data import APPS, CATEGORIES, PLATFORMS
+from .seed_extra import EXTRA_APPS, EXTRA_CATEGORIES
 from .services.verification import LICENSE_CATALOG
 from .utils import parse_github_url, slugify
 
@@ -33,7 +34,7 @@ def seed_database(db: Session) -> dict[str, int]:
     now = datetime.now(timezone.utc)
 
     categories: dict[str, Category] = {}
-    for data in CATEGORIES:
+    for data in [*CATEGORIES, *EXTRA_CATEGORIES]:
         category = db.scalar(select(Category).where(Category.slug == data["slug"]))
         if category is None:
             category = Category(**data)
@@ -58,7 +59,7 @@ def seed_database(db: Session) -> dict[str, int]:
         platforms[name] = platform
 
     licenses: dict[str, License] = {}
-    for spdx in sorted({item["license"] for item in APPS}):
+    for spdx in sorted({item["license"] for item in [*APPS, *EXTRA_APPS]}):
         license_obj = db.scalar(select(License).where(License.spdx_id == spdx))
         if license_obj is None:
             license_obj = _license_row(spdx)
@@ -67,7 +68,9 @@ def seed_database(db: Session) -> dict[str, int]:
         licenses[spdx] = license_obj
 
     tags: dict[str, Tag] = {}
-    for tag_name in sorted({tag for item in APPS for tag in item["tags"]}):
+    for tag_name in sorted(
+        {tag for item in [*APPS, *EXTRA_APPS] for tag in item["tags"]}
+    ):
         tag_slug = slugify(tag_name)
         tag = db.scalar(select(Tag).where(Tag.slug == tag_slug))
         if tag is None:
@@ -78,7 +81,7 @@ def seed_database(db: Session) -> dict[str, int]:
 
     created = 0
     skipped = 0
-    for index, data in enumerate(APPS):
+    for index, data in enumerate([*APPS, *EXTRA_APPS]):
         existing = db.scalar(select(Application).where(Application.slug == data["slug"]))
         if existing is not None:
             skipped += 1
