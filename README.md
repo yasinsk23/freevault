@@ -114,7 +114,24 @@ Notes for the current free-plan deployment:
 - The filesystem is ephemeral and `/data` has no disk. SQLite is recreated and reseeded after a deploy or restart.
 - For durable data, upgrade to the Starter plan and add a disk mounted at `/data` (a commented example is in `render.yaml`).
 
-### 5. Share it temporarily over HTTPS (optional)
+### 6. Desktop app (Tauri)
+
+FreeVault also ships as a native desktop app. The Tauri shell bundles the Vite build and loads catalog data from the hosted API, so browsing stays instant while releases, comments, and suggestions remain live.
+
+```powershell
+cd frontend
+npm install
+npm run app:dev        # native window with hot reload
+npm run app:build      # installers in src-tauri/target/release/bundle
+```
+
+Desktop builds read `VITE_API_URL` from `frontend/.env.desktop` (currently the Render deployment). Change that file to point the app at another API host.
+
+Requirements for local builds: Rust (<https://rustup.rs>) and the Microsoft C++ Build Tools on Windows, plus WebView2 (preinstalled on Windows 10/11). You do not need a toolchain to use the app, only to compile it.
+
+Installers are also built in the cloud by the **Desktop app** GitHub Actions workflow: run it from the Actions tab, or push a `desktop-v*` tag to have it draft a release with Windows, macOS, and Linux installers. Links to GitHub and project websites open in the system browser; only catalog pages render inside the window.
+
+### 7. Share it temporarily over HTTPS (optional)
 
 For local demos, a Cloudflare quick tunnel exposes a locally running backend without opening router ports:
 
@@ -309,9 +326,10 @@ frontend/
   src/
     components/       Shared UI
     pages/            Home, Explore, detail, categories, alternatives, recent, suggest, admin, legal
-    services/         API client
+    services/         API client and desktop shell bridge
     test/             Vitest + Testing Library suite
     styles.css        Dark burgundy design system
+  src-tauri/          Desktop shell (Rust, icons, window config, bundle settings)
   dist/               Production build output (generated)
 .env.example          Safe local defaults
 ```

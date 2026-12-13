@@ -1,0 +1,78 @@
+name: Desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            label: Windows
+            args: ""
+            artifact: windows
+          - platform: macos-latest
+            label: macOS (Apple silicon)
+            args: --target aarch64-apple-darwin
+            artifact: macos-arm64
+          - platform: macos-13
+            label: macOS (Intel)
+            args: --target x86_64-apple-darwin
+            artifact: macos-x64
+          - platform: ubuntu-22.04
+            label: Linux
+            args: ""
+            artifact: linux
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || matrix.platform == 'macos-13' && 'x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: frontend/src-tauri -> target
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: frontend
+          args: ${{ matrix.args }}
+          tagName: ${{ startsWith(github.ref, 'refs/tags/desktop-v') && github.ref_name || '' }}
+          releaseName: ${{ startsWith(github.ref, 'refs/tags/desktop-v') && format('FreeVault Desktop {0}', github.ref_name) || '' }}
+          releaseBody: "FreeVault desktop builds. Windows installers are unsigned, so SmartScreen may ask you to confirm the first launch."
+          releaseDraft: true
+          prerelease: false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freevault-desktop-${{ matrix.artifact }}
+          path: frontend/src-tauri/target/**/release/bundle/**
+          if-no-files-found: warn
+          retention-days: 30

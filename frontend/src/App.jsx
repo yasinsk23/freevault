@@ -16,6 +16,17 @@ import { Privacy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import Recent from "./pages/Recent";
 import Suggest from "./pages/Suggest";
+import { isDesktopShell } from "./services/desktop";
+
+function skipToContent(event) {
+  if (!isDesktopShell()) return;
+  const main = document.getElementById("main-content");
+  if (!main) return;
+  event.preventDefault();
+  main.setAttribute("tabindex", "-1");
+  main.focus({ preventScroll: true });
+  main.scrollIntoView();
+}
 
 export default function App() {
   const location = useLocation();
@@ -23,7 +34,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={skipToContent}>
         Skip to content
       </a>
       <ScrollToTop />

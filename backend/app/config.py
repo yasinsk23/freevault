@@ -7,6 +7,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_DIR = BASE_DIR.parent
 
+# Origins used by the bundled desktop shell (Windows/Linux use localhost,
+# macOS uses the tauri:// scheme).
+TAURI_ORIGINS = frozenset(
+    {
+        "http://tauri.localhost",
+        "https://tauri.localhost",
+        "tauri://localhost",
+    }
+)
+
 
 class Settings(BaseSettings):
     """Runtime configuration. Secrets must come from environment variables."""
@@ -41,6 +51,9 @@ class Settings(BaseSettings):
         origins = {origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()}
         if self.frontend_origin:
             origins.add(self.frontend_origin)
+        # The FreeVault desktop app (Tauri) loads the bundled UI from a custom
+        # scheme, so its origin must be allowed to call the public API.
+        origins.update(TAURI_ORIGINS)
         return sorted(origins)
 
     @property
