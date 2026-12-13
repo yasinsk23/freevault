@@ -118,7 +118,7 @@ Notes for the current free-plan deployment:
 
 FreeVault also ships as a native desktop app. The Tauri shell bundles the Vite build and loads catalog data from the hosted API, so browsing stays instant while releases, comments, and suggestions remain live.
 
-**Download:** <https://github.com/yasinsk23/freevault/releases/latest>
+**Download:** <https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.0>
 
 - Windows 10/11: `.exe` installer (recommended) or `.msi`
 - macOS 12+: `.dmg` for Apple silicon or Intel
@@ -139,7 +139,19 @@ Requirements for local builds: Rust (<https://rustup.rs>) and the Microsoft C++ 
 
 Installers are also built in the cloud by the **Desktop app** GitHub Actions workflow: run it from the Actions tab, or push a `desktop-v*` tag to have it draft a release with Windows, macOS, and Linux installers. Links to GitHub and project websites open in the system browser; only catalog pages render inside the window. The backend allows the Tauri origins (`http://tauri.localhost`, `https://tauri.localhost`, `tauri://localhost`) in addition to the browser origins.
 
-### 7. Share it temporarily over HTTPS (optional)
+### 7. Android app (Tauri)
+
+The same Tauri shell builds for Android. Download the APK from <https://github.com/yasinsk23/freevault/releases/tag/android-v1.0.0> and sideload it (Android 7.0+, universal APK for arm64/armv7/x86).
+
+```powershell
+cd frontend
+npm run tauri android init     # once: generates src-tauri/gen/android
+npm run tauri android build -- --apk
+```
+
+Android builds need the Android SDK, NDK 27, JDK 17+, and the Rust Android targets; the **Android app** GitHub Actions workflow installs all of that, signs the APK, and uploads it. Release signing uses a keystore stored in the `ANDROID_KEY_BASE64`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` repository secrets. Push an `android-v*` tag to build and publish automatically.
+
+### 8. Share it temporarily over HTTPS (optional)
 
 For local demos, a Cloudflare quick tunnel exposes a locally running backend without opening router ports:
 
@@ -337,7 +349,7 @@ frontend/
     services/         API client and desktop shell bridge
     test/             Vitest + Testing Library suite
     styles.css        Dark burgundy design system
-  src-tauri/          Desktop shell (Rust, icons, window config, bundle settings)
+  src-tauri/          Desktop and Android shell (Rust, icons, window config, bundle settings)
   dist/               Production build output (generated)
 .env.example          Safe local defaults
 ```
