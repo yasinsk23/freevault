@@ -118,6 +118,14 @@ Notes for the current free-plan deployment:
 
 FreeVault also ships as a native desktop app. The Tauri shell bundles the Vite build and loads catalog data from the hosted API, so browsing stays instant while releases, comments, and suggestions remain live.
 
+**Download:** <https://github.com/yasinsk23/freevault/releases/latest>
+
+- Windows 10/11: `.exe` installer (recommended) or `.msi`
+- macOS 12+: `.dmg` for Apple silicon or Intel
+- Linux: `.AppImage`, `.deb`, or `.rpm` (WebKitGTK 4.1)
+
+Builds are unsigned, so Windows SmartScreen and macOS Gatekeeper ask for confirmation on first launch.
+
 ```powershell
 cd frontend
 npm install
@@ -129,7 +137,7 @@ Desktop builds read `VITE_API_URL` from `frontend/.env.desktop` (currently the R
 
 Requirements for local builds: Rust (<https://rustup.rs>) and the Microsoft C++ Build Tools on Windows, plus WebView2 (preinstalled on Windows 10/11). You do not need a toolchain to use the app, only to compile it.
 
-Installers are also built in the cloud by the **Desktop app** GitHub Actions workflow: run it from the Actions tab, or push a `desktop-v*` tag to have it draft a release with Windows, macOS, and Linux installers. Links to GitHub and project websites open in the system browser; only catalog pages render inside the window.
+Installers are also built in the cloud by the **Desktop app** GitHub Actions workflow: run it from the Actions tab, or push a `desktop-v*` tag to have it draft a release with Windows, macOS, and Linux installers. Links to GitHub and project websites open in the system browser; only catalog pages render inside the window. The backend allows the Tauri origins (`http://tauri.localhost`, `https://tauri.localhost`, `tauri://localhost`) in addition to the browser origins.
 
 ### 7. Share it temporarily over HTTPS (optional)
 
