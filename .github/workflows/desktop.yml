@@ -24,7 +24,7 @@ jobs:
             label: macOS (Apple silicon)
             args: --target aarch64-apple-darwin
             artifact: macos-arm64
-          - platform: macos-13
+          - platform: macos-15-intel
             label: macOS (Intel)
             args: --target x86_64-apple-darwin
             artifact: macos-x64
@@ -50,7 +50,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || matrix.platform == 'macos-13' && 'x86_64-apple-darwin' || '' }}
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || matrix.platform == 'macos-15-intel' && 'x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
         with:
@@ -73,6 +73,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: freevault-desktop-${{ matrix.artifact }}
-          path: frontend/src-tauri/target/**/release/bundle/**
-          if-no-files-found: warn
+          path: |
+            frontend/src-tauri/target/**/release/bundle/nsis/*.exe
+            frontend/src-tauri/target/**/release/bundle/msi/*.msi
+            frontend/src-tauri/target/**/release/bundle/dmg/*.dmg
+            frontend/src-tauri/target/**/release/bundle/deb/*.deb
+            frontend/src-tauri/target/**/release/bundle/appimage/*.AppImage
+            frontend/src-tauri/target/**/release/bundle/rpm/*.rpm
+          if-no-files-found: error
           retention-days: 30
