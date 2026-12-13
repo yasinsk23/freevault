@@ -1,4 +1,4 @@
-import { ArrowUpRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, MonitorDown, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import Logo from "./Logo";
@@ -36,6 +36,14 @@ export default function Footer() {
             <Link to="/about">About & standards</Link>
             <Link to="/contact">Corrections</Link>
             <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <a
+              href="https://github.com/yasinsk23/freevault/releases"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-desktop"
+            >
+              <MonitorDown size={13} aria-hidden="true" /> Desktop app
+            </a>
             <Link to="/admin" className="footer-admin">
               <LockKeyhole size={13} aria-hidden="true" /> Admin console
             </Link>

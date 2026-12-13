@@ -12,7 +12,8 @@
     "build:desktop": "vite build --mode desktop",
     "app:dev": "tauri dev",
     "app:build": "tauri build",
-    "app:icons": "tauri icon ./public/favicon.svg -o ./src-tauri/icons"
+    "app:icons": "tauri icon ./public/favicon.svg -o ./src-tauri/icons",
+    "tauri": "tauri"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

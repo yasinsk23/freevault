@@ -584,6 +584,16 @@ ol {
   font-size: 0.78rem !important;
 }
 
+.footer-desktop {
+  margin-top: 6px;
+  color: var(--text-soft) !important;
+  font-size: 0.8rem !important;
+}
+
+.footer-desktop svg {
+  color: var(--accent);
+}
+
 .footer-bottom {
   display: flex;
   align-items: center;
