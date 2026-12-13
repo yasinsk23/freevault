@@ -94,7 +94,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: frontend/FreeVault_*_android.apk
-          name: FreeVault Android ${{ github.ref_name }}
+          name: FreeVault Android
           body: |
             FreeVault for Android. Install the APK on your phone (allow installs from this source when prompted).
 
