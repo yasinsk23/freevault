@@ -335,6 +335,89 @@ GROUPS: list[tuple[str, list[tuple[str | None, str, list[str], str]]]] = [
         ("Rad Windows", "inchwormz/rad-windows", ["Web"], "Library or framework"),
         ("Open Source Android Apps", "pcqpcq/open-source-android-apps", ["Web"], "Library or framework"),
     ]),
+    ("utilities", [
+        ("Lively Wallpaper", "rocksdanister/lively", ["Windows"], "Desktop application"),
+        ("TranslucentTB", "TranslucentTB/TranslucentTB", ["Windows"], "Desktop application"),
+        ("ExplorerPatcher", "valinet/ExplorerPatcher", ["Windows"], "Desktop application"),
+        ("Windhawk", "ramensoftware/windhawk", ["Windows"], "Desktop application"),
+        ("QuickLook", "QL-Win/QuickLook", ["Windows"], "Desktop application"),
+        ("Auto Dark Mode", "AutoDarkMode/Windows-Auto-Night-Mode", ["Windows"], "Desktop application"),
+        ("RapidEE", "torchgm/RapidEE", ["Windows"], "Desktop application"),
+        ("mpv", "mpv-player/mpv", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("MPC-HC", "clsid2/mpc-hc", ["Windows"], "Desktop application"),
+    ]),
+    ("video-audio", [
+        ("Kodi", "xbmc/xbmc", ["Windows", "macOS", "Linux", "Android"], "Desktop application"),
+        ("FreeTube", "FreeTubeApp/FreeTube", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("yt-dlp", "yt-dlp/yt-dlp", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("WezTerm", "wez/wezterm", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Prism Launcher", "PrismLauncher/PrismLauncher", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("aria2", "aria2/aria2", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("qBittorrent", "qbittorrent/qBittorrent", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("NewPipe", "TeamNewPipe/NewPipe", ["Android"], "Mobile application"),
+        ("AntennaPod", "AntennaPod/AntennaPod", ["Android"], "Mobile application"),
+    ]),
+    ("photo-design", [
+        ("Krita", "KDE/krita", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("GIMP", "GNOME/gimp", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Inkscape", "inkscape/inkscape", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Blender", "blender/blender", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("PhotoGIMP", "PhotoGIMP/PhotoGIMP", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("FreeCAD", "FreeCAD/FreeCAD", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("OpenSCAD", "openscad/openscad", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Aseprite", "aseprite/aseprite", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Drawing", "maoschanz/drawing", ["Linux"], "Desktop application"),
+    ]),
+    ("development", [
+        ("VSCodium", "VSCodium/vscodium", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Neovim", "neovim/neovim", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("Helix", "helix-editor/helix", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("Ghostty", "mitchellh/ghostty", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Oh My Posh", "ohmyposh/ohmyposh", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("uv", "astral-sh/uv", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("Nerd Fonts", "ryanoasis/nerd-fonts", ["Windows", "macOS", "Linux"], "Library or framework"),
+        ("direnv", "direnv/direnv", ["Windows", "macOS", "Linux"], "Command-line tool"),
+        ("DBeaver", "dbeaver/dbeaver", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Beekeeper Studio", "beekeeper-studio/beekeeper-studio", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Hoppscotch", "hoppscotch/hoppscotch", ["Windows", "macOS", "Linux", "Web"], "Desktop application"),
+        ("Insomnia", "Kong/insomnia", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Redis", "redis/redis", ["Windows", "macOS", "Linux"], "Self-hosted application"),
+        ("ClickHouse", "ClickHouse/ClickHouse", ["Windows", "macOS", "Linux"], "Self-hosted application"),
+        ("MongoDB", "mongodb/mongo", ["Windows", "macOS", "Linux"], "Self-hosted application"),
+        ("Neo4j", "neo4j/neo4j", ["Windows", "macOS", "Linux", "Web"], "Self-hosted application"),
+        ("Hasura", "Hasura/graphql-engine", ["Windows", "macOS", "Linux", "Web"], "Self-hosted application"),
+    ]),
+    ("privacy-security", [
+        ("Cryptomator", "cryptomator/cryptomator", ["Windows", "macOS", "Linux", "Android", "iOS"], "Desktop application"),
+        ("Ente Auth", "ente-io/ente", ["Windows", "macOS", "Linux", "Android", "iOS", "Web"], "Desktop application"),
+        ("Orbot", "guardianproject/orbot", ["Android"], "Mobile application"),
+        ("Auditor", "GrapheneOS/Auditor", ["Android"], "Mobile application"),
+        ("Proton VPN", "ProtonVPN/android-app", ["Android"], "Mobile application"),
+        ("PCAPdroid", "nvllsvm/PCAPdroid", ["Android"], "Mobile application"),
+        ("WireGuard", "WireGuard/wireguard-android", ["Android"], "Mobile application"),
+    ]),
+    ("productivity", [
+        ("AppFlowy", "AppFlowy-IO/AppFlowy", ["Windows", "macOS", "Linux", "Android", "iOS", "Web"], "Desktop application"),
+        ("Notesnook", "streetwriters/notesnook", ["Windows", "macOS", "Linux", "Android", "iOS", "Web"], "Desktop application"),
+        ("Jitsi Meet", "jitsi/jitsi-meet", ["Windows", "macOS", "Linux", "Android", "iOS", "Web"], "Self-hosted application"),
+        ("Mumble", "mumble-voip/mumble", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Delta Chat", "DeltaChat/deltachat-android", ["Android", "iOS"], "Mobile application"),
+    ]),
+    ("education", [
+        ("Anki", "ankitects/anki", ["Windows", "macOS", "Linux", "Android", "iOS"], "Desktop application"),
+        ("Kiwix", "kiwix/kiwix", ["Windows", "macOS", "Linux", "Android"], "Desktop application"),
+        ("Kolibri", "learningequality/kolibri", ["Windows", "macOS", "Linux", "Web"], "Self-hosted application"),
+        ("OpenBoard", "OpenBoard-org/OpenBoard", ["Windows", "macOS", "Linux"], "Desktop application"),
+        ("Oppia", "oppia/oppia", ["Web"], "Self-hosted application"),
+        ("Mermaid", "mermaid-js/mermaid", ["Web"], "Library or framework"),
+        ("Penpot", "penpot/penpot", ["Windows", "macOS", "Linux", "Web"], "Self-hosted application"),
+    ]),
+    ("utilities", [
+        ("Organic Maps", "organicmaps/organicmaps", ["Android", "iOS"], "Mobile application"),
+        ("OsmAnd", "osmandapp/OsmAnd", ["Android", "iOS"], "Mobile application"),
+        ("Home Assistant", "home-assistant/core", ["Windows", "macOS", "Linux", "Web"], "Self-hosted application"),
+        ("ESPHome", "esphome/esphome", ["Windows", "macOS", "Linux"], "Command-line tool"),
+    ]),
 ]
 
 CATEGORY_META = {c["slug"]: c for c in CATEGORIES + EXTRA_CATEGORIES}
@@ -357,6 +440,12 @@ REPO_OVERRIDES = {
     "unigetui/unigetui": "Devolutions/UniGetUI",
     "glazewm/glazewm": "glzr-io/glazewm",
     "imhex/imhex": "WerWolv/ImHex",
+    "rocksdanister/lively": "lively-community/lively",
+    "mitchellh/ghostty": "ghostty-org/ghostty",
+    "ohmyposh/ohmyposh": "JanDeDobbeleer/oh-my-posh",
+    "photogimp/photogimp": "Diolinux/PhotoGIMP",
+    "kiwix/kiwix": "kiwix/kiwix-desktop",
+    "nvllsvm/pcapdroid": "emanuele-f/PCAPdroid",
 }
 
 # Projects whose GitHub metadata reports NOASSERTION or no license because the
@@ -396,6 +485,25 @@ LICENSE_OVERRIDES = {
     "zed-industries/zed": "GPL-3.0-only",
     "werwolv/imhex": "GPL-2.0-only",
     "nicolargo/glances": "LGPL-3.0-only",
+    "lively-community/lively": "GPL-3.0-only",
+    "mpv-player/mpv": "GPL-2.0-or-later",
+    "wezterm/wezterm": "MIT",
+    "qbittorrent/qbittorrent": "GPL-2.0-or-later",
+    "gnome/gimp": "GPL-3.0-or-later",
+    "inkscape/inkscape": "GPL-3.0-or-later",
+    "blender/blender": "GPL-3.0-or-later",
+    "openscad/openscad": "GPL-2.0-or-later",
+    "neovim/neovim": "Apache-2.0",
+    "ryanoasis/nerd-fonts": "MIT",
+    "beekeeper-studio/beekeeper-studio": "GPL-3.0-only",
+    "redis/redis": "AGPL-3.0-only",
+    "mumble-voip/mumble": "BSD-3-Clause",
+    "ankitects/anki": "AGPL-3.0-only",
+    "organicmaps/organicmaps": "Apache-2.0",
+    "osmandapp/osmand": "GPL-3.0-only",
+    "esphome/esphome": "GPL-3.0-only",
+    "guardianproject/orbot-android": "GPL-3.0-only",
+    "pi-hole/pi-hole": "AGPL-3.0-only",
 }
 
 PLATFORM_MARKERS = {
@@ -409,8 +517,10 @@ PLATFORM_MARKERS = {
 
 existing_repos = {canonicalize_repository_url(a["repo"]).lower() for a in APPS}
 existing_slugs = {a["slug"] for a in APPS}
+existing_names = {a["name"].strip().lower() for a in APPS}
 used_repos: set[str] = set()
 used_slugs: set[str] = set()
+used_names: set[str] = set()
 skipped: list[tuple[str, str]] = []
 
 
@@ -488,6 +598,9 @@ def main():
         owner, repo_name = (payload.get("full_name") or repo).split("/", 1)
         category_slug = repo_category.get(repo.lower(), "utilities")
         name = (display or payload.get("name") or repo_name).strip()
+        if name.lower() in existing_names or name.lower() in used_names:
+            skipped.append((repo, "duplicate application name"))
+            continue
         base_slug = slugify(name)
         slug = base_slug
         if slug in existing_slugs or slug in used_slugs:
@@ -498,6 +611,7 @@ def main():
             counter += 1
         used_slugs.add(slug)
         used_repos.add(canonical.lower())
+        used_names.add(name.lower())
 
         topics = payload.get("topics") or []
         description = (payload.get("description") or "").strip()

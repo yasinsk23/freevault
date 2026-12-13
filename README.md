@@ -6,13 +6,13 @@
 
 FreeVault is a beginner-friendly catalog of genuinely free and open-source software. Every published app has an open-source license that passes a deterministic policy check, a working source repository, and an official download or website link. Listings are written in plain English and never hide the trade-offs.
 
-The MVP ships with 259 curated applications across 9 categories, a full discovery-and-review pipeline, protected admin APIs, scheduled monitoring, and a responsive dark interface.
+The MVP ships with 315 curated applications across 9 categories, a full discovery-and-review pipeline, protected admin APIs, scheduled monitoring, and a responsive dark interface.
 
 ---
 
 ## Highlights
 
-- **Curated, not scraped blindly.** 259 real applications, 9 categories, 6 platforms, and 17 licenses are seeded on first start. The larger catalog is built from curated source lists and verified against each project's public GitHub metadata.
+- **Curated, not scraped blindly.** 315 real applications, 9 categories, 6 platforms, and 17 licenses are seeded on first start. The larger catalog is built from curated source lists and verified against each project's public GitHub metadata.
 - **Deterministic verification.** A license allowlist and repository-evidence policy decide what can be published. AI is never part of an approval decision, and uncertain projects stay unpublished.
 - **Beginner-first detail pages.** Plain-language summaries, features, limitations, install notes, license explanations, release history, and official links.
 - **GitHub release guide.** When a download opens a GitHub release page, the download button opens a plain-English walkthrough of Releases, Assets, platform-specific file types, and the difference between app files and source code.
