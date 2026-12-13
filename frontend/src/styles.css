@@ -5720,3 +5720,28 @@ body::after {
     background: rgba(24, 18, 20, 0.97);
   }
 }
+
+/* ---------- Mobile shell safe areas (Android / iOS) ---------- */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.navbar {
+  padding-top: var(--safe-top);
+}
+
+.app-main {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+@media (max-width: 760px) {
+  .mobile-menu {
+    height: calc(100dvh - 74px - var(--safe-top));
+  }
+
+  .footer {
+    padding-bottom: var(--safe-bottom);
+  }
+}

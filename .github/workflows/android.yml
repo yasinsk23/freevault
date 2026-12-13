@@ -1,0 +1,102 @@
+name: Android app
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "android-v*"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      NDK_VERSION: 27.0.12077973
+      NDK_HOME: /usr/local/lib/android/sdk/ndk/27.0.12077973
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: frontend/src-tauri -> target
+
+      - name: Install Android NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
+          ls "$ANDROID_HOME/ndk"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Initialise Android project
+        run: npx tauri android init --ci
+
+      - name: Generate app icons
+        run: npx tauri icon ./public/favicon.svg -o ./src-tauri/icons
+
+      - name: Build release APK
+        run: npx tauri android build --apk
+
+      - name: Sign APK
+        env:
+          KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          echo "$KEY_BASE64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          echo "Built: $APK"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BUILD_TOOLS/zipalign" -f 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/keystore.jks" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEY_PASSWORD" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --out "FreeVault_${VERSION}_android.apk" \
+            "$RUNNER_TEMP/aligned.apk"
+          "$BUILD_TOOLS/apksigner" verify --print-certs "FreeVault_${VERSION}_android.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freevault-android
+          path: frontend/FreeVault_*_android.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/android-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: frontend/FreeVault_*_android.apk
+          name: FreeVault Android ${{ github.ref_name }}
+          body: |
+            FreeVault for Android. Install the APK on your phone (allow installs from this source when prompted).
+
+            The app needs an internet connection for catalog data and opens GitHub and project links in your browser.
+          draft: false
