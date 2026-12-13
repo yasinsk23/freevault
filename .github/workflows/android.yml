@@ -21,6 +21,9 @@ jobs:
       ANDROID_HOME: /usr/local/lib/android/sdk
       NDK_VERSION: 27.0.12077973
       NDK_HOME: /usr/local/lib/android/sdk/ndk/27.0.12077973
+      # Maven Central occasionally rate-limits shared runner IPs, so retry
+      # dependency resolution with backoff instead of failing the build.
+      GRADLE_OPTS: "-Dorg.gradle.internal.repository.max.retries=10 -Dorg.gradle.internal.repository.initial.backoff=2000"
     steps:
       - uses: actions/checkout@v4
 
