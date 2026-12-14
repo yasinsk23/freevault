@@ -312,9 +312,12 @@ Administrators manage installer records with the shared bearer token:
 | `GET` | `/api/admin/installers` | List records (`application_id`, `status` filters) |
 | `POST` | `/api/admin/installers` | Register a build (upserts on platform + architecture + version) |
 | `PATCH` | `/api/admin/installers/{id}` | Record digest, mirror URL, approval, and status |
+| `POST` | `/api/admin/installers/{id}/verify` | Force a fresh size and SHA-256 check of the mirror |
 | `DELETE` | `/api/admin/installers/{id}` | Remove a record |
 
 A `mirror_url` without a `sha256` is rejected, as is approval for a license outside the allowlist.
+
+The download redirect is integrity-aware. When the last check is older than `INSTALLER_VERIFICATION_TTL_HOURS` (default 168), the backend streams the mirror through a SHA-256 hasher before redirecting. A size or digest mismatch sets the asset to `unavailable` and returns `409`; a temporary mirror outage returns `503` without withdrawing the approval. Verification streams the file, so memory use stays flat regardless of installer size. Use the admin `verify` endpoint to force the check after uploading or rotating a mirror.
 
 ### Installer storage
 

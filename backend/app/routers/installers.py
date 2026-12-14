@@ -21,8 +21,14 @@ from ..schemas import (
     InstallerAdminOut,
     InstallerCreate,
     InstallerUpdate,
+    InstallerVerificationOut,
 )
 from ..serializers import installer_admin_out
+from ..services.installer_verification import (
+    VerificationResult,
+    needs_verification,
+    verify_installer,
+)
 from ..services.installers import (
     InstallerValidationError,
     is_public,
@@ -118,18 +124,64 @@ def _refresh_policy(asset: InstallerAsset, spdx_id: str | None) -> None:
     _ensure_safe_to_publish(asset)
 
 
+def _apply_verification(asset: InstallerAsset, result: VerificationResult) -> None:
+    if result.ok:
+        asset.verified_at = result.verified_at
+        if asset.redistribution_approved and asset.status == "unavailable":
+            asset.status = "available"
+        return
+    if result.integrity and asset.redistribution_approved:
+        asset.status = "unavailable"
+        asset.verified_at = None
+
+
+def _verification_out(asset: InstallerAsset, result: VerificationResult) -> dict:
+    return {
+        "id": asset.id,
+        "ok": result.ok,
+        "sha256": result.sha256,
+        "size_bytes": result.size_bytes,
+        "message": result.message,
+        "status": asset.status,
+        "verified_at": asset.verified_at,
+    }
+
+
 @router.get("/{asset_id}/download", include_in_schema=True)
-def download_installer(asset_id: int, db: Session = Depends(get_db)):
+async def download_installer(asset_id: int, db: Session = Depends(get_db)):
     """Redirect to the mirrored installer, if it is safe to serve.
 
     The redirect is stable FreeVault API surface; storage backends can change
     without clients noticing. Unapproved or unpublished assets return 404 so
-    their mirror URLs are never leaked.
+    their mirror URLs are never leaked. Assets whose last integrity check is
+    stale are re-downloaded and hashed before the redirect; a mismatch takes
+    the asset out of service and returns 409.
     """
 
     asset = db.get(InstallerAsset, asset_id)
     if asset is None or not is_public(asset):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Installer not found.")
+
+    if needs_verification(asset):
+        result = await verify_installer(asset)
+        _apply_verification(asset, result)
+        db.commit()
+        db.refresh(asset)
+        if not result.ok:
+            if result.integrity:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=(
+                        "This installer failed integrity verification and is no "
+                        "longer available. Please try again later."
+                    ),
+                )
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="The installer mirror could not be checked. Please retry.",
+                headers={"Retry-After": "60"},
+            )
+
     return RedirectResponse(
         url=asset.mirror_url,
         status_code=status.HTTP_302_FOUND,
@@ -252,6 +304,27 @@ def update_installer(
         ) from exc
     db.refresh(asset)
     return installer_admin_out(asset)
+
+
+@admin_router.post(
+    "/{asset_id}/verify", response_model=InstallerVerificationOut, tags=["installers"]
+)
+async def verify_installer_asset(asset_id: int, db: Session = Depends(get_db)):
+    """Force a fresh download-and-hash check of an installer mirror."""
+
+    asset = db.get(InstallerAsset, asset_id)
+    if asset is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Installer not found.")
+    if not asset.mirror_url or not asset.sha256:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="A mirror URL and SHA-256 digest are required for verification.",
+        )
+    result = await verify_installer(asset)
+    _apply_verification(asset, result)
+    db.commit()
+    db.refresh(asset)
+    return _verification_out(asset, result)
 
 
 @admin_router.delete("/{asset_id}", status_code=status.HTTP_204_NO_CONTENT)

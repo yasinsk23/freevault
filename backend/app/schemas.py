@@ -63,6 +63,16 @@ class InstallerList(BaseModel):
     total: int
 
 
+class InstallerVerificationOut(BaseModel):
+    id: int
+    ok: bool
+    sha256: str | None = None
+    size_bytes: int | None = None
+    message: str
+    status: str
+    verified_at: datetime | None = None
+
+
 class InstallerAdminOut(InstallerOut):
     download_url: str | None = None
     application_id: int

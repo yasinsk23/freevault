@@ -48,7 +48,8 @@ def test_seed_installers_creates_approved_records_once():
         assert all(row.license_policy == "mirror-allowed" for row in rows)
 
 
-def test_seeded_installers_are_public_and_redirect(client):
+def test_seeded_installers_are_public_and_redirect(client, monkeypatch):
+    monkeypatch.setattr("app.routers.installers.needs_verification", lambda asset: False)
     with SessionLocal() as db:
         seed_installers(db)
 
