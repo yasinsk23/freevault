@@ -33,7 +33,12 @@ class Settings(BaseSettings):
     admin_api_token: str = "freevault-local-admin"
     github_token: str | None = None
     github_api_url: str = "https://api.github.com"
+    github_uploads_url: str = "https://uploads.github.com"
     github_timeout_seconds: float = 20.0
+
+    # Installer mirroring (Stage 2): GitHub Releases is the default backend.
+    installer_storage_backend: str = "github"
+    installer_mirror_repo: str | None = None
 
     enable_scheduler: bool = True
     seed_demo_data: bool = True

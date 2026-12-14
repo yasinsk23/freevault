@@ -21,6 +21,14 @@ services:
         value: "true"
       - key: RATE_LIMIT_ENABLED
         value: "true"
+      # Installer mirroring. Add a token with contents:write on this repository
+      # in the Render dashboard; leave it out of the blueprint.
+      - key: INSTALLER_STORAGE_BACKEND
+        value: github
+      - key: INSTALLER_MIRROR_REPO
+        value: yasinsk23/freevault
+      - key: GITHUB_TOKEN
+        sync: false
 
     # Free-plan note: /data is part of the ephemeral container filesystem, so
     # the SQLite catalog is recreated and reseeded after a deploy or restart.

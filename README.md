@@ -316,11 +316,23 @@ Administrators manage installer records with the shared bearer token:
 
 A `mirror_url` without a `sha256` is rejected, as is approval for a license outside the allowlist.
 
+### Installer storage
+
+Mirrored builds are stored in GitHub Releases. Each build gets one release, tagged `mirror-<slug>-<version>-<platform>-<arch>`, holding:
+
+- the installer file
+- `SHA256SUMS` (GNU coreutils format)
+- `metadata.json` (source URL, digest, size, license, mirror time)
+
+`backend/app/services/storage/github.py` implements the `InstallerStorage` interface in `storage/base.py`. Set `INSTALLER_MIRROR_REPO=owner/repo` and provide a token with `contents: write`; in CI the built-in `GITHUB_TOKEN` is enough. Uploads replace an existing asset with the same name, and the returned `browser_download_url` is written to `installer_assets.mirror_url`.
+
+The storage layer is provider-agnostic, so an R2/S3 backend can be added later without changing API endpoints or the database schema.
+
 ---
 
 ## Tests
 
-Backend (47 tests):
+Backend (60 tests):
 
 ```powershell
 cd backend
@@ -334,7 +346,7 @@ cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
@@ -352,6 +364,7 @@ backend/
   app/
     routers/          Public catalog, suggestions, and protected admin APIs
     services/         Verification, discovery, search, releases, installer assets, health, link checks
+      storage/        Installer storage interface and GitHub Releases backend
     workers/          APScheduler jobs
     main.py           FastAPI app, security middleware, SPA serving
     models.py         SQLAlchemy schema
