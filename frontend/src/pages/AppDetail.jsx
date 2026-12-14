@@ -29,6 +29,7 @@ import AppMark from "../components/AppMark";
 import AppCard from "../components/AppCard";
 import CommentSection from "../components/CommentSection";
 import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
+import InstallerPicker from "../components/InstallerPicker";
 import {
   ErrorState,
   SectionHeader,
@@ -196,6 +197,7 @@ export default function AppDetail() {
   const repository = safeExternalUrl(app.repository_url);
   const isGitHub = repository?.includes("github.com");
   const hasAlternatives = (app.similar_apps || []).length > 0;
+  const installers = app.installers || [];
 
   return (
     <main id="main-content" className="app-main detail-page" style={{ "--accent": accent }}>
@@ -239,9 +241,16 @@ export default function AppDetail() {
           </div>
 
           <div className="detail-actions">
-            <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
-              Official download
-            </DownloadAction>
+            {installers.length > 0 ? (
+              <a className="button button--primary" href="#installer-store">
+                <Download size={16} aria-hidden="true" />
+                Install with FreeVault
+              </a>
+            ) : (
+              <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
+                Official download
+              </DownloadAction>
+            )}
             <ExternalButton href={app.website_url} icon={Globe}>
               Visit website
             </ExternalButton>
@@ -302,8 +311,9 @@ export default function AppDetail() {
                   <div className="install-caution">
                     <Info size={15} aria-hidden="true" />
                     <span>
-                      FreeVault never runs installers or application binaries. Always verify you are
-                      downloading from the official site linked here.
+                      {installers.length > 0
+                        ? "FreeVault re-checks this build's size and SHA-256 before serving it. Installation still happens on your device; FreeVault never runs installers or applications."
+                        : "FreeVault never runs installers or application binaries. Always verify you are downloading from the official site linked here."}
                     </span>
                   </div>
                 </div>
@@ -374,17 +384,25 @@ export default function AppDetail() {
           <aside className="detail-side" aria-label="Application facts">
             <div className="side-card side-card--download">
               <span className="side-eyebrow">Ready to try it?</span>
-              <h2>Get {app.name} from the official source.</h2>
-              <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
-                Download {app.name}
-              </DownloadAction>
+              {installers.length > 0 ? (
+                <InstallerPicker app={app} installers={installers} />
+              ) : (
+                <>
+                  <h2>Get {app.name} from the official source.</h2>
+                  <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
+                    Download {app.name}
+                  </DownloadAction>
+                </>
+              )}
               {website && (
                 <ExternalButton href={app.website_url} icon={Globe}>
                   Official website
                 </ExternalButton>
               )}
               <p className="side-fine-print">
-                FreeVault links directly to official project pages. We never host downloads or bundle installers.
+                {installers.length > 0
+                  ? "FreeVault only mirrors builds whose license permits redistribution and whose digest an administrator approved."
+                  : "FreeVault links directly to official project pages. We never host downloads or bundle installers."}
               </p>
             </div>
 

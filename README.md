@@ -319,6 +319,8 @@ A `mirror_url` without a `sha256` is rejected, as is approval for a license outs
 
 The download redirect is integrity-aware. When the last check is older than `INSTALLER_VERIFICATION_TTL_HOURS` (default 168), the backend streams the mirror through a SHA-256 hasher before redirecting. A size or digest mismatch sets the asset to `unavailable` and returns `409`; a temporary mirror outage returns `503` without withdrawing the approval. Verification streams the file, so memory use stays flat regardless of installer size. Use the admin `verify` endpoint to force the check after uploading or rotating a mirror.
 
+The app detail page turns approved installers into an install picker: it preselects the visitor's platform and architecture, shows build size and SHA-256, flags when a newer upstream release is tracked, and keeps the official download as a fallback. The desktop Tauri shell hands the stable download endpoint to the system browser, so mirrors still work without bundling binaries in the app.
+
 ### Installer storage
 
 Mirrored builds are stored in GitHub Releases. Each build gets one release, tagged `mirror-<slug>-<version>-<platform>-<arch>`, holding:
@@ -371,7 +373,7 @@ cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), release discovery (asset selection, digest/size verification, license gating, rate limits, dry runs), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), release discovery (asset selection, digest/size verification, license gating, rate limits, dry runs), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, the installer picker (platform selection, digest/size display, stable download links), search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
