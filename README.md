@@ -288,6 +288,8 @@ Public catalog routes are read-only and only expose published applications. The 
 | `GET` | `/api/apps/{slug}` | Full detail: releases, license evidence, similar apps |
 | `GET` | `/api/apps/{slug}/releases` | Release history |
 | `GET` | `/api/apps/{slug}/alternatives` | Similar open-source apps |
+| `GET` | `/api/apps/{slug}/installers` | Approved, mirrored installers for an app |
+| `GET` | `/api/installers/{id}/download` | Stable redirect to a verified installer |
 | `GET` | `/api/categories` | Categories with application counts |
 | `GET` | `/api/categories/{slug}` | Category detail and apps |
 | `GET` | `/api/licenses` | License catalog and policy notes |
@@ -299,25 +301,40 @@ Public catalog routes are read-only and only expose published applications. The 
 
 Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type`, `health`, `sort`, `page`, `page_size`.
 
+### Installer assets
+
+FreeVault only serves a mirrored installer when all of these hold: the project license is on the redistribution allowlist, an administrator approved redistribution, an HTTPS mirror URL and a SHA-256 digest are recorded, and the asset status is `available`. Anything else remains a link to the publisher's official download. The public API never exposes raw mirror URLs; clients use the stable `/api/installers/{id}/download` redirect so the storage backend (GitHub Releases today, object storage later) can change without frontend changes.
+
+Administrators manage installer records with the shared bearer token:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/admin/installers` | List records (`application_id`, `status` filters) |
+| `POST` | `/api/admin/installers` | Register a build (upserts on platform + architecture + version) |
+| `PATCH` | `/api/admin/installers/{id}` | Record digest, mirror URL, approval, and status |
+| `DELETE` | `/api/admin/installers/{id}` | Remove a record |
+
+A `mirror_url` without a `sha256` is rejected, as is approval for a license outside the allowlist.
+
 ---
 
 ## Tests
 
-Backend (32 tests):
+Backend (47 tests):
 
 ```powershell
 cd backend
 ..\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Frontend (15 tests):
+Frontend (20 tests):
 
 ```powershell
 cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
@@ -334,7 +351,7 @@ npm run build
 backend/
   app/
     routers/          Public catalog, suggestions, and protected admin APIs
-    services/         Verification, discovery, search, releases, health, link checks
+    services/         Verification, discovery, search, releases, installer assets, health, link checks
     workers/          APScheduler jobs
     main.py           FastAPI app, security middleware, SPA serving
     models.py         SQLAlchemy schema

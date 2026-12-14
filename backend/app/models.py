@@ -154,6 +154,9 @@ class Application(Base):
     releases: Mapped[list["Release"]] = relationship(
         back_populates="application", cascade="all, delete-orphan", lazy="selectin"
     )
+    installers: Mapped[list["InstallerAsset"]] = relationship(
+        back_populates="application", cascade="all, delete-orphan", lazy="selectin"
+    )
     audit_logs: Mapped[list["AuditLog"]] = relationship(
         back_populates="application", cascade="all, delete-orphan"
     )
@@ -174,6 +177,58 @@ class Release(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     application: Mapped["Application"] = relationship(back_populates="releases")
+
+
+class InstallerAsset(Base):
+    """A downloadable installer for one application build.
+
+    Records stay useful even when FreeVault is not allowed to mirror a file:
+    ``official`` assets point at the publisher's own URL, while ``mirror``
+    assets require an admin to confirm redistribution and record a SHA-256.
+    """
+
+    __tablename__ = "installer_assets"
+    __table_args__ = (
+        UniqueConstraint(
+            "application_id",
+            "platform",
+            "architecture",
+            "version",
+            name="uq_installer_asset_build",
+        ),
+        Index("ix_installer_assets_app_status", "application_id", "status"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    application_id: Mapped[int] = mapped_column(
+        ForeignKey("applications.id", ondelete="CASCADE"), index=True
+    )
+    platform: Mapped[str] = mapped_column(String(20), index=True)
+    architecture: Mapped[str] = mapped_column(String(20), default="x64")
+    version: Mapped[str] = mapped_column(String(100))
+    file_name: Mapped[str] = mapped_column(String(255))
+
+    official_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    mirror_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    storage: Mapped[str] = mapped_column(String(20), default="official")
+    release_tag: Mapped[str | None] = mapped_column(String(120), nullable=True)
+
+    size_bytes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    content_type: Mapped[str | None] = mapped_column(String(120), nullable=True)
+
+    license_policy: Mapped[str] = mapped_column(String(30), default="official-only")
+    redistribution_approved: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+    application: Mapped["Application"] = relationship(back_populates="installers")
 
 
 class AuditLog(Base):

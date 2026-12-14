@@ -16,7 +16,7 @@ from .config import PROJECT_DIR, settings
 from .database import get_db, init_db, session_scope
 from .middleware import RateLimitMiddleware, SecurityHeadersMiddleware
 from .models import Application, Category
-from .routers import admin, apps, categories, comments, suggestions
+from .routers import admin, apps, categories, comments, installers, suggestions
 from .schemas import HealthResponse
 from .seed import seed_database
 from .workers.scheduler import start_scheduler, stop_scheduler
@@ -80,13 +80,15 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
     expose_headers=["X-Request-ID"],
     max_age=600,
 )
 
 app.include_router(apps.router)
+app.include_router(installers.router)
+app.include_router(installers.admin_router)
 app.include_router(comments.router)
 app.include_router(categories.router)
 app.include_router(suggestions.router)
