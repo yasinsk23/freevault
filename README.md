@@ -328,11 +328,27 @@ Mirrored builds are stored in GitHub Releases. Each build gets one release, tagg
 
 The storage layer is provider-agnostic, so an R2/S3 backend can be added later without changing API endpoints or the database schema.
 
+### Release discovery
+
+`POST /api/admin/installers/discover` inspects an application's GitHub releases, selects the best installer for a platform (MSI over EXE, native architecture over mismatches, never checksum/symbol/portable archives), downloads it with a size cap, and verifies:
+
+- the byte count against GitHub's reported asset size,
+- the SHA-256 against GitHub's published asset digest when available.
+
+It then mirrors the file through `upload_mirror()` and records an `installer_assets` row with `status=pending` and `redistribution_approved=false`. Nothing reaches users until an administrator approves the record. `dry_run` reports the chosen candidate without downloading.
+
+```json
+POST /api/admin/installers/discover
+{"slugs": ["rufus"], "platform": "windows", "dry_run": true}
+```
+
+Set `INSTALLER_MAX_DOWNLOAD_BYTES` (default 300 MiB) to match your runner's memory. Discovery runs sequentially to stay inside GitHub rate limits.
+
 ---
 
 ## Tests
 
-Backend (60 tests):
+Backend (74 tests):
 
 ```powershell
 cd backend
@@ -346,7 +362,7 @@ cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), release discovery (asset selection, digest/size verification, license gating, rate limits, dry runs), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
@@ -363,7 +379,7 @@ npm run build
 backend/
   app/
     routers/          Public catalog, suggestions, and protected admin APIs
-    services/         Verification, discovery, search, releases, installer assets, health, link checks
+    services/         Verification, discovery, search, releases, installer assets, mirroring, health, link checks
       storage/        Installer storage interface and GitHub Releases backend
     workers/          APScheduler jobs
     main.py           FastAPI app, security middleware, SPA serving

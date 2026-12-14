@@ -108,16 +108,41 @@ class GitHubClient:
         payload = await self._get(f"/repos/{owner}/{name}/releases/latest")
         if not payload:
             return None
+        return self._normalize_release(payload)
+
+    @staticmethod
+    def _normalize_release(payload: dict[str, Any]) -> dict[str, Any]:
         return {
             "version": payload.get("tag_name") or payload.get("name"),
             "name": payload.get("name"),
             "url": payload.get("html_url"),
             "published_at": _parse_date(payload.get("published_at")),
             "notes": (payload.get("body") or "")[:4000] or None,
+            "draft": bool(payload.get("draft")),
+            "prerelease": bool(payload.get("prerelease")),
             "assets": [
-                asset.get("name") for asset in (payload.get("assets") or []) if asset.get("name")
+                {
+                    "name": asset.get("name"),
+                    "size": asset.get("size"),
+                    "content_type": asset.get("content_type"),
+                    "digest": asset.get("digest"),
+                    "download_url": asset.get("browser_download_url"),
+                }
+                for asset in (payload.get("assets") or [])
+                if asset.get("name")
             ],
         }
+
+    async def get_releases(
+        self, owner: str, name: str, *, per_page: int = 15
+    ) -> list[dict[str, Any]]:
+        payload = await self._get(
+            f"/repos/{owner}/{name}/releases",
+            params={"per_page": max(1, min(per_page, 30))},
+        )
+        if not payload:
+            return []
+        return [self._normalize_release(item) for item in payload]
 
     async def get_repository(self, owner: str, name: str) -> dict[str, Any] | None:
         return await self._get(f"/repos/{owner}/{name}")

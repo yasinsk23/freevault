@@ -243,6 +243,14 @@ class RefreshRequest(BaseModel):
     limit: int = Field(default=50, ge=1, le=100)
 
 
+class InstallerDiscoveryRequest(BaseModel):
+    slugs: list[str] = Field(min_length=1, max_length=30)
+    platform: str = "windows"
+    architecture: str | None = None
+    force: bool = False
+    dry_run: bool = False
+
+
 class AuditRequest(BaseModel):
     check_links: bool = True
     limit: int = Field(default=100, ge=1, le=500)

@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     # Installer mirroring (Stage 2): GitHub Releases is the default backend.
     installer_storage_backend: str = "github"
     installer_mirror_repo: str | None = None
+    installer_max_download_bytes: int = 300 * 1024 * 1024
+    installer_download_timeout_seconds: float = 120.0
 
     enable_scheduler: bool = True
     seed_demo_data: bool = True
