@@ -14,13 +14,21 @@ from ..schemas import (
     AuditRequest,
     CommentModeration,
     DiscoveryRequest,
+    InstallerDiscoveryRequest,
     JobOut,
     QuarantineItem,
     RefreshRequest,
 )
 from ..services.discovery import run_discovery
 from ..services.health_audit import audit_health
+from ..services.installers import (
+    InstallerValidationError,
+    normalize_architecture,
+    normalize_platform,
+)
+from ..services.mirroring import mirror_applications
 from ..services.releases import refresh_releases
+from ..services.storage import StorageError, get_installer_storage
 from ..utils import utc_now
 
 
@@ -85,6 +93,47 @@ async def refresh_release_data(
         limit=payload.limit,
     )
     return {"summary": result}
+
+
+@router.post("/installers/discover")
+async def discover_installers(
+    payload: InstallerDiscoveryRequest,
+    db: Session = Depends(get_db),
+):
+    """Find, verify, and mirror installers for the given applications.
+
+    Discovered builds are stored as ``pending`` and are not redistributed until
+    an administrator approves them.
+    """
+
+    try:
+        platform = normalize_platform(payload.platform)
+        architecture = (
+            normalize_architecture(payload.architecture)
+            if payload.architecture
+            else None
+        )
+    except InstallerValidationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
+        ) from exc
+
+    try:
+        storage = get_installer_storage()
+    except StorageError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)
+        ) from exc
+
+    return await mirror_applications(
+        db,
+        payload.slugs,
+        platform=platform,
+        architecture=architecture,
+        force=payload.force,
+        dry_run=payload.dry_run,
+        storage=storage,
+    )
 
 
 @router.post("/audit")

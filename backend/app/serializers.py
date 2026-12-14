@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .models import Application, Category, License, Release
+from .models import Application, Category, InstallerAsset, License, Release
+from .services.installers import public_installers
 
 
 def category_summary(category: Category) -> dict:
@@ -34,6 +35,50 @@ def release_out(release: Release) -> dict:
         "fetched_at": release.fetched_at,
         "notes": release.notes,
     }
+
+
+def installer_out(asset: InstallerAsset) -> dict:
+    return {
+        "id": asset.id,
+        "platform": asset.platform,
+        "architecture": asset.architecture,
+        "version": asset.version,
+        "file_name": asset.file_name,
+        "size_bytes": asset.size_bytes,
+        "sha256": asset.sha256,
+        "content_type": asset.content_type,
+        "verified_at": asset.verified_at,
+        "download_url": f"/api/installers/{asset.id}/download",
+    }
+
+
+def installer_admin_out(asset: InstallerAsset) -> dict:
+    data = {
+        "id": asset.id,
+        "platform": asset.platform,
+        "architecture": asset.architecture,
+        "version": asset.version,
+        "file_name": asset.file_name,
+        "size_bytes": asset.size_bytes,
+        "sha256": asset.sha256,
+        "content_type": asset.content_type,
+        "verified_at": asset.verified_at,
+        "download_url": f"/api/installers/{asset.id}/download" if asset.id else None,
+        "application_id": asset.application_id,
+        "application_name": asset.application.name if asset.application else None,
+        "application_slug": asset.application.slug if asset.application else None,
+        "official_url": asset.official_url,
+        "mirror_url": asset.mirror_url,
+        "storage": asset.storage,
+        "release_tag": asset.release_tag,
+        "license_policy": asset.license_policy,
+        "redistribution_approved": asset.redistribution_approved,
+        "status": asset.status,
+        "notes": asset.notes,
+        "created_at": asset.created_at,
+        "updated_at": asset.updated_at,
+    }
+    return data
 
 
 def app_card(app: Application) -> dict:
@@ -90,6 +135,7 @@ def app_detail(app: Application, similar: list[Application] | None = None) -> di
                     reverse=True,
                 )
             ],
+            "installers": [installer_out(asset) for asset in public_installers(app)],
             "similar_apps": [app_card(item) for item in (similar or [])],
         }
     )

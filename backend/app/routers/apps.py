@@ -6,8 +6,9 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models import Application, Release
-from ..schemas import AppDetail, AppList, ReleaseOut, SearchResults
-from ..serializers import app_card, app_detail
+from ..schemas import AppDetail, AppList, InstallerList, ReleaseOut, SearchResults
+from ..serializers import app_card, app_detail, installer_out
+from ..services.installers import public_installers
 from ..services.search import (
     SearchParams,
     get_application,
@@ -165,6 +166,15 @@ def release_history(slug: str, db: Session = Depends(get_db)):
         }
         for release in releases
     ]
+
+
+@router.get("/{slug}/installers", response_model=InstallerList)
+def app_installers(slug: str, db: Session = Depends(get_db)):
+    application = get_application(db, slug)
+    if application is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Application not found.")
+    items = [installer_out(asset) for asset in public_installers(application)]
+    return {"items": items, "total": len(items)}
 
 
 @router.get("/{slug}/alternatives", response_model=list)

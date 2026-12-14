@@ -288,6 +288,8 @@ Public catalog routes are read-only and only expose published applications. The 
 | `GET` | `/api/apps/{slug}` | Full detail: releases, license evidence, similar apps |
 | `GET` | `/api/apps/{slug}/releases` | Release history |
 | `GET` | `/api/apps/{slug}/alternatives` | Similar open-source apps |
+| `GET` | `/api/apps/{slug}/installers` | Approved, mirrored installers for an app |
+| `GET` | `/api/installers/{id}/download` | Stable redirect to a verified installer |
 | `GET` | `/api/categories` | Categories with application counts |
 | `GET` | `/api/categories/{slug}` | Category detail and apps |
 | `GET` | `/api/licenses` | License catalog and policy notes |
@@ -299,25 +301,79 @@ Public catalog routes are read-only and only expose published applications. The 
 
 Catalog query parameters: `q`, `category`, `platform`, `license`, `software_type`, `health`, `sort`, `page`, `page_size`.
 
+### Installer assets
+
+FreeVault only serves a mirrored installer when all of these hold: the project license is on the redistribution allowlist, an administrator approved redistribution, an HTTPS mirror URL and a SHA-256 digest are recorded, and the asset status is `available`. Anything else remains a link to the publisher's official download. The public API never exposes raw mirror URLs; clients use the stable `/api/installers/{id}/download` redirect so the storage backend (GitHub Releases today, object storage later) can change without frontend changes.
+
+Administrators manage installer records with the shared bearer token:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/admin/installers` | List records (`application_id`, `status` filters) |
+| `POST` | `/api/admin/installers` | Register a build (upserts on platform + architecture + version) |
+| `PATCH` | `/api/admin/installers/{id}` | Record digest, mirror URL, approval, and status |
+| `POST` | `/api/admin/installers/{id}/verify` | Force a fresh size and SHA-256 check of the mirror |
+| `DELETE` | `/api/admin/installers/{id}` | Remove a record |
+
+A `mirror_url` without a `sha256` is rejected, as is approval for a license outside the allowlist.
+
+The download redirect is integrity-aware. When the last check is older than `INSTALLER_VERIFICATION_TTL_HOURS` (default 168), the backend streams the mirror through a SHA-256 hasher before redirecting. A size or digest mismatch sets the asset to `unavailable` and returns `409`; a temporary mirror outage returns `503` without withdrawing the approval. Verification streams the file, so memory use stays flat regardless of installer size. Use the admin `verify` endpoint to force the check after uploading or rotating a mirror.
+
+The app detail page turns approved installers into an install picker: it preselects the visitor's platform and architecture, shows build size and SHA-256, flags when a newer upstream release is tracked, and keeps the official download as a fallback. The desktop Tauri shell hands the stable download endpoint to the system browser, so mirrors still work without bundling binaries in the app.
+
+### Installer storage
+
+Mirrored builds are stored in GitHub Releases. Each build gets one release, tagged `mirror-<slug>-<version>-<platform>-<arch>`, holding:
+
+- the installer file
+- `SHA256SUMS` (GNU coreutils format)
+- `metadata.json` (source URL, digest, size, license, mirror time)
+
+`backend/app/services/storage/github.py` implements the `InstallerStorage` interface in `storage/base.py`. Set `INSTALLER_MIRROR_REPO=owner/repo` and provide a token with `contents: write`; in CI the built-in `GITHUB_TOKEN` is enough. Uploads replace an existing asset with the same name, and the returned `browser_download_url` is written to `installer_assets.mirror_url`.
+
+The storage layer is provider-agnostic, so an R2/S3 backend can be added later without changing API endpoints or the database schema.
+
+### Release discovery
+
+`POST /api/admin/installers/discover` inspects an application's GitHub releases, selects the best installer for a platform (MSI over EXE, native architecture over mismatches, never checksum/symbol/portable archives), downloads it with a size cap, and verifies:
+
+- the byte count against GitHub's reported asset size,
+- the SHA-256 against GitHub's published asset digest when available.
+
+It then mirrors the file through `upload_mirror()` and records an `installer_assets` row with `status=pending` and `redistribution_approved=false`. Nothing reaches users until an administrator approves the record. `dry_run` reports the chosen candidate without downloading.
+
+```json
+POST /api/admin/installers/discover
+{"slugs": ["rufus"], "platform": "windows", "dry_run": true}
+```
+
+Set `INSTALLER_MAX_DOWNLOAD_BYTES` (default 300 MiB) to match your runner's memory. Discovery runs sequentially to stay inside GitHub rate limits.
+
+### Curated mirrors
+
+`backend/app/installer_seed.py` ships seven verified Windows mirrors (Rufus, MPC-HC, HandBrake, KeePassXC, Audacity, OBS Studio, qBittorrent). Each was downloaded from the project's official GitHub release, checked against GitHub's published SHA-256 digest, uploaded to a `mirror-*` release, and re-verified after upload.
+
+They are seeded at startup when `SEED_INSTALLER_ASSETS=true` (default), so approved installs survive Render restarts. Seeding is idempotent and never overwrites administrator edits. Add new entries only after running discovery and verifying the digest.
+
 ---
 
 ## Tests
 
-Backend (32 tests):
+Backend (74 tests):
 
 ```powershell
 cd backend
 ..\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Frontend (15 tests):
+Frontend (20 tests):
 
 ```powershell
 cd frontend
 npm test
 ```
 
-The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, search behavior, catalog filtering, and the Explore route.
+The backend suite covers the license allowlist, quarantine/rejection rules, catalog filtering and pagination, search, category counts, featured/recent data, detail payloads, admin authentication, installer asset policy and publication rules, GitHub Releases storage (release creation, asset replacement, checksums, metadata, retries), release discovery (asset selection, digest/size verification, license gating, rate limits, dry runs), suggestion parsing and auto-publishing, and comment validation and moderation. Frontend tests cover formatting and URL safety, app cards and status badges, the installer picker (platform selection, digest/size display, stable download links), search behavior, catalog filtering, and the Explore route.
 
 Run a production build as a final check:
 
@@ -334,7 +390,8 @@ npm run build
 backend/
   app/
     routers/          Public catalog, suggestions, and protected admin APIs
-    services/         Verification, discovery, search, releases, health, link checks
+    services/         Verification, discovery, search, releases, installer assets, mirroring, health, link checks
+      storage/        Installer storage interface and GitHub Releases backend
     workers/          APScheduler jobs
     main.py           FastAPI app, security middleware, SPA serving
     models.py         SQLAlchemy schema

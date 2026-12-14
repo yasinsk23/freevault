@@ -60,6 +60,11 @@ export function getApiHealth(signal) {
   return request("/api/health", { signal });
 }
 
+export function installerDownloadUrl(path) {
+  if (!path || !path.startsWith("/api/installers/")) return null;
+  return `${API_ROOT}${path}`;
+}
+
 export function getApps(params = {}, signal) {
   return request(`/api/apps${buildQuery(params)}`, { signal });
 }

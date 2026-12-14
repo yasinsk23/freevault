@@ -45,6 +45,84 @@ class ReleaseOut(BaseModel):
     notes: str | None = None
 
 
+class InstallerOut(BaseModel):
+    id: int
+    platform: str
+    architecture: str
+    version: str
+    file_name: str
+    size_bytes: int | None = None
+    sha256: str | None = None
+    content_type: str | None = None
+    verified_at: datetime | None = None
+    download_url: str
+
+
+class InstallerList(BaseModel):
+    items: list[InstallerOut]
+    total: int
+
+
+class InstallerVerificationOut(BaseModel):
+    id: int
+    ok: bool
+    sha256: str | None = None
+    size_bytes: int | None = None
+    message: str
+    status: str
+    verified_at: datetime | None = None
+
+
+class InstallerAdminOut(InstallerOut):
+    download_url: str | None = None
+    application_id: int
+    application_name: str | None = None
+    application_slug: str | None = None
+    official_url: str | None = None
+    mirror_url: str | None = None
+    storage: str
+    release_tag: str | None = None
+    license_policy: str
+    redistribution_approved: bool
+    status: str
+    notes: str | None = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class InstallerCreate(BaseModel):
+    slug: str = Field(min_length=1, max_length=180)
+    platform: str
+    architecture: str = "x64"
+    version: str = Field(min_length=1, max_length=100)
+    file_name: str = Field(min_length=1, max_length=255)
+    official_url: str | None = Field(default=None, max_length=1000)
+    mirror_url: str | None = Field(default=None, max_length=1000)
+    storage: str = "official"
+    release_tag: str | None = Field(default=None, max_length=120)
+    size_bytes: int | None = Field(default=None, ge=0)
+    sha256: str | None = Field(default=None, max_length=64)
+    status: str = "pending"
+    redistribution_approved: bool = False
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class InstallerUpdate(BaseModel):
+    platform: str | None = None
+    architecture: str | None = None
+    version: str | None = Field(default=None, min_length=1, max_length=100)
+    file_name: str | None = Field(default=None, min_length=1, max_length=255)
+    official_url: str | None = Field(default=None, max_length=1000)
+    mirror_url: str | None = Field(default=None, max_length=1000)
+    storage: str | None = None
+    release_tag: str | None = Field(default=None, max_length=120)
+    size_bytes: int | None = Field(default=None, ge=0)
+    sha256: str | None = Field(default=None, max_length=64)
+    status: str | None = None
+    redistribution_approved: bool | None = None
+    notes: str | None = Field(default=None, max_length=2000)
+
+
 class AppCard(BaseModel):
     id: int
     name: str
@@ -87,6 +165,7 @@ class AppDetail(AppCard):
     created_at: datetime
     updated_at: datetime
     releases: list[ReleaseOut] = Field(default_factory=list)
+    installers: list[InstallerOut] = Field(default_factory=list)
     similar_apps: list[AppCard] = Field(default_factory=list)
 
 
@@ -172,6 +251,14 @@ class DiscoveryRequest(BaseModel):
 class RefreshRequest(BaseModel):
     slugs: list[str] | None = Field(default=None, max_length=100)
     limit: int = Field(default=50, ge=1, le=100)
+
+
+class InstallerDiscoveryRequest(BaseModel):
+    slugs: list[str] = Field(min_length=1, max_length=30)
+    platform: str = "windows"
+    architecture: str | None = None
+    force: bool = False
+    dry_run: bool = False
 
 
 class AuditRequest(BaseModel):
