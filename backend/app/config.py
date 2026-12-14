@@ -44,6 +44,7 @@ class Settings(BaseSettings):
 
     enable_scheduler: bool = True
     seed_demo_data: bool = True
+    seed_installer_assets: bool = True
     rate_limit_enabled: bool = True
 
     model_config = SettingsConfigDict(

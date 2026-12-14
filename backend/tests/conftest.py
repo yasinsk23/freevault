@@ -12,6 +12,7 @@ if TEST_DB.exists():
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB.as_posix()}"
 os.environ["ENABLE_SCHEDULER"] = "false"
 os.environ["SEED_DEMO_DATA"] = "true"
+os.environ["SEED_INSTALLER_ASSETS"] = "false"
 os.environ["RATE_LIMIT_ENABLED"] = "false"
 os.environ["ADMIN_API_TOKEN"] = "test-admin-token"
 os.environ["ENVIRONMENT"] = "test"

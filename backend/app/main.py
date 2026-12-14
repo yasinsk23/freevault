@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 from .config import PROJECT_DIR, settings
 from .database import get_db, init_db, session_scope
+from .installer_seed import seed_installers
 from .middleware import RateLimitMiddleware, SecurityHeadersMiddleware
 from .models import Application, Category
 from .routers import admin, apps, categories, comments, installers, suggestions
@@ -41,6 +42,11 @@ async def lifespan(_app: FastAPI):
             summary = seed_database(db)
             if summary["created"]:
                 logger.info("Seeded %s curated applications", summary["created"])
+        if settings.seed_installer_assets:
+            with session_scope() as db:
+                installers = seed_installers(db)
+                if installers["created"]:
+                    logger.info("Seeded %s verified installer mirrors", installers["created"])
     if settings.enable_scheduler:
         start_scheduler()
     logger.info(

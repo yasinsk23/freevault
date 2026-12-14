@@ -344,6 +344,12 @@ POST /api/admin/installers/discover
 
 Set `INSTALLER_MAX_DOWNLOAD_BYTES` (default 300 MiB) to match your runner's memory. Discovery runs sequentially to stay inside GitHub rate limits.
 
+### Curated mirrors
+
+`backend/app/installer_seed.py` ships seven verified Windows mirrors (Rufus, MPC-HC, HandBrake, KeePassXC, Audacity, OBS Studio, qBittorrent). Each was downloaded from the project's official GitHub release, checked against GitHub's published SHA-256 digest, uploaded to a `mirror-*` release, and re-verified after upload.
+
+They are seeded at startup when `SEED_INSTALLER_ASSETS=true` (default), so approved installs survive Render restarts. Seeding is idempotent and never overwrites administrator edits. Add new entries only after running discovery and verifying the digest.
+
 ---
 
 ## Tests
