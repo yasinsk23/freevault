@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     github_token: str | None = None
     github_api_url: str = "https://api.github.com"
     github_uploads_url: str = "https://uploads.github.com"
-    github_timeout_seconds: float = 20.0
+    github_timeout_seconds: float = 300.0
 
     # Installer mirroring (Stage 2): GitHub Releases is the default backend.
     installer_storage_backend: str = "github"

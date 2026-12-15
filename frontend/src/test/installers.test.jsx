@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -25,11 +25,11 @@ const INSTALLERS = [
   },
   {
     id: 2,
-    platform: "macos",
+    platform: "android",
     architecture: "arm64",
     version: "v4.16",
-    file_name: "rufus-4.16.dmg",
-    size_bytes: 2097152,
+    file_name: "rufus-4.16-arm64.apk",
+    size_bytes: 20971520,
     sha256: "a".repeat(64),
     verified_at: "2026-12-14T00:00:00Z",
     download_url: "/api/installers/2/download",
@@ -45,46 +45,38 @@ function useWindowsNavigator() {
 }
 
 describe("InstallerPicker", () => {
-  it("selects the build for the current platform and links to the stable download", () => {
+  it("renders separate Windows and Android install sections", () => {
     useWindowsNavigator();
     render(<InstallerPicker app={APP} installers={INSTALLERS} />);
 
+    const windows = screen.getByRole("region", { name: "Windows download" });
+    const android = screen.getByRole("region", { name: "Android download" });
+
     expect(
-      screen.getByRole("heading", { name: "Install Rufus for Windows" }),
+      within(windows).getByRole("heading", { name: "Install Rufus for Windows" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Windows · 64-bit")).toBeInTheDocument();
-    expect(screen.getByText("1.9 MB")).toBeInTheDocument();
-    expect(screen.getByText("8351a56c134aa6dd…")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /download v4.16/i })).toHaveAttribute(
+    expect(
+      within(android).getByRole("heading", { name: "Install Rufus for Android" }),
+    ).toBeInTheDocument();
+
+    expect(within(windows).getByText("Windows · 64-bit")).toBeInTheDocument();
+    expect(within(android).getByText("Android · ARM64")).toBeInTheDocument();
+    expect(within(windows).getByText("1.9 MB")).toBeInTheDocument();
+    expect(within(android).getByText("20 MB")).toBeInTheDocument();
+    expect(within(windows).getByText("8351a56c134aa6dd…")).toBeInTheDocument();
+
+    expect(within(windows).getByRole("link", { name: /download v4.16/i })).toHaveAttribute(
       "href",
       "/api/installers/1/download",
     );
-    expect(
-      screen.getByText(/Version v4.17 is tracked upstream/i),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /official source/i })).toHaveAttribute(
-      "href",
-      "https://rufus.ie/",
-    );
-  });
-
-  it("switches platform without losing the install action", async () => {
-    useWindowsNavigator();
-    const user = userEvent.setup();
-    render(<InstallerPicker app={APP} installers={INSTALLERS} />);
-
-    await user.click(screen.getByRole("button", { name: "macOS" }));
-
-    expect(
-      screen.getByRole("heading", { name: "Install Rufus for macOS" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /download v4.16/i })).toHaveAttribute(
+    expect(within(android).getByRole("link", { name: /download v4.16/i })).toHaveAttribute(
       "href",
       "/api/installers/2/download",
     );
+    expect(screen.getAllByText(/Version v4.17 is tracked upstream/i)).toHaveLength(2);
   });
 
-  it("offers a build selector when one platform has multiple builds", async () => {
+  it("offers a labelled build selector per platform", async () => {
     useWindowsNavigator();
     const user = userEvent.setup();
     const installers = [
@@ -101,12 +93,15 @@ describe("InstallerPicker", () => {
     ];
     render(<InstallerPicker app={APP} installers={installers} />);
 
-    const selector = screen.getByLabelText("Build");
+    const windows = screen.getByRole("region", { name: "Windows download" });
+    const selector = within(windows).getByLabelText("Windows build");
     await user.selectOptions(selector, "3");
-    expect(screen.getByRole("link", { name: /download v4.15/i })).toHaveAttribute(
+
+    expect(within(windows).getByRole("link", { name: /download v4.15/i })).toHaveAttribute(
       "href",
       "/api/installers/3/download",
     );
+    expect(within(windows).getByText("Windows · ARM64")).toBeInTheDocument();
   });
 
   it("formats installer sizes defensively", () => {

@@ -141,11 +141,64 @@ def test_asset_selection_prefers_native_installer():
     assert select_installer_asset(_release([]), "windows") is None
 
 
+def test_select_android_apk():
+    android = _release(
+        [
+            _asset("app-arm64-v8a-release.apk"),
+            _asset("app-armeabi-v7a-release.apk"),
+            _asset("app-universal.apk"),
+            _asset("app-source.zip"),
+        ]
+    )
+    selected = select_installer_asset(android, "android", "arm64")
+    assert selected is not None
+    assert selected.asset["name"] == "app-arm64-v8a-release.apk"
+    assert selected.architecture == "arm64"
+
+    universal = _release([_asset("app-universal.apk")])
+    assert select_installer_asset(universal, "android").asset["name"] == "app-universal.apk"
+
+    mixed = _release(
+        [
+            _asset("app-x86_64-release.apk"),
+            _asset("app-arm64-v8a-release.apk"),
+            _asset("app-universal.apk"),
+        ]
+    )
+    assert select_installer_asset(mixed, "android").asset["name"] == "app-universal.apk"
+
+    arm_only = _release(
+        [_asset("app-x86_64-release.apk"), _asset("app-arm64-v8a-release.apk")]
+    )
+    assert (
+        select_installer_asset(arm_only, "android").asset["name"]
+        == "app-arm64-v8a-release.apk"
+    )
+
+
+def test_ignores_beta_and_nightly_builds():
+    release = _release(
+        [
+            _asset("App-1.0-beta-setup.exe"),
+            _asset("App-1.0-setup-x64.exe"),
+        ]
+    )
+    assert (
+        select_installer_asset(release, "windows", "x64").asset["name"]
+        == "App-1.0-setup-x64.exe"
+    )
+
+    preview_only = _release([_asset("App-1.0-beta-setup.exe")])
+    assert select_installer_asset(preview_only, "windows", "x64") is None
+
+
 def test_detect_architecture():
     assert detect_architecture("App-win64.exe") == "x64"
     assert detect_architecture("App-aarch64.dmg") == "arm64"
     assert detect_architecture("App-x86.msi") == "x86"
     assert detect_architecture("HandBrake-1.11.2-x86_64-Win_GUI.exe") == "x64"
+    assert detect_architecture("App-arm64-v8a-release.apk") == "arm64"
+    assert detect_architecture("App-armeabi-v7a-release.apk") == "armv7"
     assert detect_architecture("App.exe") is None
 
 

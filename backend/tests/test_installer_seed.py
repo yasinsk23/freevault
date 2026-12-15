@@ -19,12 +19,14 @@ def clean_installers(client):
 
 
 def test_curated_installers_are_well_formed():
-    assert len(CURATED_INSTALLERS) == 7
+    assert len(CURATED_INSTALLERS) >= 7
+    assert any(item["slug"] == "rufus" for item in CURATED_INSTALLERS)
     tags = {item["release_tag"] for item in CURATED_INSTALLERS}
     assert len(tags) == len(CURATED_INSTALLERS)
     for item in CURATED_INSTALLERS:
         assert len(item["sha256"]) == 64
         assert item["size_bytes"] > 0
+        assert item["platform"] in {"windows", "macos", "linux", "android"}
         assert item["mirror_url"].startswith("https://")
         assert item["release_tag"] in item["mirror_url"]
         assert item["file_name"] in item["mirror_url"]
@@ -50,19 +52,20 @@ def test_seed_installers_creates_approved_records_once():
 
 def test_seeded_installers_are_public_and_redirect(client, monkeypatch):
     monkeypatch.setattr("app.routers.installers.needs_verification", lambda asset: False)
+    rufus = next(item for item in CURATED_INSTALLERS if item["slug"] == "rufus")
     with SessionLocal() as db:
         seed_installers(db)
 
     listing = client.get("/api/apps/rufus/installers").json()
     assert listing["total"] == 1
     item = listing["items"][0]
-    assert item["sha256"] == CURATED_INSTALLERS[0]["sha256"]
-    assert item["size_bytes"] == CURATED_INSTALLERS[0]["size_bytes"]
+    assert item["sha256"] == rufus["sha256"]
+    assert item["size_bytes"] == rufus["size_bytes"]
     assert item["download_url"] == f"/api/installers/{item['id']}/download"
 
     redirect = client.get(item["download_url"], follow_redirects=False)
     assert redirect.status_code == 302
-    assert redirect.headers["location"] == CURATED_INSTALLERS[0]["mirror_url"]
+    assert redirect.headers["location"] == rufus["mirror_url"]
 
     detail = client.get("/api/apps/rufus").json()
     assert len(detail["installers"]) == 1

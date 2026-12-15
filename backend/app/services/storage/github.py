@@ -98,7 +98,7 @@ class GitHubReleaseStorage(InstallerStorage):
                 headers["Authorization"] = f"Bearer {self.token}"
             self._client = httpx.AsyncClient(
                 headers=headers,
-                timeout=self.timeout,
+                timeout=httpx.Timeout(self.timeout, connect=min(10.0, self.timeout)),
                 follow_redirects=True,
             )
             self._owns_client = True

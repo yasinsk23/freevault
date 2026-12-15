@@ -38,6 +38,7 @@ PLATFORM_EXTENSIONS: dict[str, set[str]] = {
     "windows": {".exe", ".msi"},
     "macos": {".dmg", ".pkg"},
     "linux": {".appimage", ".deb", ".rpm"},
+    "android": {".apk"},
 }
 
 EXCLUDED_TOKENS = (
@@ -53,8 +54,8 @@ EXCLUDED_TOKENS = (
 )
 
 ARCH_TOKENS: dict[str, tuple[str, ...]] = {
-    "arm64": ("arm64", "aarch64", "armv8"),
-    "armv7": ("armv7", "armhf"),
+    "arm64": ("arm64-v8a", "arm64", "aarch64", "armv8"),
+    "armv7": ("armeabi-v7a", "armeabi", "armv7", "armhf"),
     "x64": ("x86_64", "x86-64", "x64", "amd64", "win64", "64-bit", "64bit"),
     "x86": ("win32", "x86", "i386", "i686", "32-bit", "32bit"),
 }
@@ -103,6 +104,7 @@ def _score_asset(file_name: str, platform: str, architecture: str | None) -> int
 
     score = {
         ".msi": 44,
+        ".apk": 46,
         ".dmg": 44,
         ".appimage": 44,
         ".pkg": 42,
@@ -111,6 +113,13 @@ def _score_asset(file_name: str, platform: str, architecture: str | None) -> int
         ".rpm": 32,
     }.get(suffix, 0)
 
+    if not architecture or architecture == "universal":
+        if "universal" in lowered or "all-arch" in lowered or "all_arch" in lowered:
+            score += 6
+    if any(token in lowered for token in ("beta", "nightly", "canary", "alpha")):
+        # Never publish a preview channel build, even when a repository does not
+        # flag the release itself as a prerelease (e.g. Brave's nightly tags).
+        return None
     if "portable" in lowered:
         score -= 30
     if "setup" in lowered or "install" in lowered:
@@ -119,6 +128,18 @@ def _score_asset(file_name: str, platform: str, architecture: str | None) -> int
     detected = detect_architecture(file_name)
     if architecture and detected:
         score += 12 if detected == architecture else -70
+    elif platform == "android":
+        # Most phones are arm64; x86/x86_64 APKs are emulator or Chromebook builds.
+        if detected == "arm64":
+            score += 12
+        elif detected == "armv7":
+            score += 4
+        elif detected in {"x64", "x86"}:
+            score -= 40
+        if not architecture and (
+            "universal" in lowered or "all-arch" in lowered
+        ):
+            score += 12
     elif detected == "x64":
         score += 10
     elif detected == "x86":

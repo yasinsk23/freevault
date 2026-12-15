@@ -19,6 +19,8 @@ const PLATFORM_LABELS = {
   android: "Android",
 };
 
+const PLATFORM_ORDER = ["windows", "android", "macos", "linux"];
+
 const ARCH_LABELS = {
   x64: "64-bit",
   x86: "32-bit",
@@ -30,9 +32,9 @@ const ARCH_LABELS = {
 function detectPlatform() {
   if (typeof navigator === "undefined") return null;
   const agent = `${navigator.userAgent} ${navigator.platform || ""}`.toLowerCase();
+  if (agent.includes("android")) return "android";
   if (agent.includes("win")) return "windows";
   if (agent.includes("mac") || agent.includes("iphone") || agent.includes("ipad")) return "macos";
-  if (agent.includes("android")) return "android";
   if (agent.includes("linux")) return "linux";
   return null;
 }
@@ -40,8 +42,8 @@ function detectPlatform() {
 function detectArchitecture() {
   if (typeof navigator === "undefined") return null;
   const agent = `${navigator.userAgent} ${navigator.platform || ""}`.toLowerCase();
-  if (agent.includes("arm64") || agent.includes("aarch64")) return "arm64";
-  if (agent.includes("armv7")) return "armv7";
+  if (agent.includes("arm64") || agent.includes("aarch64") || agent.includes("armv8")) return "arm64";
+  if (agent.includes("armv7") || agent.includes("armeabi")) return "armv7";
   if (agent.includes("win64") || agent.includes("x86_64") || agent.includes("x64")) return "x64";
   return null;
 }
@@ -63,53 +65,23 @@ function normalizedVersion(value) {
   return String(value || "").trim().replace(/^v/i, "").toLowerCase();
 }
 
-function defaultBuild(installers) {
-  const platform = detectPlatform();
+function preferredBuild(builds) {
   const architecture = detectArchitecture();
-  const byPlatform = installers.filter((item) => item.platform === platform);
-  const pool = byPlatform.length ? byPlatform : installers;
   return (
-    pool.find((item) => item.architecture === architecture) ||
-    pool.find((item) => item.architecture === "universal") ||
-    pool.find((item) => item.architecture === "x64") ||
-    pool[0]
+    builds.find((item) => item.architecture === architecture) ||
+    builds.find((item) => item.architecture === "universal") ||
+    builds.find((item) => item.architecture === "x64") ||
+    builds[0]
   );
 }
 
-export default function InstallerPicker({ app, installers = [] }) {
-  const platforms = useMemo(
-    () => [...new Set(installers.map((item) => item.platform))].sort(),
-    [installers],
-  );
-  const initial = useMemo(() => defaultBuild(installers), [installers]);
-  const [platform, setPlatform] = useState(initial?.platform || platforms[0] || "windows");
+function InstallerSection({ app, platform, installers }) {
+  const platformLabel = PLATFORM_LABELS[platform] || platform;
+  const initial = useMemo(() => preferredBuild(installers), [installers]);
   const [buildId, setBuildId] = useState(initial?.id ?? null);
-
-  const builds = useMemo(
-    () => installers.filter((item) => item.platform === platform),
-    [installers, platform],
-  );
-  const selected =
-    builds.find((item) => item.id === buildId) ||
-    builds.find((item) => item.architecture === initial?.architecture) ||
-    builds[0];
-
-  const selectPlatform = (nextPlatform) => {
-    setPlatform(nextPlatform);
-    const nextBuild = installers.find(
-      (item) => item.platform === nextPlatform && item.architecture === "x64",
-    );
-    setBuildId(
-      nextBuild?.id ||
-        installers.find((item) => item.platform === nextPlatform)?.id ||
-        null,
-    );
-  };
-
-  if (!selected) return null;
+  const selected = installers.find((item) => item.id === buildId) || installers[0];
 
   const downloadUrl = installerDownloadUrl(selected.download_url);
-  const platformLabel = PLATFORM_LABELS[selected.platform] || selected.platform;
   const architectureLabel =
     ARCH_LABELS[selected.architecture] || selected.architecture || "Any";
   const newerRelease =
@@ -118,38 +90,20 @@ export default function InstallerPicker({ app, installers = [] }) {
   const officialUrl = safeExternalUrl(app?.download_url);
 
   return (
-    <div className="installer-picker" id="installer-store">
-      <div className="installer-picker-head">
-        <span className="side-eyebrow">Verified install</span>
-        <h2>
-          Install {app?.name || "this app"} for {platformLabel}
-        </h2>
-      </div>
+    <section className="installer-section" aria-label={`${platformLabel} download`}>
+      <h2>
+        Install {app?.name || "this app"} for {platformLabel}
+      </h2>
 
-      {platforms.length > 1 && (
-        <div className="installer-platforms" role="group" aria-label="Choose a platform">
-          {platforms.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={`installer-platform ${item === platform ? "is-active" : ""}`}
-              aria-pressed={item === platform}
-              onClick={() => selectPlatform(item)}
-            >
-              {PLATFORM_LABELS[item] || item}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {builds.length > 1 && (
+      {installers.length > 1 && (
         <label className="installer-build-select">
-          <span>Build</span>
+          <span>{platformLabel} build</span>
           <select
+            aria-label={`${platformLabel} build`}
             value={selected.id}
             onChange={(event) => setBuildId(Number(event.target.value))}
           >
-            {builds.map((item) => (
+            {installers.map((item) => (
               <option key={item.id} value={item.id}>
                 {ARCH_LABELS[item.architecture] || item.architecture} · {item.version}
               </option>
@@ -219,6 +173,44 @@ export default function InstallerPicker({ app, installers = [] }) {
           </>
         )}
       </p>
+    </section>
+  );
+}
+
+export default function InstallerPicker({ app, installers = [] }) {
+  const platforms = useMemo(() => {
+    const present = [...new Set(installers.map((item) => item.platform))];
+    const rank = (value) => {
+      const index = PLATFORM_ORDER.indexOf(value);
+      return index === -1 ? PLATFORM_ORDER.length : index;
+    };
+    return present.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  }, [installers]);
+
+  const currentPlatform = detectPlatform();
+  const orderedPlatforms = useMemo(() => {
+    if (!currentPlatform || !platforms.includes(currentPlatform)) return platforms;
+    return [currentPlatform, ...platforms.filter((item) => item !== currentPlatform)];
+  }, [platforms, currentPlatform]);
+
+  if (!orderedPlatforms.length) return null;
+
+  return (
+    <div className="installer-picker" id="installer-store">
+      <div className="installer-picker-head">
+        <span className="side-eyebrow">Verified installs</span>
+      </div>
+      {orderedPlatforms.map((platform) => {
+        const builds = installers.filter((item) => item.platform === platform);
+        return (
+          <InstallerSection
+            key={platform}
+            app={app}
+            platform={platform}
+            installers={builds}
+          />
+        );
+      })}
     </div>
   );
 }

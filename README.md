@@ -319,7 +319,7 @@ A `mirror_url` without a `sha256` is rejected, as is approval for a license outs
 
 The download redirect is integrity-aware. When the last check is older than `INSTALLER_VERIFICATION_TTL_HOURS` (default 168), the backend streams the mirror through a SHA-256 hasher before redirecting. A size or digest mismatch sets the asset to `unavailable` and returns `409`; a temporary mirror outage returns `503` without withdrawing the approval. Verification streams the file, so memory use stays flat regardless of installer size. Use the admin `verify` endpoint to force the check after uploading or rotating a mirror.
 
-The app detail page turns approved installers into an install picker: it preselects the visitor's platform and architecture, shows build size and SHA-256, flags when a newer upstream release is tracked, and keeps the official download as a fallback. The desktop Tauri shell hands the stable download endpoint to the system browser, so mirrors still work without bundling binaries in the app.
+The app detail page groups approved installers into separate **Windows** and **Android** sections (plus macOS/Linux when available). Each section preselects the visitor's architecture, shows build size and SHA-256, flags when a newer upstream release is tracked, and keeps the official download as a fallback. The desktop Tauri shell hands the stable download endpoint to the system browser, so mirrors still work without bundling binaries in the app.
 
 ### Installer storage
 
@@ -335,7 +335,7 @@ The storage layer is provider-agnostic, so an R2/S3 backend can be added later w
 
 ### Release discovery
 
-`POST /api/admin/installers/discover` inspects an application's GitHub releases, selects the best installer for a platform (MSI over EXE, native architecture over mismatches, never checksum/symbol/portable archives), downloads it with a size cap, and verifies:
+`POST /api/admin/installers/discover` inspects an application's GitHub releases, selects the best installer for a platform (MSI over EXE, APK for Android, native architecture over mismatches, never checksum/symbol/portable archives, never beta/nightly/canary builds), downloads it with a size cap, and verifies:
 
 - the byte count against GitHub's reported asset size,
 - the SHA-256 against GitHub's published asset digest when available.
