@@ -75,6 +75,11 @@ function preferredBuild(builds) {
   );
 }
 
+function platformRank(value) {
+  const index = PLATFORM_ORDER.indexOf(value);
+  return index === -1 ? PLATFORM_ORDER.length : index;
+}
+
 function InstallerSection({ app, platform, installers }) {
   const platformLabel = PLATFORM_LABELS[platform] || platform;
   const initial = useMemo(() => preferredBuild(installers), [installers]);
@@ -177,15 +182,102 @@ function InstallerSection({ app, platform, installers }) {
   );
 }
 
-export default function InstallerPicker({ app, installers = [] }) {
+function DirectDownloadSection({ app, platform, download }) {
+  const platformLabel = PLATFORM_LABELS[platform] || platform;
+  const downloadUrl = safeExternalUrl(download.url);
+  const architectureLabel =
+    ARCH_LABELS[download.architecture] || download.architecture || "Any";
+  const officialUrl = safeExternalUrl(app?.download_url);
+
+  return (
+    <section
+      className="installer-section installer-section--direct"
+      aria-label={`${platformLabel} direct download`}
+    >
+      <h2>
+        Install {app?.name || "this app"} for {platformLabel}
+      </h2>
+      <span className="installer-direct-badge">Official direct download</span>
+
+      <a
+        className="button button--primary installer-download"
+        href={downloadUrl || "#"}
+        target="_blank"
+        rel="noreferrer"
+        aria-disabled={!downloadUrl}
+      >
+        <Download size={16} aria-hidden="true" />
+        Download {download.version || "latest"}
+        <ArrowUpRight size={14} aria-hidden="true" className="button-tail" />
+      </a>
+
+      <dl className="installer-facts">
+        <div>
+          <dt>
+            <Cpu size={13} aria-hidden="true" /> Platform
+          </dt>
+          <dd>
+            {platformLabel} · {architectureLabel}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <HardDrive size={13} aria-hidden="true" /> Size
+          </dt>
+          <dd>{formatBytes(download.size_bytes)}</dd>
+        </div>
+        <div>
+          <dt>
+            <ShieldCheck size={13} aria-hidden="true" /> SHA-256
+          </dt>
+          <dd className="installer-digest" title={download.sha256 || ""}>
+            <code>{download.sha256 ? `${download.sha256.slice(0, 16)}…` : "Not published"}</code>
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Info size={13} aria-hidden="true" /> File
+          </dt>
+          <dd className="installer-file-name" title={download.file_name}>
+            {download.file_name}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="side-fine-print">
+        This button downloads {download.file_name} straight from the publisher&apos;s
+        official release. FreeVault does not host, modify, or scan this file.
+        {officialUrl && (
+          <>
+            {" "}
+            <a className="side-link" href={officialUrl} target="_blank" rel="noreferrer">
+              Project page <ArrowUpRight size={11} aria-hidden="true" />
+            </a>
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
+
+export default function InstallerPicker({ app, installers = [], directDownloads = [] }) {
+  const mirrorPlatforms = useMemo(
+    () => [...new Set(installers.map((item) => item.platform))],
+    [installers],
+  );
+  const directByPlatform = useMemo(() => {
+    const grouped = new Map();
+    for (const item of directDownloads) {
+      if (!grouped.has(item.platform)) grouped.set(item.platform, []);
+      grouped.get(item.platform).push(item);
+    }
+    return grouped;
+  }, [directDownloads]);
+
   const platforms = useMemo(() => {
-    const present = [...new Set(installers.map((item) => item.platform))];
-    const rank = (value) => {
-      const index = PLATFORM_ORDER.indexOf(value);
-      return index === -1 ? PLATFORM_ORDER.length : index;
-    };
-    return present.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-  }, [installers]);
+    const present = [...new Set([...mirrorPlatforms, ...directByPlatform.keys()])];
+    return present.sort((a, b) => platformRank(a) - platformRank(b) || a.localeCompare(b));
+  }, [mirrorPlatforms, directByPlatform]);
 
   const currentPlatform = detectPlatform();
   const orderedPlatforms = useMemo(() => {
@@ -198,16 +290,29 @@ export default function InstallerPicker({ app, installers = [] }) {
   return (
     <div className="installer-picker" id="installer-store">
       <div className="installer-picker-head">
-        <span className="side-eyebrow">Verified installs</span>
+        <span className="side-eyebrow">
+          {mirrorPlatforms.length ? "Verified installs" : "Official downloads"}
+        </span>
       </div>
       {orderedPlatforms.map((platform) => {
         const builds = installers.filter((item) => item.platform === platform);
+        if (builds.length) {
+          return (
+            <InstallerSection
+              key={platform}
+              app={app}
+              platform={platform}
+              installers={builds}
+            />
+          );
+        }
+        const direct = preferredBuild(directByPlatform.get(platform) || []);
         return (
-          <InstallerSection
+          <DirectDownloadSection
             key={platform}
             app={app}
             platform={platform}
-            installers={builds}
+            download={direct}
           />
         );
       })}

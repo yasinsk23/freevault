@@ -147,6 +147,17 @@ class AppCard(BaseModel):
     last_activity: datetime | None
 
 
+class DirectDownloadOut(BaseModel):
+    platform: str
+    architecture: str
+    version: str
+    file_name: str
+    size_bytes: int | None = None
+    sha256: str | None = None
+    url: str
+    release_url: str | None = None
+
+
 class AppDetail(AppCard):
     description: str
     features: list[str]
@@ -166,6 +177,7 @@ class AppDetail(AppCard):
     updated_at: datetime
     releases: list[ReleaseOut] = Field(default_factory=list)
     installers: list[InstallerOut] = Field(default_factory=list)
+    direct_downloads: list[DirectDownloadOut] = Field(default_factory=list)
     similar_apps: list[AppCard] = Field(default_factory=list)
 
 

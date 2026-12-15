@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .direct_downloads import direct_downloads_for
 from .models import Application, Category, InstallerAsset, License, Release
 from .services.installers import public_installers
 
@@ -136,6 +137,7 @@ def app_detail(app: Application, similar: list[Application] | None = None) -> di
                 )
             ],
             "installers": [installer_out(asset) for asset in public_installers(app)],
+            "direct_downloads": direct_downloads_for(app),
             "similar_apps": [app_card(item) for item in (similar or [])],
         }
     )

@@ -198,6 +198,8 @@ export default function AppDetail() {
   const isGitHub = repository?.includes("github.com");
   const hasAlternatives = (app.similar_apps || []).length > 0;
   const installers = app.installers || [];
+  const directDownloads = app.direct_downloads || [];
+  const hasDownloads = installers.length > 0 || directDownloads.length > 0;
 
   return (
     <main id="main-content" className="app-main detail-page" style={{ "--accent": accent }}>
@@ -241,10 +243,10 @@ export default function AppDetail() {
           </div>
 
           <div className="detail-actions">
-            {installers.length > 0 ? (
+            {hasDownloads ? (
               <a className="button button--primary" href="#installer-store">
                 <Download size={16} aria-hidden="true" />
-                Install with FreeVault
+                {installers.length > 0 ? "Install with FreeVault" : "Get download links"}
               </a>
             ) : (
               <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
@@ -313,7 +315,9 @@ export default function AppDetail() {
                     <span>
                       {installers.length > 0
                         ? "FreeVault re-checks this build's size and SHA-256 before serving it. Installation still happens on your device; FreeVault never runs installers or applications."
-                        : "FreeVault never runs installers or application binaries. Always verify you are downloading from the official site linked here."}
+                        : directDownloads.length > 0
+                          ? "These links point at the publisher's official release files. FreeVault does not host or modify them, and installation still happens on your device."
+                          : "FreeVault never runs installers or application binaries. Always verify you are downloading from the official site linked here."}
                     </span>
                   </div>
                 </div>
@@ -384,8 +388,12 @@ export default function AppDetail() {
           <aside className="detail-side" aria-label="Application facts">
             <div className="side-card side-card--download">
               <span className="side-eyebrow">Ready to try it?</span>
-              {installers.length > 0 ? (
-                <InstallerPicker app={app} installers={installers} />
+              {hasDownloads ? (
+                <InstallerPicker
+                  app={app}
+                  installers={installers}
+                  directDownloads={directDownloads}
+                />
               ) : (
                 <>
                   <h2>Get {app.name} from the official source.</h2>
@@ -402,7 +410,9 @@ export default function AppDetail() {
               <p className="side-fine-print">
                 {installers.length > 0
                   ? "FreeVault only mirrors builds whose license permits redistribution and whose digest an administrator approved."
-                  : "FreeVault links directly to official project pages. We never host downloads or bundle installers."}
+                  : directDownloads.length > 0
+                    ? "Direct links point at the publisher's own release assets. FreeVault does not host or modify those files."
+                    : "FreeVault links directly to official project pages. We never host downloads or bundle installers."}
               </p>
             </div>
 

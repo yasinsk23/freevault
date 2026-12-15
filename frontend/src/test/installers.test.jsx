@@ -110,4 +110,76 @@ describe("InstallerPicker", () => {
     expect(formatBytes(512)).toBe("512 B");
     expect(formatBytes(193809816)).toBe("185 MB");
   });
+
+  it("renders direct publisher links when no verified mirror exists", () => {
+    useWindowsNavigator();
+    const directDownloads = [
+      {
+        platform: "windows",
+        architecture: "x64",
+        version: "v4.17",
+        file_name: "rufus-4.17.exe",
+        size_bytes: 2100000,
+        sha256: "c".repeat(64),
+        url: "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.exe",
+        release_url: "https://github.com/pbatard/rufus/releases/tag/v4.17",
+      },
+      {
+        platform: "macos",
+        architecture: "universal",
+        version: "v4.17",
+        file_name: "rufus-4.17.dmg",
+        size_bytes: 3200000,
+        sha256: null,
+        url: "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.dmg",
+        release_url: "https://github.com/pbatard/rufus/releases/tag/v4.17",
+      },
+    ];
+
+    render(<InstallerPicker app={APP} installers={[]} directDownloads={directDownloads} />);
+
+    const windows = screen.getByRole("region", { name: "Windows direct download" });
+    const macos = screen.getByRole("region", { name: "macOS direct download" });
+
+    expect(screen.getByText("Official downloads")).toBeInTheDocument();
+    expect(within(windows).getByText("Official direct download")).toBeInTheDocument();
+    expect(within(windows).getByText("Windows · 64-bit")).toBeInTheDocument();
+    expect(within(windows).getByText("2.0 MB")).toBeInTheDocument();
+    expect(within(macos).getByText("macOS · Universal")).toBeInTheDocument();
+    expect(within(macos).getByText("Not published")).toBeInTheDocument();
+
+    const link = within(windows).getByRole("link", { name: /download v4.17/i });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.exe",
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(
+      within(windows).getByText(/this button downloads rufus-4.17.exe straight from the publisher/i),
+    ).toBeInTheDocument();
+  });
+
+  it("shows a verified section and a direct section side by side", () => {
+    useWindowsNavigator();
+    const directDownloads = [
+      {
+        platform: "android",
+        architecture: "arm64",
+        version: "v4.17",
+        file_name: "rufus-4.17.apk",
+        size_bytes: 20000000,
+        sha256: null,
+        url: "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.apk",
+        release_url: null,
+      },
+    ];
+
+    render(
+      <InstallerPicker app={APP} installers={[INSTALLERS[0]]} directDownloads={directDownloads} />,
+    );
+
+    expect(screen.getByText("Verified installs")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Windows download" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Android direct download" })).toBeInTheDocument();
+  });
 });

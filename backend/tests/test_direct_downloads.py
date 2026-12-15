@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import json
+
+from app import direct_downloads
+
+
+def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
+    catalog_file = tmp_path / "direct_downloads.json"
+    catalog_file.write_text(
+        json.dumps(
+            {
+                "rufus": [
+                    {
+                        "platform": "windows",
+                        "architecture": "x64",
+                        "version": "v4.17",
+                        "file_name": "rufus-4.17.exe",
+                        "size_bytes": 2000000,
+                        "sha256": "a" * 64,
+                        "url": "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.exe",
+                        "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.17",
+                    },
+                    {
+                        "platform": "windows",
+                        "architecture": "x64",
+                        "version": "v4.17",
+                        "file_name": "notes.txt",
+                        "url": "https://github.com/pbatard/rufus/releases/download/v4.17/notes.txt",
+                    },
+                    {
+                        "platform": "windows",
+                        "architecture": "x64",
+                        "version": "v4.17",
+                        "file_name": "rufus-4.17.exe",
+                        "url": "http://example.com/rufus-4.17.exe",
+                    },
+                    {
+                        "platform": "ios",
+                        "architecture": "universal",
+                        "version": "1.0",
+                        "file_name": "app.ipa",
+                        "url": "https://example.com/app.ipa",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(direct_downloads, "CATALOG_FILE", catalog_file)
+    direct_downloads._catalog.cache_clear()
+    try:
+        catalog = direct_downloads._catalog()
+    finally:
+        direct_downloads._catalog.cache_clear()
+
+    assert list(catalog) == ["rufus"]
+    assert len(catalog["rufus"]) == 1
+    assert catalog["rufus"][0]["file_name"] == "rufus-4.17.exe"
+
+
+def test_application_detail_includes_direct_publisher_links(client, monkeypatch):
+    entry = {
+        "platform": "macos",
+        "architecture": "universal",
+        "version": "v4.17",
+        "file_name": "rufus-4.17.dmg",
+        "size_bytes": 3000000,
+        "sha256": "b" * 64,
+        "url": "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.dmg",
+        "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.17",
+    }
+    monkeypatch.setattr(
+        direct_downloads, "_catalog", lambda: {"rufus": [entry]}
+    )
+
+    payload = client.get("/api/apps/rufus").json()
+
+    assert payload["direct_downloads"] == [entry]
