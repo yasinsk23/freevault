@@ -23,9 +23,18 @@ from .models import Application
 CATALOG_FILE = Path(__file__).with_name("direct_downloads.json")
 
 PLATFORM_EXTENSIONS: dict[str, tuple[str, ...]] = {
-    "windows": (".exe", ".msi", ".zip", ".7z"),
-    "macos": (".dmg", ".pkg", ".zip", ".tar.gz", ".tgz", ".7z"),
-    "linux": (".appimage", ".deb", ".rpm", ".zip", ".tar.gz", ".tgz", ".7z"),
+    "windows": (".exe", ".msi", ".msix", ".msixbundle", ".zip", ".7z"),
+    "macos": (".dmg", ".pkg", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".7z"),
+    "linux": (
+        ".appimage",
+        ".deb",
+        ".rpm",
+        ".zip",
+        ".tar.gz",
+        ".tgz",
+        ".tar.xz",
+        ".7z",
+    ),
     "android": (".apk",),
 }
 
@@ -66,6 +75,7 @@ def _catalog() -> dict[str, list[dict]]:
                     "sha256": item.get("sha256"),
                     "url": url,
                     "release_url": item.get("release_url"),
+                    "source": item.get("source"),
                 }
             )
         if valid:

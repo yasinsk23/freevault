@@ -11,6 +11,41 @@
       "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.16"
     }
   ],
+  "signal-desktop": [
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "8.38.0",
+      "file_name": "signal-desktop.AppImage",
+      "size_bytes": 143514482,
+      "sha256": null,
+      "url": "https://updates.signal.org/desktop/signal-desktop.AppImage",
+      "release_url": "https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0",
+      "source": null
+    },
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "8.38.0",
+      "file_name": "signal-desktop-win-8.38.0.exe",
+      "size_bytes": 284985528,
+      "sha256": null,
+      "url": "https://updates.signal.org/desktop/signal-desktop-win-8.38.0.exe",
+      "release_url": "https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "8.38.0",
+      "file_name": "signal-desktop-mac-universal-8.38.0.dmg",
+      "size_bytes": 268519131,
+      "sha256": null,
+      "url": "https://updates.signal.org/desktop/signal-desktop-mac-universal-8.38.0.dmg",
+      "release_url": "https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0",
+      "source": null
+    }
+  ],
   "super-productivity": [
     {
       "platform": "windows",
@@ -181,6 +216,41 @@
       "release_url": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3"
     }
   ],
+  "krita": [
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "6.0.5",
+      "file_name": "krita-6.0.5-signed.dmg",
+      "size_bytes": 416511889,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/krita/6.0.5/krita-6.0.5-signed.dmg",
+      "release_url": "https://krita.org/en/download/",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "6.0.5",
+      "file_name": "krita-6.0.5-x86_64.AppImage",
+      "size_bytes": 403442168,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/krita/6.0.5/krita-6.0.5-x86_64.AppImage",
+      "release_url": "https://krita.org/en/download/",
+      "source": null
+    },
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "6.0.5",
+      "file_name": "krita-x64-6.0.5-setup.exe",
+      "size_bytes": 180050976,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/krita/6.0.5/krita-x64-6.0.5-setup.exe",
+      "release_url": "https://krita.org/en/download/",
+      "source": null
+    }
+  ],
   "stellarium": [
     {
       "platform": "windows",
@@ -265,6 +335,135 @@
       "sha256": "d44b79008f1053e670463486f080ab894cba0198fa7346d0f3b1f47aebd48715",
       "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama.dmg",
       "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
+    }
+  ],
+  "gimp": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "3.2.8",
+      "file_name": "gimp-3.2.8-setup.exe",
+      "size_bytes": 185816224,
+      "sha256": null,
+      "url": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.8-setup.exe",
+      "release_url": "https://www.gimp.org/downloads/",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "arm64",
+      "version": "3.2.8",
+      "file_name": "gimp-3.2.8-arm64.dmg",
+      "size_bytes": 185827254,
+      "sha256": null,
+      "url": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+      "release_url": "https://www.gimp.org/downloads/",
+      "source": null
+    }
+  ],
+  "blender": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "5.3.1",
+      "file_name": "blender-5.3.1-windows-x64.msi",
+      "size_bytes": 383569920,
+      "sha256": null,
+      "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-x64.msi",
+      "release_url": "https://www.blender.org/download/",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "arm64",
+      "version": "5.3.1",
+      "file_name": "blender-5.3.1-macos-arm64.dmg",
+      "size_bytes": 359925342,
+      "sha256": null,
+      "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
+      "release_url": "https://www.blender.org/download/",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "5.3.1",
+      "file_name": "blender-5.3.1-linux-x64.tar.xz",
+      "size_bytes": 405880728,
+      "sha256": null,
+      "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz",
+      "release_url": "https://www.blender.org/download/",
+      "source": null
+    }
+  ],
+  "kdenlive": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "26.12",
+      "file_name": "kdenlive-26.12.0.exe",
+      "size_bytes": 137094240,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/kdenlive/26.12/windows/kdenlive-26.12.0.exe",
+      "release_url": "https://kdenlive.org/en/download/",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "x64",
+      "version": "26.12",
+      "file_name": "kdenlive-26.12.0-x86_64.dmg",
+      "size_bytes": 156636218,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/kdenlive/26.12/macOS/kdenlive-26.12.0-x86_64.dmg",
+      "release_url": "https://kdenlive.org/en/download/",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "26.12",
+      "file_name": "kdenlive-26.12.0-x86_64.AppImage",
+      "size_bytes": 217762296,
+      "sha256": null,
+      "url": "https://download.kde.org/stable/kdenlive/26.12/linux/kdenlive-26.12.0-x86_64.AppImage",
+      "release_url": "https://kdenlive.org/en/download/",
+      "source": null
+    }
+  ],
+  "thunderbird": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "Thunderbird Setup 162.0.exe",
+      "size_bytes": 90004424,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/win64/en-US/Thunderbird%20Setup%20162.0.exe",
+      "release_url": "https://www.thunderbird.net/download/",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "",
+      "file_name": "Thunderbird 162.0.dmg",
+      "size_bytes": 167781190,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+      "release_url": "https://www.thunderbird.net/download/",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "thunderbird-162.0.tar.xz",
+      "size_bytes": 93106884,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/linux-x86_64/en-US/thunderbird-162.0.tar.xz",
+      "release_url": "https://www.thunderbird.net/download/",
+      "source": null
     }
   ],
   "logseq": [
@@ -469,6 +668,30 @@
       "sha256": "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a",
       "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
       "release_url": "https://github.com/obsproject/obs-studio/releases/tag/33.0.3"
+    }
+  ],
+  "kiwix": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "2.5.1",
+      "file_name": "kiwix-desktop_windows_x64_2.5.1.zip",
+      "size_bytes": 157265310,
+      "sha256": null,
+      "url": "https://download.kiwix.org/release/kiwix-desktop/kiwix-desktop_windows_x64_2.5.1.zip",
+      "release_url": "https://www.kiwix.org/en/download/",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "2.5.1",
+      "file_name": "kiwix-desktop_x86_64_2.5.1.appimage",
+      "size_bytes": 168125632,
+      "sha256": null,
+      "url": "https://download.kiwix.org/release/kiwix-desktop/kiwix-desktop_x86_64_2.5.1.appimage",
+      "release_url": "https://www.kiwix.org/en/download/",
+      "source": null
     }
   ],
   "7-zip": [
@@ -735,6 +958,41 @@
       "release_url": "https://github.com/recloudstream/cloudstream/releases/tag/v4.9.1"
     }
   ],
+  "jellyfin": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "12.4",
+      "file_name": "jellyfin_12.4_windows-x64.exe",
+      "size_bytes": 208601041,
+      "sha256": null,
+      "url": "https://repo.jellyfin.org/files/server/windows/stable/v12.4/amd64/jellyfin_12.4_windows-x64.exe",
+      "release_url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "arm64",
+      "version": "12.4",
+      "file_name": "jellyfin_12.4-arm64.dmg",
+      "size_bytes": 164688052,
+      "sha256": null,
+      "url": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg",
+      "release_url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "12.4",
+      "file_name": "jellyfin_12.4-amd64.tar.xz",
+      "size_bytes": 88646976,
+      "sha256": null,
+      "url": "https://repo.jellyfin.org/files/server/linux/stable/v12.4/amd64/jellyfin_12.4-amd64.tar.xz",
+      "release_url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+      "source": null
+    }
+  ],
   "jellyplay": [
     {
       "platform": "android",
@@ -868,10 +1126,10 @@
       "platform": "linux",
       "architecture": "x64",
       "version": "v2.5.0",
-      "file_name": "Natron-2.5.0-Linux-x86_64.tgz",
-      "size_bytes": 170002080,
+      "file_name": "Natron-2.5.0-Linux-x86_64-no-installer.tar.xz",
+      "size_bytes": 147079928,
       "sha256": null,
-      "url": "https://github.com/NatronGitHub/Natron/releases/download/v2.5.0/Natron-2.5.0-Linux-x86_64.tgz",
+      "url": "https://github.com/NatronGitHub/Natron/releases/download/v2.5.0/Natron-2.5.0-Linux-x86_64-no-installer.tar.xz",
       "release_url": "https://github.com/NatronGitHub/Natron/releases/tag/v2.5.0"
     }
   ],
@@ -1111,6 +1369,19 @@
       "sha256": null,
       "url": "https://github.com/johnfactotum/foliate/releases/download/3.3.0/foliate_3.3.0_all.deb",
       "release_url": "https://github.com/johnfactotum/foliate/releases/tag/3.3.0"
+    }
+  ],
+  "sumatrapdf": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "3.6.1",
+      "file_name": "SumatraPDF-3.6.1-64-install.exe",
+      "size_bytes": 11075960,
+      "sha256": null,
+      "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+      "release_url": "https://github.com/sumatrapdfreader/sumatrapdf/releases/tag/3.6.1rel",
+      "source": null
     }
   ],
   "theorem": [
@@ -1999,6 +2270,148 @@
       "release_url": "https://github.com/zidoro/pomatez/releases/tag/v1.11.0"
     }
   ],
+  "element": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "1.12.36",
+      "file_name": "Element Setup.exe",
+      "size_bytes": 225170608,
+      "sha256": null,
+      "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup.exe",
+      "release_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.36",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "1.12.36",
+      "file_name": "Element.dmg",
+      "size_bytes": 309305729,
+      "sha256": null,
+      "url": "https://packages.element.io/desktop/install/macos/Element.dmg",
+      "release_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.36",
+      "source": null
+    },
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "1.6.62",
+      "file_name": "im.vector.app_40106624.apk",
+      "size_bytes": 73778195,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/im.vector.app_40106624.apk",
+      "release_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.36",
+      "source": "F-Droid"
+    }
+  ],
+  "mattermost": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "v6.2.7",
+      "file_name": "mattermost-desktop-6.2.7-win-x64.msi",
+      "size_bytes": 124510208,
+      "sha256": "0bb766d36fe4c958ee1823641335701a476c8154242cba9837304a84f01455c1",
+      "url": "https://github.com/mattermost/desktop/releases/download/v6.2.7/mattermost-desktop-6.2.7-win-x64.msi",
+      "release_url": "https://github.com/mattermost/desktop/releases/tag/v6.2.7"
+    },
+    {
+      "platform": "macos",
+      "architecture": "x64",
+      "version": "v6.2.7",
+      "file_name": "mattermost-desktop-6.2.7-mac-x64.dmg",
+      "size_bytes": 133895239,
+      "sha256": "bb4424c6dc52d623ef03eabf9f56bc8293e83b53dde3d34d8774cba21f98830e",
+      "url": "https://github.com/mattermost/desktop/releases/download/v6.2.7/mattermost-desktop-6.2.7-mac-x64.dmg",
+      "release_url": "https://github.com/mattermost/desktop/releases/tag/v6.2.7"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "v6.2.7",
+      "file_name": "mattermost-desktop-6.2.7-linux-x86_64.AppImage",
+      "size_bytes": 135112432,
+      "sha256": "b72d90b1934ad2deebd413fb8859e2fc107d541fd39d543d798453d1e6ae25c7",
+      "url": "https://github.com/mattermost/desktop/releases/download/v6.2.7/mattermost-desktop-6.2.7-linux-x86_64.AppImage",
+      "release_url": "https://github.com/mattermost/desktop/releases/tag/v6.2.7"
+    }
+  ],
+  "rocket-chat": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "4.20.0",
+      "file_name": "rocketchat-4.20.0-win-x64.msi",
+      "size_bytes": 130809856,
+      "sha256": "b117f79ef7bd0a7c701b5c674903c69b44e6c7808069f1125f1503d6c32bfded",
+      "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-x64.msi",
+      "release_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0"
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "4.20.0",
+      "file_name": "rocketchat-4.20.0-mac.dmg",
+      "size_bytes": 242955527,
+      "sha256": "6490789c850525c6051b351b0257dee044dab0aa04399e2ddbb17c55eaf34b28",
+      "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-mac.dmg",
+      "release_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "4.20.0",
+      "file_name": "rocketchat-4.20.0-linux-x86_64.AppImage",
+      "size_bytes": 150157068,
+      "sha256": "fa64a0146a8ab478d7fa26e08524beab0129ba5ab732567c710adebb8a853f93",
+      "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-linux-x86_64.AppImage",
+      "release_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0"
+    }
+  ],
+  "zulip": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "v5.14.3",
+      "file_name": "Zulip-5.14.3-x64.msi",
+      "size_bytes": 128995328,
+      "sha256": "975955cbee2af945e8c4875c99dadddcf9ecc3d7a0a6a3d9ccdfe8c423cffbdc",
+      "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-x64.msi",
+      "release_url": "https://github.com/zulip/zulip-desktop/releases/tag/v5.14.3"
+    },
+    {
+      "platform": "macos",
+      "architecture": "x64",
+      "version": "v5.14.3",
+      "file_name": "Zulip-5.14.3-x64.dmg",
+      "size_bytes": 130633062,
+      "sha256": "84a05ad0efeb764ca663d4759c413d1da0395ef3a11fd590c30405e0e71ad998",
+      "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-x64.dmg",
+      "release_url": "https://github.com/zulip/zulip-desktop/releases/tag/v5.14.3"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "v5.14.3",
+      "file_name": "Zulip-5.14.3-x86_64.AppImage",
+      "size_bytes": 120529203,
+      "sha256": "efdc0ad74bf044f05146ec1f3e6fec19b7f6a0dc7b6f36acb8794332eee184b2",
+      "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-x86_64.AppImage",
+      "release_url": "https://github.com/zulip/zulip-desktop/releases/tag/v5.14.3"
+    },
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "30.0.275",
+      "file_name": "com.zulipmobile_275.apk",
+      "size_bytes": 81571402,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/com.zulipmobile_275.apk",
+      "release_url": "https://github.com/zulip/zulip/releases/tag/13.5",
+      "source": "F-Droid"
+    }
+  ],
   "onlyoffice-documentserver": [
     {
       "platform": "windows",
@@ -2031,6 +2444,38 @@
       "sha256": "2eacd461f9002b8f98b64c037cef0b6be326112448e0261a9c20d6078794c9e9",
       "url": "https://github.com/ether/etherpad/releases/download/v3.3.27/etherpad_3.3.27-1_amd64.deb",
       "release_url": "https://github.com/ether/etherpad/releases/tag/v3.3.27"
+    }
+  ],
+  "draw-io": [
+    {
+      "platform": "windows",
+      "architecture": "universal",
+      "version": "v32.8.8",
+      "file_name": "draw.io-32.8.8-windows-installer.exe",
+      "size_bytes": 146921584,
+      "sha256": "e9406e20236830d4b5b25599203bc169c7ba661a5d3b31b5d4cb42e35b4af506",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-32.8.8-windows-installer.exe",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
+    },
+    {
+      "platform": "macos",
+      "architecture": "x64",
+      "version": "v32.8.8",
+      "file_name": "draw.io-x64-32.8.8.dmg",
+      "size_bytes": 162852716,
+      "sha256": "05269713bed9ab2c813e235a81e6dd5f1355fa537b44bf59f9f29f4493d43d7a",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-x64-32.8.8.dmg",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "v32.8.8",
+      "file_name": "drawio-x86_64-32.8.8.AppImage",
+      "size_bytes": 157219750,
+      "sha256": "a67314709218cbafe2e78d9afe778e3f55f66b1f88914ea18f9033d8cc24985b",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-x86_64-32.8.8.AppImage",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
     }
   ],
   "glance": [
@@ -2207,6 +2652,41 @@
       "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.102.69"
     }
   ],
+  "firefox": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "Firefox Setup 162.0.exe",
+      "size_bytes": 97481160,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0/win64/en-US/Firefox%20Setup%20162.0.exe",
+      "release_url": "https://github.com/mozilla-firefox/firefox/releases",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "",
+      "file_name": "Firefox 162.0.dmg",
+      "size_bytes": 168628735,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0/mac/en-US/Firefox%20162.0.dmg",
+      "release_url": "https://github.com/mozilla-firefox/firefox/releases",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "firefox-162.0.tar.xz",
+      "size_bytes": 92570908,
+      "sha256": null,
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0/linux-x86_64/en-US/firefox-162.0.tar.xz",
+      "release_url": "https://github.com/mozilla-firefox/firefox/releases",
+      "source": null
+    }
+  ],
   "mullvad-browser": [
     {
       "platform": "windows",
@@ -2303,6 +2783,43 @@
       "sha256": "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03",
       "url": "https://github.com/onionshare/onionshare/releases/download/v2.7.3/OnionShare-2.7.3.dmg",
       "release_url": "https://github.com/onionshare/onionshare/releases/tag/v2.7.3"
+    }
+  ],
+  "standard-notes": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "3.203.7",
+      "file_name": "com.standardnotes_3005245.apk",
+      "size_bytes": 89743689,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/com.standardnotes_3005245.apk",
+      "release_url": "https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.203.0",
+      "source": "F-Droid"
+    }
+  ],
+  "wireshark": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "4.6.10",
+      "file_name": "Wireshark-4.6.10-x64.exe",
+      "size_bytes": 97900184,
+      "sha256": null,
+      "url": "https://2.na.dl.wireshark.org/win64/Wireshark-4.6.10-x64.exe",
+      "release_url": "https://github.com/wireshark/wireshark/releases",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "4.6.10",
+      "file_name": "Wireshark 4.6.10.dmg",
+      "size_bytes": 143928564,
+      "sha256": null,
+      "url": "https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg",
+      "release_url": "https://github.com/wireshark/wireshark/releases",
+      "source": null
     }
   ],
   "adguard-home": [
@@ -2543,6 +3060,78 @@
       "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7"
     }
   ],
+  "briar": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "1.5.24",
+      "file_name": "org.briarproject.briar.android_10524.apk",
+      "size_bytes": 50686498,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/org.briarproject.briar.android_10524.apk",
+      "release_url": "https://github.com/briar/briar/releases",
+      "source": "F-Droid"
+    }
+  ],
+  "jami": [
+    {
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "jami.release.x64.msi",
+      "size_bytes": 183705600,
+      "sha256": null,
+      "url": "https://dl.jami.net/windows/jami.release.x64.msi",
+      "release_url": "https://github.com/savoirfairelinux/jami-client-android/releases",
+      "source": null
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "",
+      "file_name": "jami.dmg",
+      "size_bytes": 388519180,
+      "sha256": null,
+      "url": "https://dl.jami.net/mac_osx/jami.dmg",
+      "release_url": "https://github.com/savoirfairelinux/jami-client-android/releases",
+      "source": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "",
+      "file_name": "jami-all_amd64.deb",
+      "size_bytes": 386115640,
+      "sha256": null,
+      "url": "https://dl.jami.net/ring-manual/ubuntu_24.04/jami-all_amd64.deb",
+      "release_url": "https://github.com/savoirfairelinux/jami-client-android/releases",
+      "source": null
+    },
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "20261208-01",
+      "file_name": "cx.ring_508.apk",
+      "size_bytes": 114658978,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/cx.ring_508.apk",
+      "release_url": "https://github.com/savoirfairelinux/jami-client-android/releases",
+      "source": "F-Droid"
+    }
+  ],
+  "exodus-privacy": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "3.4.0",
+      "file_name": "org.eu.exodus_privacy.exodusprivacy_24.apk",
+      "size_bytes": 6570979,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/org.eu.exodus_privacy.exodusprivacy_24.apk",
+      "release_url": "https://github.com/Exodus-Privacy/exodus/releases/tag/v1.33.0",
+      "source": "F-Droid"
+    }
+  ],
   "netguard": [
     {
       "platform": "android",
@@ -2777,6 +3366,19 @@
       "sha256": "908750298d14ad3a3c5b026f6a6c058ad96b28cf597b29adc983cf1e08d397f9",
       "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-fdroid-release.apk",
       "release_url": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5"
+    }
+  ],
+  "kde-connect": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "1.37.6",
+      "file_name": "org.kde.kdeconnect_tp_13706.apk",
+      "size_bytes": 7352414,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/org.kde.kdeconnect_tp_13706.apk",
+      "release_url": "https://github.com/kde/kdeconnect-android/releases",
+      "source": "F-Droid"
     }
   ],
   "fossify-file-manager": [
@@ -3313,48 +3915,6 @@
       "release_url": "https://github.com/clsid2/mpc-hc/releases/tag/2.8.6"
     }
   ],
-  "kodi": [
-    {
-      "platform": "windows",
-      "architecture": "universal",
-      "version": "21.3-Omega",
-      "file_name": "21.3-Omega",
-      "size_bytes": null,
-      "sha256": null,
-      "url": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
-      "release_url": null
-    },
-    {
-      "platform": "macos",
-      "architecture": "universal",
-      "version": "21.3-Omega",
-      "file_name": "21.3-Omega",
-      "size_bytes": null,
-      "sha256": null,
-      "url": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
-      "release_url": null
-    },
-    {
-      "platform": "linux",
-      "architecture": "universal",
-      "version": "21.3-Omega",
-      "file_name": "21.3-Omega",
-      "size_bytes": null,
-      "sha256": null,
-      "url": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
-      "release_url": null
-    },
-    {
-      "platform": "android",
-      "architecture": "universal",
-      "version": "21.3-Omega",
-      "file_name": "21.3-Omega",
-      "size_bytes": null,
-      "sha256": null,
-      "url": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
-      "release_url": null
-    }
-  ],
   "yt-dlp": [
     {
       "platform": "windows",
@@ -3517,6 +4077,19 @@
       "release_url": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.3"
     }
   ],
+  "antennapod": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "3.13.0",
+      "file_name": "de.danoeh.antennapod_3130095.apk",
+      "size_bytes": 16592245,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/de.danoeh.antennapod_3130095.apk",
+      "release_url": "https://github.com/AntennaPod/AntennaPod/releases/tag/3.13.0",
+      "source": "F-Droid"
+    }
+  ],
   "photogimp": [
     {
       "platform": "linux",
@@ -3637,6 +4210,16 @@
       "release_url": "https://github.com/helix-editor/helix/releases/tag/25.07.1"
     },
     {
+      "platform": "macos",
+      "architecture": "x64",
+      "version": "25.07.1",
+      "file_name": "helix-25.07.1-x86_64-macos.tar.xz",
+      "size_bytes": 16114028,
+      "sha256": null,
+      "url": "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-macos.tar.xz",
+      "release_url": "https://github.com/helix-editor/helix/releases/tag/25.07.1"
+    },
+    {
       "platform": "linux",
       "architecture": "x64",
       "version": "25.07.1",
@@ -3696,10 +4279,10 @@
       "platform": "linux",
       "architecture": "universal",
       "version": "v3.5.1",
-      "file_name": "Ubuntu.zip",
-      "size_bytes": 25435869,
+      "file_name": "Ubuntu.tar.xz",
+      "size_bytes": 2805900,
       "sha256": null,
-      "url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Ubuntu.zip",
+      "url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Ubuntu.tar.xz",
       "release_url": "https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.1"
     }
   ],
@@ -3977,6 +4560,49 @@
       "release_url": "https://github.com/streetwriters/notesnook/releases/tag/3.4.18-android"
     }
   ],
+  "jitsi-meet": [
+    {
+      "platform": "windows",
+      "architecture": "universal",
+      "version": "v2026.12.1",
+      "file_name": "jitsi-meet.exe",
+      "size_bytes": 238926082,
+      "sha256": "b5a37947a69b9ddad3cca8d329d7ae9a7472d47a9a5e220fa665cd3def22be28",
+      "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.exe",
+      "release_url": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1"
+    },
+    {
+      "platform": "macos",
+      "architecture": "universal",
+      "version": "v2026.12.1",
+      "file_name": "jitsi-meet.dmg",
+      "size_bytes": 225868606,
+      "sha256": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a",
+      "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.dmg",
+      "release_url": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "v2026.12.1",
+      "file_name": "jitsi-meet-x86_64.AppImage",
+      "size_bytes": 119089155,
+      "sha256": "958f278ee3aaf1b971c87ce24171bed273c39bdb21ace39c72215bf4f4145416",
+      "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet-x86_64.AppImage",
+      "release_url": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1"
+    },
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "26.5.0",
+      "file_name": "org.jitsi.meet_26050004.apk",
+      "size_bytes": 23778479,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/org.jitsi.meet_26050004.apk",
+      "release_url": "https://github.com/jitsi/jitsi-meet/releases/tag/stable/jitsi-meet_11509",
+      "source": "F-Droid"
+    }
+  ],
   "mumble": [
     {
       "platform": "windows",
@@ -4085,6 +4711,19 @@
       "sha256": "d2cf20e0d4b8b092f7a9fbc693359e41cf4eae48da2b62ee3fdc0d1d38a1f010",
       "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
       "release_url": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.02-5-android"
+    }
+  ],
+  "osmand": [
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "5.4.11",
+      "file_name": "net.osmand.plus_541103.apk",
+      "size_bytes": 161859709,
+      "sha256": null,
+      "url": "https://f-droid.org/repo/net.osmand.plus_541103.apk",
+      "release_url": "https://github.com/osmandapp/OsmAnd/releases/tag/2.0.0",
+      "source": "F-Droid"
     }
   ]
 }

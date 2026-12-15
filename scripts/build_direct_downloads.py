@@ -3,8 +3,14 @@
 For every published application, FreeVault inspects its GitHub releases and
 records the best publisher-hosted asset per platform. Native installers are
 preferred; when a platform only ships an archive, a platform-specific archive
-is used as a fallback. Nothing is downloaded or re-hosted: these are direct
-links to the publisher's own release assets.
+is used as a fallback. A small set of well-known projects ship installers from
+their own CDN instead of GitHub, so they are resolved from official download
+endpoints. Android apps that are distributed through F-Droid are linked to the
+suggested F-Droid build. Nothing is downloaded or re-hosted: these are direct
+links to the publisher's (or F-Droid's) own files.
+
+Every candidate is checked with a HEAD request before it is written, and
+failures are dropped, so the catalog never ships an obviously dead link.
 
 Run from the repository root (with the backend importable):
 
@@ -21,6 +27,9 @@ import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlparse
+
+import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
@@ -36,12 +45,12 @@ from app.utils import parse_github_url  # noqa: E402
 
 PLATFORMS = ("windows", "macos", "linux", "android")
 NATIVE_EXTENSIONS = {
-    "windows": (".exe", ".msi"),
+    "windows": (".exe", ".msi", ".msix", ".msixbundle"),
     "macos": (".dmg", ".pkg"),
     "linux": (".appimage", ".deb", ".rpm"),
-    "android": (".apk"),
+    "android": (".apk",),
 }
-ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz", ".7z")
+ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz", ".tar.xz", ".7z")
 METADATA_TOKENS = (
     "mapping",
     "plugin",
@@ -67,6 +76,64 @@ PLATFORM_TOKENS = {
 }
 OUT = ROOT / "backend" / "app" / "direct_downloads.json"
 
+# Projects whose catalog repository is not the one that publishes installers.
+EXTRA_REPOS: dict[str, tuple[str, ...]] = {
+    "draw-io": ("jgraph/drawio-desktop",),
+    "jitsi-meet": ("jitsi/jitsi-meet-electron",),
+    "mattermost": ("mattermost/desktop",),
+    "rocket-chat": ("RocketChat/Rocket.Chat.Electron",),
+    "zulip": ("zulip/zulip-desktop",),
+}
+
+# Official download endpoints that always serve the current stable build.
+STABLE_ENDPOINTS: dict[str, dict[str, str]] = {
+    "firefox": {
+        "windows": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=en-US",
+        "macos": "https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US",
+        "linux": "https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US",
+    },
+    "thunderbird": {
+        "windows": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=win64&lang=en-US",
+        "macos": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=osx&lang=en-US",
+        "linux": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=linux64&lang=en-US",
+    },
+    "element": {
+        "windows": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup.exe",
+        "macos": "https://packages.element.io/desktop/install/macos/Element.dmg",
+    },
+    "signal-desktop": {
+        "linux": "https://updates.signal.org/desktop/signal-desktop.AppImage",
+    },
+    "jami": {
+        "windows": "https://dl.jami.net/windows/jami.release.x64.msi",
+        "macos": "https://dl.jami.net/mac_osx/jami.dmg",
+        "linux": "https://dl.jami.net/ring-manual/ubuntu_24.04/jami-all_amd64.deb",
+    },
+}
+
+# Architecture for the stable endpoints whose files are not universal.
+STABLE_ARCHITECTURES: dict[str, dict[str, str]] = {
+    "firefox": {"windows": "x64", "linux": "x64"},
+    "thunderbird": {"windows": "x64", "linux": "x64"},
+    "element": {"windows": "x64"},
+    "signal-desktop": {"linux": "x64"},
+    "jami": {"windows": "x64", "linux": "x64"},
+}
+
+# Android apps whose publisher build is distributed through F-Droid.
+FDROID_PACKAGES: dict[str, str] = {
+    "antennapod": "de.danoeh.antennapod",
+    "briar": "org.briarproject.briar.android",
+    "element": "im.vector.app",
+    "exodus-privacy": "org.eu.exodus_privacy.exodusprivacy",
+    "jami": "cx.ring",
+    "jitsi-meet": "org.jitsi.meet",
+    "kde-connect": "org.kde.kdeconnect_tp",
+    "osmand": "net.osmand.plus",
+    "standard-notes": "com.standardnotes",
+    "zulip": "com.zulipmobile",
+}
+
 
 def matches_platform(name: str, platform: str) -> bool:
     if platform == "windows":
@@ -81,7 +148,6 @@ def conflicting_platform(name: str, platform: str) -> bool:
         if matches_platform(name, other):
             return True
     return False
-
 
 
 def catalog_link(app: Application) -> str | None:
@@ -165,6 +231,439 @@ def digest_of(asset: dict) -> str | None:
     return digest[7:] if digest.startswith("sha256:") else None
 
 
+def release_entries(app: Application, releases: list[dict]) -> dict[str, dict]:
+    """Collapse one repository's releases into one best build per platform."""
+
+    usable = [
+        release
+        for release in releases
+        if not release.get("draft") and not release.get("prerelease")
+    ]
+    usable.sort(key=lambda item: item.get("published_at") or 0, reverse=True)
+
+    entries: dict[str, dict] = {}
+    for platform in target_platforms(app):
+        selected = None
+        for release in usable:
+            if not release.get("version"):
+                continue
+            selected = select_installer_asset(release, platform, None)
+            if selected is not None:
+                asset = selected.asset
+                entries[platform] = {
+                    "platform": platform,
+                    "architecture": selected.architecture or "universal",
+                    "version": str(release["version"])[:100],
+                    "file_name": asset["name"],
+                    "size_bytes": asset.get("size"),
+                    "sha256": digest_of(asset),
+                    "url": asset["download_url"],
+                    "release_url": release.get("url"),
+                }
+                break
+        if selected is not None or platform == "android":
+            continue
+        best = None
+        for release in usable:
+            if not release.get("version"):
+                continue
+            candidate = archive_candidate(app, release, platform)
+            if candidate and (best is None or candidate[0] > best[0]):
+                best = candidate
+        if best is not None:
+            entries[platform] = best[1]
+    return entries
+
+
+def version_tuple(value: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", value)) or (0,)
+
+
+def entry(
+    app: Application,
+    platform: str,
+    url: str,
+    *,
+    version: str = "",
+    architecture: str = "universal",
+    file_name: str | None = None,
+    source: str | None = None,
+) -> dict:
+    return {
+        "platform": platform,
+        "architecture": architecture,
+        "version": version[:100],
+        "file_name": file_name or unquote(urlparse(url).path.rsplit("/", 1)[-1]),
+        "size_bytes": None,
+        "sha256": None,
+        "url": url,
+        "release_url": app.download_url,
+        "source": source,
+    }
+
+
+def clean_version(value: str | None) -> str:
+    version = (value or "").strip()
+    version = re.sub(r"^[vV]", "", version)
+    return version
+
+
+async def directory_links(client: httpx.AsyncClient, url: str) -> list[str]:
+    response = await client.get(url)
+    if response.status_code != 200:
+        return []
+    return sorted(set(re.findall(r'href="([^"]+)"', response.text)))
+
+
+async def newest_kde_dir(client: httpx.AsyncClient, root: str) -> str | None:
+    links = await directory_links(client, root)
+    directories = [
+        link.rstrip("/")
+        for link in links
+        if link.endswith("/") and re.fullmatch(r"\d+(?:\.\d+)+/?", link)
+    ]
+    if not directories:
+        return None
+    return max(directories, key=version_tuple)
+
+
+async def official_entries(
+    client: httpx.AsyncClient, app: Application
+) -> list[dict]:
+    """Resolve installers from the publisher's own download infrastructure."""
+
+    entries: list[dict] = []
+    version = clean_version(app.latest_version)
+    slug = app.slug
+
+    for platform, url in STABLE_ENDPOINTS.get(slug, {}).items():
+        # Some catalog versions are labels such as "Rolling release"; only
+        # show a version when it is a real upstream number.
+        label = version if re.fullmatch(r"\d+(?:\.\d+)*", version) else ""
+        entries.append(
+            entry(
+                app,
+                platform,
+                url,
+                version=label,
+                architecture=STABLE_ARCHITECTURES.get(slug, {}).get(
+                    platform, "universal"
+                ),
+            )
+        )
+
+    if slug == "gimp" and version:
+        major_minor = ".".join(version.split(".")[:2])
+        entries.extend(
+            [
+                entry(
+                    app,
+                    "windows",
+                    f"https://download.gimp.org/gimp/v{major_minor}/windows/gimp-{version}-setup.exe",
+                    version=version,
+                    architecture="x64",
+                ),
+                entry(
+                    app,
+                    "macos",
+                    f"https://download.gimp.org/gimp/v{major_minor}/macos/gimp-{version}-arm64.dmg",
+                    version=version,
+                    architecture="arm64",
+                ),
+            ]
+        )
+
+    if slug == "blender" and version:
+        major_minor = ".".join(version.split(".")[:2])
+        base = f"https://download.blender.org/release/Blender{major_minor}"
+        entries.extend(
+            [
+                entry(
+                    app,
+                    "windows",
+                    f"{base}/blender-{version}-windows-x64.msi",
+                    version=version,
+                    architecture="x64",
+                ),
+                entry(
+                    app,
+                    "macos",
+                    f"{base}/blender-{version}-macos-arm64.dmg",
+                    version=version,
+                    architecture="arm64",
+                ),
+                entry(
+                    app,
+                    "linux",
+                    f"{base}/blender-{version}-linux-x64.tar.xz",
+                    version=version,
+                    architecture="x64",
+                ),
+            ]
+        )
+
+    if slug == "signal-desktop" and version:
+        entries.extend(
+            [
+                entry(
+                    app,
+                    "windows",
+                    f"https://updates.signal.org/desktop/signal-desktop-win-{version}.exe",
+                    version=version,
+                    architecture="x64",
+                ),
+                entry(
+                    app,
+                    "macos",
+                    f"https://updates.signal.org/desktop/signal-desktop-mac-universal-{version}.dmg",
+                    version=version,
+                ),
+            ]
+        )
+
+    if slug == "sumatrapdf" and version:
+        release = version[:-3] if version.endswith("rel") else version
+        entries.append(
+            entry(
+                app,
+                "windows",
+                f"https://www.sumatrapdfreader.org/dl/rel/{release}/SumatraPDF-{release}-64-install.exe",
+                version=release,
+                architecture="x64",
+            )
+        )
+
+    if slug == "jellyfin" and version:
+        base = f"https://repo.jellyfin.org/files/server"
+        entries.extend(
+            [
+                entry(
+                    app,
+                    "windows",
+                    f"{base}/windows/stable/v{version}/amd64/jellyfin_{version}_windows-x64.exe",
+                    version=version,
+                    architecture="x64",
+                ),
+                entry(
+                    app,
+                    "macos",
+                    f"{base}/macos/stable/v{version}/arm64/jellyfin_{version}-arm64.dmg",
+                    version=version,
+                    architecture="arm64",
+                ),
+                entry(
+                    app,
+                    "linux",
+                    f"{base}/linux/stable/v{version}/amd64/jellyfin_{version}-amd64.tar.xz",
+                    version=version,
+                    architecture="x64",
+                ),
+            ]
+        )
+
+    if slug == "krita":
+        directory = await newest_kde_dir(client, "https://download.kde.org/stable/krita/")
+        if directory:
+            root = f"https://download.kde.org/stable/krita/{directory}/"
+            for name in await directory_links(client, root):
+                lowered = name.lower()
+                if lowered.endswith("-setup.exe") and "x64" in lowered:
+                    entries.append(
+                        entry(
+                            app,
+                            "windows",
+                            root + name,
+                            version=directory,
+                            architecture="x64",
+                        )
+                    )
+                elif lowered.endswith("-signed.dmg"):
+                    entries.append(
+                        entry(
+                            app,
+                            "macos",
+                            root + name,
+                            version=directory,
+                        )
+                    )
+                elif lowered.endswith("x86_64.appimage"):
+                    entries.append(
+                        entry(
+                            app,
+                            "linux",
+                            root + name,
+                            version=directory,
+                            architecture="x64",
+                        )
+                    )
+
+    if slug == "kdenlive":
+        directory = await newest_kde_dir(client, "https://download.kde.org/stable/kdenlive/")
+        if directory:
+            root = f"https://download.kde.org/stable/kdenlive/{directory}/"
+            for platform, folder, matcher in (
+                ("windows", "windows/", lambda name: name.endswith(".exe") and "standalone" not in name),
+                ("macos", "macOS/", lambda name: name.endswith("-x86_64.dmg")),
+                ("linux", "linux/", lambda name: name.endswith("x86_64.AppImage")),
+            ):
+                for name in await directory_links(client, root + folder):
+                    if matcher(name):
+                        entries.append(
+                            entry(
+                                app,
+                                platform,
+                                root + folder + name,
+                                version=directory,
+                                architecture="x64",
+                            )
+                        )
+                        break
+
+    if slug == "kiwix":
+        root = "https://download.kiwix.org/release/kiwix-desktop/"
+        links = await directory_links(client, root)
+        windows = [name for name in links if re.fullmatch(r"kiwix-desktop_windows_x64_[\d.]+\.zip", name)]
+        linux = [name for name in links if re.fullmatch(r"kiwix-desktop_x86_64_[\d.]+\.appimage", name)]
+        if windows:
+            name = max(windows, key=version_tuple)
+            entries.append(
+                entry(
+                    app,
+                    "windows",
+                    root + name,
+                    version=re.search(r"_([\d.]+)\.zip$", name).group(1),
+                    architecture="x64",
+                )
+            )
+        if linux:
+            name = max(linux, key=version_tuple)
+            entries.append(
+                entry(
+                    app,
+                    "linux",
+                    root + name,
+                    version=re.search(r"_([\d.]+)\.appimage$", name).group(1),
+                    architecture="x64",
+                )
+            )
+
+    if slug == "wireshark":
+        response = await client.get("https://www.wireshark.org/download.html")
+        if response.status_code == 200:
+            stable = [
+                version_tuple(name)
+                for name in re.findall(r"Wireshark-(\d+\.\d+\.\d+)-(?:x64|arm64)\.exe", response.text)
+                if name.startswith("4.")
+            ]
+            if stable:
+                release = ".".join(str(part) for part in max(stable))
+                entries.extend(
+                    [
+                        entry(
+                            app,
+                            "windows",
+                            f"https://2.na.dl.wireshark.org/win64/Wireshark-{release}-x64.exe",
+                            version=release,
+                            architecture="x64",
+                        ),
+                        entry(
+                            app,
+                            "macos",
+                            f"https://2.na.dl.wireshark.org/osx/Wireshark%20{release}.dmg",
+                            version=release,
+                        ),
+                    ]
+                )
+
+    return entries
+
+
+async def fdroid_entry(client: httpx.AsyncClient, app: Application) -> dict | None:
+    package = FDROID_PACKAGES.get(app.slug)
+    if not package:
+        return None
+    response = await client.get(f"https://f-droid.org/api/v1/packages/{package}")
+    if response.status_code != 200:
+        return None
+    payload = response.json()
+    suggested = payload.get("suggestedVersionCode")
+    versions = payload.get("packages") or []
+    selected = next(
+        (item for item in versions if item.get("versionCode") == suggested),
+        versions[0] if versions else None,
+    )
+    if not selected:
+        return None
+    code = selected["versionCode"]
+    return entry(
+        app,
+        "android",
+        f"https://f-droid.org/repo/{package}_{code}.apk",
+        version=str(selected.get("versionName") or ""),
+        architecture="universal",
+        source="F-Droid",
+    )
+
+
+def has_valid_extension(url: str, platform: str) -> bool:
+    path = unquote(urlparse(url).path).lower()
+    return any(
+        path.endswith(suffix)
+        for suffix in NATIVE_EXTENSIONS.get(platform, ()) + ARCHIVE_SUFFIXES
+    )
+
+
+async def verify_entries(
+    client: httpx.AsyncClient, data: dict[str, list[dict]]
+) -> tuple[dict[str, list[dict]], list[tuple[str, str, str]]]:
+    """Keep only links that respond and end in a platform-appropriate file."""
+
+    semaphore = asyncio.Semaphore(10)
+    failures: list[tuple[str, str, str]] = []
+
+    async def check(slug: str, item: dict) -> tuple[str, dict, bool]:
+        async with semaphore:
+            try:
+                response = await client.head(item["url"], follow_redirects=True)
+            except httpx.HTTPError as exc:
+                failures.append((slug, item["url"], type(exc).__name__))
+                return slug, item, False
+            if not 200 <= response.status_code < 400:
+                failures.append((slug, item["url"], str(response.status_code)))
+                return slug, item, False
+            final_url = str(response.url)
+            if has_valid_extension(item["url"], item["platform"]):
+                # Keep the stable, human-readable URL. GitHub redirects to an
+                # opaque signed storage path whose name has no extension.
+                pass
+            elif has_valid_extension(final_url, item["platform"]):
+                # Generic product endpoints (for example Mozilla's download
+                # redirects) are stored as their stable, versioned CDN target.
+                item["url"] = final_url
+            else:
+                failures.append((slug, item["url"], f"bad extension {final_url[-40:]}"))
+                return slug, item, False
+            if item.get("size_bytes") is None:
+                length = response.headers.get("content-length")
+                if length and length.isdigit():
+                    item["size_bytes"] = int(length)
+            if not item.get("file_name"):
+                item["file_name"] = unquote(urlparse(final_url).path.rsplit("/", 1)[-1])
+            return slug, item, True
+
+    jobs = [
+        check(slug, item)
+        for slug, items in data.items()
+        for item in items
+    ]
+    results = await asyncio.gather(*jobs)
+    verified: dict[str, list[dict]] = {}
+    for slug, item, ok in results:
+        if ok:
+            verified.setdefault(slug, []).append(item)
+    return verified, failures
+
+
 async def main() -> None:
     init_db()
     db = SessionLocal()
@@ -179,10 +678,12 @@ async def main() -> None:
             .order_by(Application.id)
             .all()
         )
-        async with GitHubClient() as github:
+        async with GitHubClient() as github, httpx.AsyncClient(
+            follow_redirects=True, timeout=60
+        ) as client:
             for index, app in enumerate(apps, start=1):
+                entries: dict[str, dict] = {}
                 parsed = parse_github_url(app.repository_url)
-                entries: list[dict] = []
                 if parsed is not None:
                     owner, repo = parsed
                     try:
@@ -190,69 +691,47 @@ async def main() -> None:
                     except GitHubError as exc:
                         releases = []
                         errors.append((app.slug, str(exc)))
-                    usable = [
-                        release
-                        for release in releases
-                        if not release.get("draft") and not release.get("prerelease")
-                    ]
-                    usable.sort(
-                        key=lambda item: item.get("published_at") or 0, reverse=True
-                    )
-                    for platform in target_platforms(app):
-                        selected = None
-                        for release in usable:
-                            if not release.get("version"):
-                                continue
-                            selected = select_installer_asset(release, platform, None)
-                            if selected is not None:
-                                asset = selected.asset
-                                entries.append(
-                                    {
-                                        "platform": platform,
-                                        "architecture": selected.architecture
-                                        or "universal",
-                                        "version": str(release["version"])[:100],
-                                        "file_name": asset["name"],
-                                        "size_bytes": asset.get("size"),
-                                        "sha256": digest_of(asset),
-                                        "url": asset["download_url"],
-                                        "release_url": release.get("url"),
-                                    }
-                                )
-                                break
-                        if selected is not None or platform == "android":
-                            continue
-                        best = None
-                        for release in usable:
-                            if not release.get("version"):
-                                continue
-                            candidate = archive_candidate(app, release, platform)
-                            if candidate and (best is None or candidate[0] > best[0]):
-                                best = candidate
-                        if best is not None:
-                            entries.append(best[1])
+                    entries.update(release_entries(app, releases))
+
+                missing = [p for p in target_platforms(app) if p not in entries]
+                for extra in EXTRA_REPOS.get(app.slug, ()):
+                    if not missing:
+                        break
+                    owner, repo = extra.split("/")
+                    try:
+                        releases = await github.get_releases(owner, repo)
+                    except GitHubError as exc:
+                        errors.append((app.slug, f"{extra}: {exc}"))
+                        continue
+                    extra_entries = release_entries(app, releases)
+                    for platform in list(missing):
+                        if platform in extra_entries:
+                            entries[platform] = extra_entries[platform]
+                            missing.remove(platform)
+
+                for item in await official_entries(client, app):
+                    if item["platform"] not in entries:
+                        entries[item["platform"]] = item
+
+                if "android" not in entries:
+                    android = await fdroid_entry(client, app)
+                    if android is not None:
+                        entries["android"] = android
 
                 fallback = catalog_link(app)
                 if not entries and fallback:
                     for platform_name in app.platforms:
                         platform = (platform_name.name or "").lower()
                         if platform in PLATFORMS:
-                            entries.append(
-                                {
-                                    "platform": platform,
-                                    "architecture": "universal",
-                                    "version": app.latest_version or "",
-                                    "file_name": fallback.rsplit("/", 1)[-1],
-                                    "size_bytes": None,
-                                    "sha256": None,
-                                    "url": fallback,
-                                    "release_url": None,
-                                }
+                            entries[platform] = entry(
+                                app,
+                                platform,
+                                fallback,
+                                version=app.latest_version or "",
                             )
 
                 if entries:
-                    data[app.slug] = entries
-                    counts.update(entry["platform"] for entry in entries)
+                    data[app.slug] = list(entries.values())
 
                 if index % 25 == 0:
                     print(
@@ -260,20 +739,31 @@ async def main() -> None:
                         f"{time.monotonic() - started:.0f}s",
                         flush=True,
                     )
+
+            data, failures = await verify_entries(client, data)
+            for slug, url, reason in failures:
+                errors.append((slug, f"dead link {reason}: {url}"))
     finally:
         db.close()
 
+    for items in data.values():
+        counts.update(item["platform"] for item in items)
     OUT.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(
         json.dumps(
             {
                 "apps": len(data),
+                "links": sum(len(items) for items in data.values()),
                 "platforms": counts,
                 "errors": len(errors),
                 "file": str(OUT),
             }
         )
     )
+    if errors:
+        print("errors:")
+        for slug, reason in errors[:40]:
+            print("  ", slug, reason)
 
 
 if __name__ == "__main__":

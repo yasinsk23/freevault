@@ -182,4 +182,28 @@ describe("InstallerPicker", () => {
     expect(screen.getByRole("region", { name: "Windows download" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Android direct download" })).toBeInTheDocument();
   });
+
+  it("credits the build source when it is not the publisher", () => {
+    const directDownloads = [
+      {
+        platform: "android",
+        architecture: "universal",
+        version: "3.13.0",
+        file_name: "de.danoeh.antennapod_3130095.apk",
+        size_bytes: 16592245,
+        sha256: null,
+        url: "https://f-droid.org/repo/de.danoeh.antennapod_3130095.apk",
+        release_url: "https://github.com/AntennaPod/AntennaPod/releases/tag/3.13.0",
+        source: "F-Droid",
+      },
+    ];
+
+    render(<InstallerPicker app={APP} installers={[]} directDownloads={directDownloads} />);
+
+    const android = screen.getByRole("region", { name: "Android direct download" });
+    expect(within(android).getByText("F-Droid direct download")).toBeInTheDocument();
+    expect(
+      within(android).getByText(/from F-Droid, which builds it from the project's published source/i),
+    ).toBeInTheDocument();
+  });
 });

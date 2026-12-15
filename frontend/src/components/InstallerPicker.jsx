@@ -197,7 +197,9 @@ function DirectDownloadSection({ app, platform, download }) {
       <h2>
         Install {app?.name || "this app"} for {platformLabel}
       </h2>
-      <span className="installer-direct-badge">Official direct download</span>
+      <span className="installer-direct-badge">
+        {download.source ? `${download.source} direct download` : "Official direct download"}
+      </span>
 
       <a
         className="button button--primary installer-download"
@@ -245,8 +247,11 @@ function DirectDownloadSection({ app, platform, download }) {
       </dl>
 
       <p className="side-fine-print">
-        This button downloads {download.file_name} straight from the publisher&apos;s
-        official release. FreeVault does not host, modify, or scan this file.
+        This button downloads {download.file_name}{" "}
+        {download.source
+          ? `from ${download.source}, which builds it from the project's published source.`
+          : "straight from the publisher's official release."}{" "}
+        FreeVault does not host, modify, or scan this file.
         {officialUrl && (
           <>
             {" "}

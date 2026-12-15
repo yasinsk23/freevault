@@ -156,6 +156,7 @@ class DirectDownloadOut(BaseModel):
     sha256: str | None = None
     url: str
     release_url: str | None = None
+    source: str | None = None
 
 
 class AppDetail(AppCard):

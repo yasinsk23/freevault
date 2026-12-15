@@ -20,6 +20,15 @@ def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
                         "sha256": "a" * 64,
                         "url": "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.exe",
                         "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.17",
+                        "source": "GitHub",
+                    },
+                    {
+                        "platform": "linux",
+                        "architecture": "x64",
+                        "version": "v4.17",
+                        "file_name": "rufus-4.17-linux-x64.tar.xz",
+                        "size_bytes": 3000000,
+                        "url": "https://example.com/rufus-4.17-linux-x64.tar.xz",
                     },
                     {
                         "platform": "windows",
@@ -55,8 +64,10 @@ def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
         direct_downloads._catalog.cache_clear()
 
     assert list(catalog) == ["rufus"]
-    assert len(catalog["rufus"]) == 1
+    assert len(catalog["rufus"]) == 2
     assert catalog["rufus"][0]["file_name"] == "rufus-4.17.exe"
+    assert catalog["rufus"][0]["source"] == "GitHub"
+    assert catalog["rufus"][1]["file_name"] == "rufus-4.17-linux-x64.tar.xz"
 
 
 def test_application_detail_includes_direct_publisher_links(client, monkeypatch):
@@ -69,6 +80,7 @@ def test_application_detail_includes_direct_publisher_links(client, monkeypatch)
         "sha256": "b" * 64,
         "url": "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.dmg",
         "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.17",
+        "source": None,
     }
     monkeypatch.setattr(
         direct_downloads, "_catalog", lambda: {"rufus": [entry]}
