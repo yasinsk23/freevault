@@ -5424,7 +5424,6 @@ ol {
 
 /* Solid surfaces for every card, panel, form and table. */
 .search-bar,
-.app-card,
 .category-card,
 .category-chip,
 .filter-panel,
@@ -5508,6 +5507,29 @@ ol {
   z-index: 1;
 }
 
+/* App cards: lightly frosted so the background colour streaks show through. */
+.app-card {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.04)),
+    rgba(16, 18, 28, 0.62);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  box-shadow:
+    0 20px 50px -32px rgba(0, 0, 0, 0.86),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.app-card:hover {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 46%, rgba(255, 255, 255, 0.06)),
+    rgba(16, 18, 28, 0.68);
+  border-color: var(--glass-border-strong);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
 .admin-action:hover:not(:disabled) {
   background: var(--surface-2);
 }
@@ -5536,7 +5558,9 @@ ol {
   .mobile-menu,
   .download-guide,
   .hero-window,
-  .floating-panel {
+  .floating-panel,
+  .app-card,
+  .app-card:hover {
     background: rgba(16, 18, 28, 0.94);
   }
 }
@@ -5546,7 +5570,9 @@ ol {
   .mobile-menu,
   .download-guide,
   .hero-window,
-  .floating-panel {
+  .floating-panel,
+  .app-card,
+  .app-card:hover {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: rgba(16, 18, 28, 0.96);
@@ -6657,6 +6683,26 @@ ol {
 
 :root[data-theme="light"] .download-guide {
   background: var(--glass-sheen), rgba(255, 255, 255, 0.78);
+}
+
+:root[data-theme="light"] .app-card,
+:root[data-theme="light"] .app-card:hover {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64) 46%, rgba(255, 255, 255, 0.76)),
+    rgba(255, 255, 255, 0.52);
+  border-color: var(--glass-border);
+  box-shadow:
+    0 20px 46px -30px rgba(74, 30, 45, 0.3),
+    var(--glass-inset);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="light"] .app-card,
+  :root[data-theme="light"] .app-card:hover {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+  }
 }
 
 :root[data-theme="light"] .download-guide-backdrop {
