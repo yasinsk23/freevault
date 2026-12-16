@@ -13,14 +13,15 @@ import { pluralize } from "../utils";
 const FILTER_KEYS = ["category", "platform", "software_type", "license", "health"];
 
 function buildParams(searchParams) {
+  const q = searchParams.get("q") || "";
   return {
-    q: searchParams.get("q") || "",
+    q,
     category: searchParams.get("category") || "",
     platform: searchParams.get("platform") || "",
     software_type: searchParams.get("software_type") || "",
     license: searchParams.get("license") || "",
     health: searchParams.get("health") || "",
-    sort: searchParams.get("sort") || "featured",
+    sort: searchParams.get("sort") || (q ? "relevance" : "featured"),
     page: Math.max(1, Number(searchParams.get("page") || 1) || 1),
     page_size: 12,
   };
@@ -132,7 +133,8 @@ export default function Explore() {
   if (params.q) activeFilterTags.push({ key: "q", label: `“${params.q}”` });
 
   const results = data?.items || [];
-  const hasFilters = activeFilterTags.length > 0 || params.sort !== "featured";
+  const baseSort = params.q ? "relevance" : "featured";
+  const hasFilters = activeFilterTags.length > 0 || params.sort !== baseSort;
 
   return (
     <main id="main-content" className="app-main explore-page">

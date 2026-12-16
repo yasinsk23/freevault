@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: "/explore", label: "Explore" },
   { to: "/categories", label: "Categories" },
   { to: "/alternatives", label: "Alternatives" },
+  { to: "/releases", label: "Release Radar" },
   { to: "/recent", label: "Recently added" },
   { to: "/suggest", label: "Suggest an app" },
   { to: "/about", label: "About" },

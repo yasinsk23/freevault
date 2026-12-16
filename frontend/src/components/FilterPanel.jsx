@@ -1,6 +1,7 @@
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 
 const SORT_OPTIONS = [
+  { value: "relevance", label: "Best match" },
   { value: "featured", label: "Featured first" },
   { value: "popular", label: "Most popular" },
   { value: "newest", label: "Recently added" },

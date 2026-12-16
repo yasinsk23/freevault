@@ -102,6 +102,14 @@ export function pluralize(count, singular, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
+export const TRUST_LABELS = {
+  verified: "Verified",
+  partial: "Partially verified",
+  pending: "Pending verification",
+  outdated: "Verification outdated",
+  failed: "Verification failed",
+};
+
 export const HEALTH_LABELS = {
   active: "Active",
   maintained: "Maintained",

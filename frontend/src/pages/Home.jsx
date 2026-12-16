@@ -313,6 +313,9 @@ export default function Home() {
               <Link to="/explore?sort=updated" className="text-link">
                 Browse recently updated <ArrowRight size={15} />
               </Link>
+              <Link to="/releases" className="text-link">
+                Open Release Radar <ArrowRight size={15} />
+              </Link>
             </div>
             <div className="release-list">
               {updated.map((app) => (

@@ -1,78 +1,12 @@
-import { AlertTriangle, ArrowRight, ArrowUpRight, Repeat2 } from "lucide-react";
+import { AlertTriangle, ArrowRight, ArrowUpRight, Repeat2, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import AppMark from "../components/AppMark";
 import { AppGridSkeleton, ErrorState, SectionHeader } from "../components/Feedback";
+import { TrustBadge } from "../components/StatusBadge";
 import { useApiQuery, usePageMeta } from "../hooks/useApps";
-import { getApps } from "../services/api";
+import { getAlternatives } from "../services/api";
 import { formatCount } from "../utils";
-
-const SWITCHES = [
-  {
-    product: "Adobe Photoshop",
-    tag: "photoshop alternative",
-    copy: "Layer-based photo editing and compositing.",
-  },
-  {
-    product: "Adobe Illustrator",
-    tag: "illustrator alternative",
-    copy: "Vector artwork, logos, and SVG editing.",
-  },
-  {
-    product: "Microsoft Office",
-    tag: "microsoft office alternative",
-    copy: "Documents, spreadsheets, and presentations.",
-  },
-  {
-    product: "Notion",
-    tag: "notion alternative",
-    copy: "Notes, wikis, databases, and project pages.",
-  },
-  {
-    product: "Adobe Premiere Pro",
-    tag: "premiere pro alternative",
-    copy: "Multi-track video editing for creators.",
-  },
-  {
-    product: "Postman",
-    tag: "postman alternative",
-    copy: "API requests and test collections.",
-  },
-  {
-    product: "LastPass / 1Password",
-    tag: "lastpass alternative",
-    copy: "Encrypted password vaults you control.",
-  },
-  {
-    product: "WhatsApp",
-    tag: "whatsapp alternative",
-    copy: "Private, end-to-end encrypted messaging.",
-  },
-  {
-    product: "Dropbox / Google Drive sync",
-    tag: "dropbox alternative",
-    copy: "Direct device-to-device file synchronization.",
-  },
-  {
-    product: "AirDrop",
-    tag: "airdrop alternative",
-    copy: "Local file transfer across phones and computers.",
-  },
-  {
-    product: "ChatGPT Plus",
-    tag: "chatgpt alternative",
-    copy: "Local models and private AI workflows.",
-  },
-  {
-    product: "Visual Studio Code",
-    tag: "vs code alternative",
-    copy: "A familiar editor without telemetry.",
-  },
-];
-
-function normalize(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-}
 
 export default function Alternatives() {
   usePageMeta(
@@ -80,17 +14,10 @@ export default function Alternatives() {
     "Honest, verified open-source alternatives to Photoshop, Office, Notion, Premiere Pro, and more.",
   );
   const { data, loading, error, reload } = useApiQuery(
-    (signal) => getApps({ page_size: 60, sort: "name" }, signal),
+    (signal) => getAlternatives(signal),
     [],
   );
-  const apps = data?.items || [];
-
-  const groups = SWITCHES.map((entry) => ({
-    ...entry,
-    apps: apps.filter((app) =>
-      (app.tags || []).some((tag) => normalize(tag).includes(normalize(entry.tag))),
-    ),
-  }));
+  const groups = data || [];
 
   return (
     <main id="main-content" className="app-main alternatives-page">
@@ -132,7 +59,7 @@ export default function Alternatives() {
           id="switch-list-heading"
           eyebrow="Paid → open"
           title="Find your replacement."
-          copy="Matched from real tags on verified listings. If a switch is not listed yet, the catalog may not have a reviewed option for it."
+          copy="Matched from real tags on verified listings across the entire catalog. If a switch is not listed yet, the catalog may not have a reviewed option for it."
           action={<Link to="/explore" className="text-link">Explore the full catalog <ArrowRight size={14} /></Link>}
         />
         {error && <ErrorState error={error} onRetry={reload} />}
@@ -144,7 +71,16 @@ export default function Alternatives() {
                 <div className="switch-row-from">
                   <span className="switch-from-label">Instead of</span>
                   <h2>{group.product}</h2>
-                  <p>{group.copy}</p>
+                  <p>{group.summary}</p>
+                  {group.apps.length >= 2 && (
+                    <Link
+                      to={`/compare?slugs=${encodeURIComponent(group.apps[0].slug)},${encodeURIComponent(group.apps[1].slug)}`}
+                      className="text-link switch-compare-link"
+                    >
+                      <Scale size={14} aria-hidden="true" /> Compare{" "}
+                      {group.apps[0].name} vs {group.apps[1].name}
+                    </Link>
+                  )}
                 </div>
                 <span className="switch-row-arrow" aria-hidden="true">
                   <ArrowRight size={18} />
@@ -153,7 +89,7 @@ export default function Alternatives() {
                   {group.apps.length === 0 ? (
                     <p className="switch-no-match">
                       No reviewed alternative yet.{" "}
-                      <Link to={`/explore?q=${encodeURIComponent(group.copy)}`} className="text-link">
+                      <Link to={`/explore?q=${encodeURIComponent(group.summary)}`} className="text-link">
                         Search the catalog
                       </Link>
                     </p>
@@ -166,6 +102,7 @@ export default function Alternatives() {
                           <span>
                             {app.license?.spdx_id} · {app.platforms?.slice(0, 2).join(" · ")}
                           </span>
+                          <TrustBadge trust={app.trust} compact />
                         </div>
                         {app.stars > 0 && (
                           <span className="switch-stars">{formatCount(app.stars)} stars</span>
@@ -191,8 +128,8 @@ export default function Alternatives() {
               projects to review next, but a project still has to pass license checks.
             </p>
           </div>
-          <Link to="/contact" className="button button--secondary">
-            Suggest an alternative <ArrowRight size={15} />
+          <Link to="/suggest" className="button button--secondary">
+            Suggest an app <ArrowRight size={15} />
           </Link>
         </div>
       </section>

@@ -28,6 +28,8 @@ export default function Footer() {
             <Link to="/explore">All applications</Link>
             <Link to="/categories">Categories</Link>
             <Link to="/alternatives">Paid app alternatives</Link>
+            <Link to="/compare">Compare apps</Link>
+            <Link to="/releases">Release Radar</Link>
             <Link to="/recent">Recently added</Link>
             <Link to="/suggest">Suggest an app</Link>
           </div>
@@ -37,7 +39,7 @@ export default function Footer() {
             <Link to="/contact">Corrections</Link>
             <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
             <a
-              href="https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.0"
+              href="https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.1"
               target="_blank"
               rel="noreferrer"
               className="footer-desktop"

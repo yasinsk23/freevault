@@ -37,7 +37,8 @@ import {
   TextLink,
 } from "../components/Feedback";
 import PlatformList from "../components/PlatformList";
-import { HealthBadge, VerificationBadge } from "../components/StatusBadge";
+import TrustPanel from "../components/TrustPanel";
+import { HealthBadge, TrustBadge } from "../components/StatusBadge";
 import { useApiQuery, usePageMeta } from "../hooks/useApps";
 import { getApp } from "../services/api";
 import {
@@ -114,17 +115,21 @@ function ReleaseTimeline({ releases = [] }) {
               <strong>{release.version}</strong>
               <span className="release-history-date">
                 <CalendarDays size={13} aria-hidden="true" />
-                {formatDate(release.published_at || release.fetched_at)}
+                Published {formatDate(release.published_at || release.fetched_at)}
+                {release.fetched_at && <> · recorded {formatDate(release.fetched_at)}</>}
               </span>
+              {release.notes && <p className="release-history-notes">{release.notes}</p>}
             </div>
-            <a
-              className="text-link"
-              href={safeExternalUrl(release.release_url) || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Release notes <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
+            {safeExternalUrl(release.release_url) && (
+              <a
+                className="text-link"
+                href={safeExternalUrl(release.release_url)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release notes <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </li>
       ))}
@@ -221,7 +226,7 @@ export default function AppDetail() {
               <div className="detail-badges">
                 <span className="category-pill">{app.category?.name}</span>
                 <HealthBadge status={app.health_status} />
-                <VerificationBadge />
+                <TrustBadge trust={app.trust} />
               </div>
               <h1>{app.name}</h1>
               <p className="detail-lede">{app.short_description}</p>
@@ -288,6 +293,8 @@ export default function AppDetail() {
                 ))}
               </div>
             </section>
+
+            <TrustPanel app={app} />
 
             <section className="detail-section" aria-labelledby="install-heading">
               <button
@@ -374,7 +381,17 @@ export default function AppDetail() {
                   eyebrow="If this is not the right fit"
                   title="Similar applications"
                   copy="Other verified tools in nearby categories or with overlapping use cases."
-                  action={<TextLink to="/explore">Browse all <ArrowRight size={14} /></TextLink>}
+                  action={
+                    <div className="section-actions">
+                      <Link
+                        to={`/compare?slugs=${encodeURIComponent(app.slug)},${encodeURIComponent(app.similar_apps[0].slug)}`}
+                        className="text-link"
+                      >
+                        Compare with {app.similar_apps[0].name} <ArrowRight size={14} />
+                      </Link>
+                      <TextLink to="/explore">Browse all <ArrowRight size={14} /></TextLink>
+                    </div>
+                  }
                 />
                 <div className="app-grid app-grid--three">
                   {app.similar_apps.slice(0, 3).map((item) => (

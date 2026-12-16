@@ -29,6 +29,7 @@ import {
   adminGetJobs,
   adminGetQuarantine,
   adminGetStats,
+  adminGetSuggestions,
   adminModerateComment,
   adminRefreshReleases,
 } from "../services/api";
@@ -40,6 +41,7 @@ const EMPTY_DATA = {
   quarantine: [],
   logs: [],
   comments: [],
+  suggestions: [],
 };
 
 function formatDuration(startedAt, finishedAt) {
@@ -127,14 +129,15 @@ export default function Admin() {
       setLoading(true);
       setError(null);
       try {
-        const [stats, jobs, quarantine, logs, comments] = await Promise.all([
+        const [stats, jobs, quarantine, logs, comments, suggestions] = await Promise.all([
           adminGetStats(activeToken),
           adminGetJobs(activeToken, undefined, 20),
           adminGetQuarantine(activeToken, undefined, "all"),
           adminGetAuditLogs(activeToken, undefined, 40),
           adminGetComments(activeToken, undefined, "all", 100),
+          adminGetSuggestions(activeToken, undefined, 100),
         ]);
-        setData({ stats, jobs, quarantine, logs, comments });
+        setData({ stats, jobs, quarantine, logs, comments, suggestions });
       } catch (requestError) {
         if (requestError.status === 401) {
           clearToken();
@@ -161,14 +164,15 @@ export default function Admin() {
       await adminGetStats(candidate);
       saveToken(candidate);
       setLoading(true);
-      const [stats, jobs, quarantine, logs, comments] = await Promise.all([
+      const [stats, jobs, quarantine, logs, comments, suggestions] = await Promise.all([
         adminGetStats(candidate),
         adminGetJobs(candidate, undefined, 20),
         adminGetQuarantine(candidate, undefined, "all"),
         adminGetAuditLogs(candidate, undefined, 40),
         adminGetComments(candidate, undefined, "all", 100),
+        adminGetSuggestions(candidate, undefined, 100),
       ]);
-      setData({ stats, jobs, quarantine, logs, comments });
+      setData({ stats, jobs, quarantine, logs, comments, suggestions });
     } catch (requestError) {
       setLoginError(
         requestError.status === 401
@@ -340,6 +344,7 @@ export default function Admin() {
           <div className="admin-tabs" role="tablist" aria-label="Admin data views">
             {[
               ["quarantine", `Quarantine (${quarantined.length})`],
+              ["suggestions", `Suggestions (${data.suggestions.length})`],
               ["comments", `Comments (${data.comments.length})`],
               ["jobs", `Discovery jobs (${data.jobs.length})`],
               ["audit", `Audit log (${data.logs.length})`],
@@ -385,6 +390,51 @@ export default function Admin() {
                         <td><AdminStatusBadge status={item.verification_status} /></td>
                         <td className="admin-reason">{item.verification_note || "No note recorded."}</td>
                         <td>{formatRelativeDate(item.discovered_at)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+
+          {tab === "suggestions" && (
+            <div className="admin-table-wrap" role="tabpanel">
+              {loading && <Spinner label="Loading suggestions" />}
+              {!loading && data.suggestions.length === 0 && (
+                <p className="admin-empty">No app suggestions have been submitted yet.</p>
+              )}
+              {!loading && data.suggestions.length > 0 && (
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Repository</th>
+                      <th>Status</th>
+                      <th>Reason</th>
+                      <th>Submitted</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.suggestions.map((suggestion) => (
+                      <tr key={suggestion.id}>
+                        <td>
+                          <strong>#{suggestion.id}</strong>{" "}
+                          <a
+                            href={suggestion.repository_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="admin-repo-link"
+                          >
+                            {suggestion.repository_full_name ||
+                              suggestion.repository_url.replace(/^https?:\/\//, "")}
+                          </a>
+                          {suggestion.note && (
+                            <p className="admin-reason">{suggestion.note}</p>
+                          )}
+                        </td>
+                        <td>{suggestion.status}</td>
+                        <td className="admin-reason">{suggestion.reason || "—"}</td>
+                        <td>{formatRelativeDate(suggestion.created_at)}</td>
                       </tr>
                     ))}
                   </tbody>

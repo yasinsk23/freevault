@@ -3,18 +3,21 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
+import PwaPrompts from "./components/PwaPrompts";
 import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
 import Alternatives from "./pages/Alternatives";
 import AppDetail from "./pages/AppDetail";
 import Categories from "./pages/Categories";
+import Compare from "./pages/Compare";
 import Contact from "./pages/Contact";
 import Explore from "./pages/Explore";
 import Home from "./pages/Home";
 import { Privacy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import Recent from "./pages/Recent";
+import ReleaseRadar from "./pages/ReleaseRadar";
 import Suggest from "./pages/Suggest";
 import { isDesktopShell } from "./services/desktop";
 
@@ -45,6 +48,8 @@ export default function App() {
           <Route path="/explore" element={<Explore />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/alternatives" element={<Alternatives />} />
+          <Route path="/compare" element={<Compare />} />
+          <Route path="/releases" element={<ReleaseRadar />} />
           <Route path="/recent" element={<Recent />} />
           <Route path="/suggest" element={<Suggest />} />
           <Route path="/apps/:slug" element={<AppDetail />} />
@@ -57,6 +62,7 @@ export default function App() {
         </Routes>
       </ErrorBoundary>
       {!isAdmin && <Footer />}
+      <PwaPrompts />
     </div>
   );
 }

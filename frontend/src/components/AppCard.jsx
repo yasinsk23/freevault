@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import { compactPlatforms } from "../utils";
 import AppMark from "./AppMark";
-import { HealthBadge, VerificationBadge } from "./StatusBadge";
+import { HealthBadge, TrustBadge } from "./StatusBadge";
 
 export default function AppCard({ app, featured = false, compact = false }) {
   const accent = app.category?.accent || "#e04a70";
@@ -42,7 +42,7 @@ export default function AppCard({ app, featured = false, compact = false }) {
 
         <div className="app-card-footer">
           <HealthBadge status={app.health_status} />
-          <VerificationBadge compact />
+          <TrustBadge trust={app.trust} compact />
         </div>
       </Link>
     </article>

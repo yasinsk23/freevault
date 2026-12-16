@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 
 export default function SearchBar({
@@ -22,6 +22,23 @@ export default function SearchBar({
     if (!controlled) setInternalValue(nextValue);
     if (onChange) onChange(nextValue);
   };
+
+  useEffect(() => {
+    if (!showShortcut) return undefined;
+    const onKeyDown = (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== "/") return;
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable);
+      if (typing) return;
+      event.preventDefault();
+      inputRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [showShortcut]);
 
   const handleSubmit = (event) => {
     event.preventDefault();

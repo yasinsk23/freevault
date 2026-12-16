@@ -8,6 +8,7 @@ import {
   installDesktopNavigation,
   isDesktopShell,
 } from "./services/desktop";
+import { registerServiceWorker } from "./services/pwa";
 import "./styles.css";
 
 const desktop = isDesktopShell();
@@ -17,6 +18,8 @@ if (desktop) {
   document.documentElement.dataset.shell = "desktop";
   installDesktopLinkHandling();
   installDesktopNavigation();
+} else {
+  registerServiceWorker();
 }
 
 createRoot(document.getElementById("root")).render(

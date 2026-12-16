@@ -12,7 +12,8 @@ import {
 import { Link } from "react-router-dom";
 
 import { usePageMeta } from "../hooks/useApps";
-import { ApiError, suggestApp } from "../services/api";
+import { ApiError, getSuggestionReceipt, suggestApp } from "../services/api";
+import { formatDate } from "../utils";
 
 const STATUS_COPY = {
   published: {
@@ -49,6 +50,35 @@ export default function Suggest() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [receiptId, setReceiptId] = useState("");
+  const [receipt, setReceipt] = useState(null);
+  const [receiptError, setReceiptError] = useState("");
+  const [receiptLoading, setReceiptLoading] = useState(false);
+
+  const handleReceiptLookup = async (event) => {
+    event.preventDefault();
+    const id = receiptId.trim().replace(/^#/, "");
+    if (!/^\d+$/.test(id)) {
+      setReceiptError("Enter the numeric reference shown after you submit.");
+      setReceipt(null);
+      return;
+    }
+    setReceiptLoading(true);
+    setReceiptError("");
+    setReceipt(null);
+    try {
+      const payload = await getSuggestionReceipt(id);
+      setReceipt(payload);
+    } catch (lookupError) {
+      setReceiptError(
+        lookupError instanceof ApiError
+          ? lookupError.message
+          : "Could not look up that reference.",
+      );
+    } finally {
+      setReceiptLoading(false);
+    }
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -62,6 +92,11 @@ export default function Suggest() {
         note: note.trim() || undefined,
       });
       setResult(payload);
+      if (payload?.id) {
+        setReceiptId(String(payload.id));
+        setReceipt(null);
+        setReceiptError("");
+      }
     } catch (requestError) {
       setError(
         requestError instanceof ApiError
@@ -173,6 +208,13 @@ export default function Suggest() {
                     {result.license ? ` · ${result.license}` : ""}
                   </p>
                 )}
+                {result.id && (
+                  <p className="suggestion-result__receipt">
+                    Receipt <strong>#{result.id}</strong>
+                    {result.created_at ? ` · ${formatDate(result.created_at)}` : ""} — save this
+                    number to check the submission later.
+                  </p>
+                )}
                 {result.url && result.name && (
                   <Link to={result.url} className="button button--secondary button--small">
                     View {result.name}
@@ -202,6 +244,52 @@ export default function Suggest() {
                 Verification runs immediately. If the project qualifies it appears in the
                 catalog right away. If not, you will see the exact reason it was declined.
               </p>
+              <p>
+                Every submission gets a numeric receipt so you can look it up later without
+                an account.
+              </p>
+            </div>
+            <div className="contact-card contact-card--receipt">
+              <Search size={19} aria-hidden="true" />
+              <h2>Check a submission</h2>
+              <form className="receipt-form" onSubmit={handleReceiptLookup}>
+                <label htmlFor="suggestion-receipt">Receipt number</label>
+                <div className="receipt-form-row">
+                  <input
+                    id="suggestion-receipt"
+                    type="text"
+                    inputMode="numeric"
+                    value={receiptId}
+                    onChange={(event) => setReceiptId(event.target.value)}
+                    placeholder="e.g. 42"
+                    autoComplete="off"
+                  />
+                  <button
+                    type="submit"
+                    className="button button--secondary button--small"
+                    disabled={receiptLoading || !receiptId.trim()}
+                  >
+                    {receiptLoading ? "Checking…" : "Check"}
+                  </button>
+                </div>
+              </form>
+              {receiptError && (
+                <p className="form-error" role="alert">
+                  {receiptError}
+                </p>
+              )}
+              {receipt && (
+                <div className="receipt-result" role="status">
+                  <strong>#{receipt.id} · {receipt.status}</strong>
+                  <p>{receipt.repository_full_name || receipt.repository_url}</p>
+                  {receipt.reason && <p>{receipt.reason}</p>}
+                  {receipt.url && receipt.name && (
+                    <Link to={receipt.url} className="text-link">
+                      View {receipt.name} <ArrowRight size={13} />
+                    </Link>
+                  )}
+                </div>
+              )}
             </div>
             <div className="contact-card contact-card--quiet">
               <h2>Something wrong instead?</h2>

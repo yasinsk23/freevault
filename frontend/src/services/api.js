@@ -112,6 +112,23 @@ export function suggestApp(payload) {
   return request("/api/suggestions", { method: "POST", body: payload });
 }
 
+export function getSuggestionReceipt(id, signal) {
+  return request(`/api/suggestions/${encodeURIComponent(id)}`, { signal });
+}
+
+export function getReleasesFeed(params = {}, signal) {
+  return request(`/api/releases${buildQuery(params)}`, { signal });
+}
+
+export function getAlternatives(signal) {
+  return request("/api/alternatives", { signal });
+}
+
+export function getCompare(slugs, signal) {
+  const value = Array.isArray(slugs) ? slugs.join(",") : slugs;
+  return request(`/api/compare${buildQuery({ slugs: value })}`, { signal });
+}
+
 export function getComments(slug, signal) {
   return request(`/api/apps/${encodeURIComponent(slug)}/comments`, { signal });
 }
@@ -151,6 +168,10 @@ export function adminRefreshReleases(token, payload) {
 
 export function adminAudit(token, payload) {
   return request("/api/admin/audit", { method: "POST", token, body: payload });
+}
+
+export function adminGetSuggestions(token, signal, limit = 100) {
+  return request(`/api/admin/suggestions?limit=${limit}`, { token, signal });
 }
 
 export function adminGetComments(token, signal, visibility = "all", limit = 100) {
