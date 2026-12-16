@@ -89,8 +89,10 @@ def _suggestion_payload(
     application: Application | None = None,
     stars: int | None = None,
     license_id: str | None = None,
+    suggestion: Suggestion | None = None,
 ) -> dict[str, Any]:
     return {
+        "id": suggestion.id if suggestion else None,
         "status": status,
         "repository_url": repository_url,
         "repository_full_name": repository_full_name,
@@ -100,6 +102,7 @@ def _suggestion_payload(
         "reason": reason,
         "stars": stars,
         "license": license_id,
+        "created_at": suggestion.created_at if suggestion else None,
     }
 
 
@@ -112,17 +115,38 @@ def _record(
     status: str,
     reason: str,
     application_id: int | None = None,
-) -> None:
-    db.add(
-        Suggestion(
-            repository_url=repository_url,
-            repository_full_name=repository_full_name,
-            note=(note or "").strip()[:500] or None,
-            status=status,
-            reason=reason,
-            application_id=application_id,
-        )
+) -> Suggestion:
+    suggestion = Suggestion(
+        repository_url=repository_url,
+        repository_full_name=repository_full_name,
+        note=(note or "").strip()[:500] or None,
+        status=status,
+        reason=reason,
+        application_id=application_id,
     )
+    db.add(suggestion)
+    db.flush()
+    return suggestion
+
+
+def suggestion_receipt(db: Session, suggestion_id: int) -> dict[str, Any] | None:
+    suggestion = db.get(Suggestion, suggestion_id)
+    if suggestion is None:
+        return None
+    application = suggestion.application
+    if application is not None and application.verification_status != "published":
+        application = None
+    return {
+        "id": suggestion.id,
+        "status": suggestion.status,
+        "repository_url": suggestion.repository_url,
+        "repository_full_name": suggestion.repository_full_name,
+        "name": application.name if application else None,
+        "slug": application.slug if application else None,
+        "url": f"/apps/{application.slug}" if application else None,
+        "reason": suggestion.reason,
+        "created_at": suggestion.created_at,
+    }
 
 
 async def submit_suggestion(
@@ -140,7 +164,7 @@ async def submit_suggestion(
     existing = db.scalar(select(Application).where(Application.repository_url == canonical_url))
     if existing:
         reason = f"This project is already listed as {existing.name}."
-        _record(
+        record = _record(
             db,
             repository_url=canonical_url,
             repository_full_name=full_name,
@@ -150,12 +174,14 @@ async def submit_suggestion(
             application_id=existing.id,
         )
         db.commit()
+        db.refresh(record)
         return _suggestion_payload(
             status="duplicate",
             repository_url=canonical_url,
             repository_full_name=full_name,
             application=existing,
             reason=reason,
+            suggestion=record,
         )
 
     async def verify(
@@ -194,7 +220,7 @@ async def submit_suggestion(
 
     if not repo:
         reason = "No public GitHub repository exists at that address."
-        _record(
+        record = _record(
             db,
             repository_url=canonical_url,
             repository_full_name=full_name,
@@ -203,11 +229,13 @@ async def submit_suggestion(
             reason=reason,
         )
         db.commit()
+        db.refresh(record)
         return _suggestion_payload(
             status="rejected",
             repository_url=canonical_url,
             repository_full_name=full_name,
             reason=reason,
+            suggestion=record,
         )
 
     repo_data = _as_dict(repo)
@@ -260,7 +288,7 @@ async def submit_suggestion(
 
     if status != "published":
         reason = " ".join(reasons) or "The repository did not pass FreeVault's eligibility checks."
-        _record(
+        record = _record(
             db,
             repository_url=canonical_url,
             repository_full_name=full_name,
@@ -269,6 +297,7 @@ async def submit_suggestion(
             reason=reason,
         )
         db.commit()
+        db.refresh(record)
         return _suggestion_payload(
             status=status,
             repository_url=canonical_url,
@@ -276,6 +305,7 @@ async def submit_suggestion(
             reason=reason,
             stars=stars,
             license_id=license_meta.get("spdx_id"),
+            suggestion=record,
         )
 
     category_slug = classify_category(topics, description)
@@ -312,7 +342,7 @@ async def submit_suggestion(
                 checked_at=now,
             )
         )
-        _record(
+        record = _record(
             db,
             repository_url=canonical_url,
             repository_full_name=full_name,
@@ -323,6 +353,7 @@ async def submit_suggestion(
         )
         db.commit()
         db.refresh(app)
+        db.refresh(record)
     except Exception as exc:  # Never leave a half-written listing behind.
         db.rollback()
         raise SuggestionError(
@@ -338,4 +369,5 @@ async def submit_suggestion(
         application=app,
         stars=stars,
         license_id=license_meta.get("spdx_id"),
+        suggestion=record,
     )

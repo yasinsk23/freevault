@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
-from sqlalchemy import String, cast, func, or_, select
+from sqlalchemy import String, case, cast, func, or_, select
 from sqlalchemy.orm import Session
 
 from ..models import Application, Category, License, Platform, Tag
@@ -18,7 +18,7 @@ SOFTWARE_TYPES = {
     "self-hosted": "Self-hosted application",
 }
 
-SORT_OPTIONS = {"featured", "popular", "newest", "updated", "name"}
+SORT_OPTIONS = {"featured", "popular", "relevance", "newest", "updated", "name"}
 
 
 @dataclass
@@ -74,8 +74,24 @@ def _apply_filters(stmt, params: SearchParams):
     return stmt
 
 
-def _apply_sort(stmt, sort: str):
+def _apply_sort(stmt, sort: str, query: str = ""):
     sort = sort if sort in SORT_OPTIONS else "featured"
+    if sort == "relevance":
+        term = query.strip()
+        if term:
+            like = f"%{term}%"
+            return stmt.order_by(
+                case(
+                    (Application.name.ilike(like), 0),
+                    (Application.tags.any(Tag.tag_name.ilike(like)), 1),
+                    (Application.category.has(Category.name.ilike(like)), 2),
+                    else_=3,
+                ),
+                Application.is_featured.desc(),
+                Application.stars.desc(),
+                Application.name.asc(),
+            )
+        sort = "featured"
     if sort == "popular":
         return stmt.order_by(Application.stars.desc(), Application.name.asc())
     if sort == "newest":
@@ -103,7 +119,7 @@ def search_applications(db: Session, params: SearchParams) -> tuple[list[Applica
     total = int(db.scalar(count_stmt) or 0)
 
     stmt = _apply_filters(select(Application), params)
-    stmt = _apply_sort(stmt, params.sort).offset((page - 1) * page_size).limit(page_size)
+    stmt = _apply_sort(stmt, params.sort, params.q).offset((page - 1) * page_size).limit(page_size)
     items = list(db.scalars(stmt).unique().all())
     return items, total
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from .direct_downloads import direct_downloads_for
 from .models import Application, Category, InstallerAsset, License, Release
 from .services.installers import public_installers
+from .services.trust import build_verification
 
 
 def category_summary(category: Category) -> dict:
@@ -105,6 +106,7 @@ def app_card(app: Application) -> dict:
         "discovered_at": app.discovered_at,
         "last_checked": app.last_checked,
         "last_activity": app.last_activity,
+        "trust": build_verification(app),
     }
 
 
@@ -139,6 +141,26 @@ def app_detail(app: Application, similar: list[Application] | None = None) -> di
             "installers": [installer_out(asset) for asset in public_installers(app)],
             "direct_downloads": direct_downloads_for(app),
             "similar_apps": [app_card(item) for item in (similar or [])],
+        }
+    )
+    return data
+
+
+def compared_app(app: Application) -> dict:
+    """Compact side-by-side fact sheet for the comparison view."""
+    data = app_card(app)
+    mirrors = public_installers(app)
+    direct = direct_downloads_for(app)
+    digests = [asset for asset in mirrors if asset.sha256]
+    digests.extend(item for item in direct if item.get("sha256"))
+    data.update(
+        {
+            "description": app.description,
+            "features": app.features or [],
+            "limitations": app.limitations or [],
+            "mirror_count": len(mirrors),
+            "direct_download_count": len(direct),
+            "checksum_count": len(digests),
         }
     )
     return data

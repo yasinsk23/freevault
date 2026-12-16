@@ -7,8 +7,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..schemas import SuggestionOut, SuggestionRequest
-from ..services.suggestions import SuggestionError, SuggestionInputError, submit_suggestion
+from ..schemas import SuggestionOut, SuggestionReceipt, SuggestionRequest
+from ..services.suggestions import (
+    SuggestionError,
+    SuggestionInputError,
+    suggestion_receipt,
+    submit_suggestion,
+)
 
 router = APIRouter(prefix="/api", tags=["suggestions"])
 
@@ -49,3 +54,12 @@ async def create_suggestion(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     except SuggestionError as exc:
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
+
+
+@router.get("/suggestions/{suggestion_id}", response_model=SuggestionReceipt)
+def get_suggestion_receipt(suggestion_id: int, db: Session = Depends(get_db)):
+    """Public receipt lookup for a previously submitted repository."""
+    receipt = suggestion_receipt(db, suggestion_id)
+    if receipt is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Suggestion not found.")
+    return receipt

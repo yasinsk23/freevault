@@ -123,6 +123,24 @@ class InstallerUpdate(BaseModel):
     notes: str | None = Field(default=None, max_length=2000)
 
 
+class TrustDimensionOut(BaseModel):
+    key: str
+    name: str
+    status: str
+    status_label: str
+    checked_at: datetime | None = None
+    source_url: str | None = None
+    details: str
+
+
+class TrustOut(BaseModel):
+    status: str
+    label: str
+    checked_at: datetime | None = None
+    dimensions: list[TrustDimensionOut] = Field(default_factory=list)
+    disclaimer: str
+
+
 class AppCard(BaseModel):
     id: int
     name: str
@@ -145,6 +163,7 @@ class AppCard(BaseModel):
     discovered_at: datetime
     last_checked: datetime | None
     last_activity: datetime | None
+    trust: TrustOut
 
 
 class DirectDownloadOut(BaseModel):
@@ -199,6 +218,48 @@ class SearchResults(BaseModel):
     query: str
 
 
+class ReleaseFeedItem(BaseModel):
+    id: int
+    version: str
+    release_url: str | None
+    published_at: datetime | None
+    fetched_at: datetime
+    notes: str | None = None
+    application: AppCard
+
+
+class ReleaseFeed(BaseModel):
+    items: list[ReleaseFeedItem]
+    page: int
+    page_size: int
+    total: int
+    total_pages: int
+    generated_at: datetime
+
+
+class ComparedApp(AppCard):
+    description: str
+    features: list[str]
+    limitations: list[str]
+    mirror_count: int = 0
+    direct_download_count: int = 0
+    checksum_count: int = 0
+
+
+class CompareResponse(BaseModel):
+    items: list[ComparedApp]
+    shared_platforms: list[str] = Field(default_factory=list)
+    shared_software_types: list[str] = Field(default_factory=list)
+    shared_tags: list[str] = Field(default_factory=list)
+
+
+class AlternativeGroup(BaseModel):
+    product: str
+    tag: str
+    summary: str
+    apps: list[AppCard]
+
+
 class HealthResponse(BaseModel):
     status: str
     service: str
@@ -218,6 +279,7 @@ class SuggestionRequest(BaseModel):
 
 
 class SuggestionOut(BaseModel):
+    id: int | None = None
     status: str
     repository_url: str
     repository_full_name: str | None = None
@@ -227,6 +289,19 @@ class SuggestionOut(BaseModel):
     reason: str
     stars: int | None = None
     license: str | None = None
+    created_at: datetime | None = None
+
+
+class SuggestionReceipt(BaseModel):
+    id: int
+    status: str
+    repository_url: str
+    repository_full_name: str | None = None
+    name: str | None = None
+    slug: str | None = None
+    url: str | None = None
+    reason: str | None = None
+    created_at: datetime
 
 
 class CommentCreate(BaseModel):

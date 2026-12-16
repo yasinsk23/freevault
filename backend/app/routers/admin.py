@@ -8,7 +8,15 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..dependencies import require_admin
-from ..models import Application, AuditLog, Category, Comment, DiscoveryJob, Release
+from ..models import (
+    Application,
+    AuditLog,
+    Category,
+    Comment,
+    DiscoveryJob,
+    Release,
+    Suggestion,
+)
 from ..schemas import (
     AdminStats,
     AuditRequest,
@@ -245,6 +253,29 @@ def audit_logs(
             "checked_at": log.checked_at,
         }
         for log in logs
+    ]
+
+
+@router.get("/suggestions")
+def list_suggestions(
+    limit: int = Query(default=50, ge=1, le=200),
+    db: Session = Depends(get_db),
+):
+    suggestions = db.scalars(
+        select(Suggestion).order_by(Suggestion.created_at.desc()).limit(limit)
+    ).all()
+    return [
+        {
+            "id": suggestion.id,
+            "repository_url": suggestion.repository_url,
+            "repository_full_name": suggestion.repository_full_name,
+            "note": suggestion.note,
+            "status": suggestion.status,
+            "reason": suggestion.reason,
+            "application_id": suggestion.application_id,
+            "created_at": suggestion.created_at,
+        }
+        for suggestion in suggestions
     ]
 
 
