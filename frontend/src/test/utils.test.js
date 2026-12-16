@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   appInitials,
+  appLogoUrl,
   formatCount,
   formatDate,
   formatRelativeDate,
@@ -69,5 +70,30 @@ describe("pluralize", () => {
     expect(pluralize(1, "app")).toBe("1 app");
     expect(pluralize(2, "app")).toBe("2 apps");
     expect(pluralize(0, "category", "categories")).toBe("0 categories");
+  });
+});
+
+
+describe("appLogoUrl", () => {
+  it("derives a GitHub owner avatar from the repository URL", () => {
+    expect(appLogoUrl({ repository_url: "https://github.com/ollama/ollama" })).toBe(
+      "https://github.com/ollama.png?size=128",
+    );
+  });
+
+  it("prefers an explicit safe logo URL", () => {
+    expect(
+      appLogoUrl({
+        logo_url: "https://example.org/logo.png",
+        repository_url: "https://github.com/ollama/ollama",
+      }),
+    ).toBe("https://example.org/logo.png");
+  });
+
+  it("ignores non-GitHub and unsafe repository URLs", () => {
+    expect(appLogoUrl({ repository_url: "https://gitlab.com/owner/app" })).toBeNull();
+    expect(appLogoUrl({ repository_url: "javascript:alert(1)" })).toBeNull();
+    expect(appLogoUrl({ repository_url: "https://github.com/" })).toBeNull();
+    expect(appLogoUrl({})).toBeNull();
   });
 });

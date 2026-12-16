@@ -6,7 +6,6 @@ import {
   Boxes,
   Check,
   Clock3,
-  ExternalLink,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -64,8 +63,6 @@ function HeroVisual({ apps = [] }) {
   const miniApps = apps.slice(1, 3);
   return (
     <div className="hero-visual" aria-hidden="true">
-      <div className="hero-orbit hero-orbit--one" />
-      <div className="hero-orbit hero-orbit--two" />
       <div className="hero-window">
         <div className="hero-window-bar">
           <span className="window-dots">
@@ -123,21 +120,6 @@ function HeroVisual({ apps = [] }) {
           </span>
         </div>
       </div>
-
-      <div className="floating-panel floating-panel--license">
-        <ShieldCheck size={17} />
-        <span>
-          <strong>License checked</strong>
-          <small>SPDX metadata reviewed</small>
-        </span>
-      </div>
-      <div className="floating-panel floating-panel--health">
-        <Activity size={17} />
-        <span>
-          <strong>Active project</strong>
-          <small>Release monitor on</small>
-        </span>
-      </div>
     </div>
   );
 }
@@ -163,11 +145,9 @@ export default function Home() {
   return (
     <main id="main-content" className="app-main home-page">
       <section className="hero">
-        <div className="hero-noise" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy">
             <div className="eyebrow-pill">
-              <span className="pulse-dot" aria-hidden="true" />
               Open source, without the homework
             </div>
             <h1>

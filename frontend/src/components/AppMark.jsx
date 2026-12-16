@@ -1,26 +1,37 @@
-import { appInitials } from "../utils";
-import { CategoryIcon } from "./CategoryIcon";
+import { useEffect, useState } from "react";
 
-function nameHash(value) {
-  return [...value].reduce((total, char) => (total * 31 + char.charCodeAt(0)) % 997, 7);
-}
+import { appInitials, appLogoUrl } from "../utils";
 
 export default function AppMark({ app, size = "md" }) {
   const accent = app?.category?.accent || "#e04a70";
-  const hash = nameHash(app?.name || "FreeVault");
-  const rotation = (hash % 30) - 15;
+  const logoUrl = appLogoUrl(app);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [logoUrl]);
+
+  const showFallback = !logoUrl || failed;
+
   return (
     <span
       className={`app-mark app-mark--${size}`}
-      style={{
-        "--mark-accent": accent,
-        "--mark-rot": `${rotation}deg`,
-      }}
+      style={{ "--mark-accent": accent }}
       aria-hidden="true"
     >
-      <span className="app-mark-grid" />
-      <CategoryIcon className="app-mark-glyph" name={app?.category?.icon} size={size === "lg" ? 18 : 12} />
-      <span className="app-mark-initials">{appInitials(app?.name)}</span>
+      {showFallback ? (
+        <span className="app-mark-initials">{appInitials(app?.name)}</span>
+      ) : (
+        <img
+          className="app-mark-logo"
+          src={logoUrl}
+          alt=""
+          loading={size === "lg" || size === "xl" ? "eager" : "lazy"}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+        />
+      )}
     </span>
   );
 }

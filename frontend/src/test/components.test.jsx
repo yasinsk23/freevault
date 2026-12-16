@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import AppCard from "../components/AppCard";
+import AppMark from "../components/AppMark";
 import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
 import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
@@ -54,6 +55,26 @@ describe("AppCard", () => {
   it("shows low activity health distinctly", () => {
     renderWithRouter(<AppCard app={{ ...APP, name: "GPT4All", slug: "gpt4all", health_status: "low_activity", is_featured: false }} />);
     expect(screen.getByText("Low activity")).toBeInTheDocument();
+  });
+});
+
+describe("AppMark", () => {
+  it("renders the repository owner avatar when available", () => {
+    const { container } = render(<AppMark app={APP} />);
+    const image = container.querySelector("img.app-mark-logo");
+    expect(image).toBeInTheDocument();
+    expect(image).toHaveAttribute("src", "https://github.com/ollama.png?size=128");
+    expect(image).toHaveAttribute("referrerpolicy", "no-referrer");
+  });
+
+  it("falls back to initials when no logo is available or the image fails", () => {
+    render(<AppMark app={{ ...APP, name: "Local Notes", repository_url: null }} />);
+    expect(screen.getByText("LN")).toBeInTheDocument();
+
+    const { container } = render(<AppMark app={{ ...APP, name: "Zed" }} />);
+    const image = container.querySelector("img.app-mark-logo");
+    fireEvent.error(image);
+    expect(screen.getByText("ZE")).toBeInTheDocument();
   });
 });
 
@@ -116,9 +137,19 @@ describe("SearchBar", () => {
   });
 });
 
+const themeStorage = new Map();
+const localStorageMock = {
+  getItem: (key) => (themeStorage.has(key) ? themeStorage.get(key) : null),
+  setItem: (key, value) => themeStorage.set(key, String(value)),
+  removeItem: (key) => themeStorage.delete(key),
+  clear: () => themeStorage.clear(),
+};
+
 describe("Navbar", () => {
   afterEach(() => {
     delete window.__TAURI_INTERNALS__;
+    delete document.documentElement.dataset.theme;
+    themeStorage.clear();
   });
 
   it("shows history controls inside the desktop shell", () => {
@@ -133,5 +164,23 @@ describe("Navbar", () => {
     renderWithRouter(<Navbar />);
 
     expect(screen.queryByRole("button", { name: "Go back" })).not.toBeInTheDocument();
+  });
+
+  it("toggles and persists the light theme", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(window, "localStorage", {
+      value: localStorageMock,
+      configurable: true,
+    });
+    renderWithRouter(<Navbar />);
+
+    await user.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(window.localStorage.getItem("freevault-theme")).toBe("light");
+    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(window.localStorage.getItem("freevault-theme")).toBe("dark");
   });
 });

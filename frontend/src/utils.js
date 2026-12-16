@@ -81,6 +81,24 @@ export function appInitials(name = "") {
   return `${words[0][0]}${words[1][0]}`.toUpperCase();
 }
 
+
+export function appLogoUrl(app) {
+  if (!app) return null;
+  const explicit = safeExternalUrl(app.logo_url || app.icon_url);
+  if (explicit) return explicit;
+  const repository = safeExternalUrl(app.repository_url);
+  if (!repository) return null;
+  try {
+    const url = new URL(repository);
+    if (url.hostname !== "github.com" && url.hostname !== "www.github.com") return null;
+    const owner = url.pathname.split("/").filter(Boolean)[0];
+    if (!owner) return null;
+    return `https://github.com/${encodeURIComponent(owner)}.png?size=128`;
+  } catch {
+    return null;
+  }
+}
+
 export function compactPlatforms(platforms = []) {
   return platforms
     .map((platform) => (platform === "macOS" ? "macOS" : platform))

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import Logo from "./Logo";
 import { isDesktopShell } from "../services/desktop";
+import { applyTheme, getStoredTheme } from "../services/theme";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
@@ -19,6 +20,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(getStoredTheme);
   const location = useLocation();
   const navigate = useNavigate();
   const desktop = isDesktopShell();
@@ -44,6 +46,10 @@ export default function Navbar() {
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -104,6 +110,19 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((current) => (current === "light" ? "dark" : "light"))}
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          >
+            {theme === "light" ? (
+              <Moon size={16} aria-hidden="true" />
+            ) : (
+              <Sun size={16} aria-hidden="true" />
+            )}
+          </button>
           <span className="free-badge">
             <span className="free-dot" aria-hidden="true" />
             100% free
