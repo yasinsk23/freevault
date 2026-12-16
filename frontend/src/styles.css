@@ -5507,29 +5507,6 @@ ol {
   z-index: 1;
 }
 
-/* App cards: lightly frosted so the background colour streaks show through. */
-.app-card {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.04)),
-    rgba(16, 18, 28, 0.62);
-  border-color: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
-  box-shadow:
-    0 20px 50px -32px rgba(0, 0, 0, 0.86),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.app-card:hover {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 46%, rgba(255, 255, 255, 0.06)),
-    rgba(16, 18, 28, 0.68);
-  border-color: var(--glass-border-strong);
-  box-shadow:
-    var(--shadow-card),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13);
-}
-
 .admin-action:hover:not(:disabled) {
   background: var(--surface-2);
 }
@@ -6685,26 +6662,6 @@ ol {
   background: var(--glass-sheen), rgba(255, 255, 255, 0.78);
 }
 
-:root[data-theme="light"] .app-card,
-:root[data-theme="light"] .app-card:hover {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64) 46%, rgba(255, 255, 255, 0.76)),
-    rgba(255, 255, 255, 0.52);
-  border-color: var(--glass-border);
-  box-shadow:
-    0 20px 46px -30px rgba(74, 30, 45, 0.3),
-    var(--glass-inset);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  :root[data-theme="light"] .app-card,
-  :root[data-theme="light"] .app-card:hover {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--surface);
-  }
-}
-
 :root[data-theme="light"] .download-guide-backdrop {
   background: rgba(35, 22, 27, 0.32);
 }
@@ -6834,4 +6791,281 @@ ol {
 :root[data-theme="light"] .table-wrap,
 :root[data-theme="light"] .admin-table th {
   background: var(--surface-2);
+}
+
+/* ============================================================
+   Unified glass boxes
+   Every card, panel, form, tile, chip and field shares one
+   lightly frosted surface over the site background.
+   ============================================================ */
+
+:root {
+  --box-bg: rgba(16, 18, 28, 0.62);
+  --box-bg-hover: rgba(16, 18, 28, 0.7);
+  --box-sheen: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.015) 46%,
+    rgba(255, 255, 255, 0.04)
+  );
+  --box-border: rgba(255, 255, 255, 0.14);
+  --box-border-strong: rgba(255, 255, 255, 0.24);
+  --box-blur: blur(14px) saturate(145%);
+  --box-shadow:
+    0 20px 50px -32px rgba(0, 0, 0, 0.86),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --box-shadow-hover:
+    0 24px 60px -30px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+:root[data-theme="light"] {
+  --box-bg: rgba(255, 255, 255, 0.68);
+  --box-bg-hover: rgba(255, 255, 255, 0.8);
+  --box-sheen: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.86),
+    rgba(255, 255, 255, 0.64) 46%,
+    rgba(255, 255, 255, 0.76)
+  );
+  --box-border: var(--glass-border);
+  --box-border-strong: var(--glass-border-strong);
+  --box-shadow:
+    0 20px 46px -30px rgba(74, 30, 45, 0.3),
+    var(--glass-inset);
+  --box-shadow-hover:
+    0 24px 54px -30px rgba(74, 30, 45, 0.36),
+    var(--glass-inset);
+}
+
+:root :is(
+  .app-card,
+  .category-card,
+  .search-bar,
+  .filter-panel,
+  .state-card,
+  .app-card-skeleton,
+  .feature-panel,
+  .install-toggle,
+  .install-panel,
+  .release-history-card,
+  .release-layout,
+  .evidence-panel,
+  .side-card,
+  .switch-card,
+  .switch-pick,
+  .switch-app,
+  .verification-steps article,
+  .home-closing,
+  .category-help,
+  .principle-card,
+  .contact-form,
+  .contact-card:not(.contact-card--quiet),
+  .suggestion-result,
+  .suggestion-result__receipt,
+  .receipt-result,
+  .admin-login-card,
+  .admin-stat,
+  .admin-actions,
+  .admin-action,
+  .admin-section,
+  .admin-table-wrap,
+  .admin-table th,
+  .comment-form,
+  .comment-item,
+  .spotlight-card,
+  .mini-app,
+  .license-pop,
+  .download-guide-platform-panel,
+  .download-guide-glance span,
+  .download-guide-platform,
+  .download-guide-note,
+  .download-guide-close,
+  .license-policy,
+  .license-column,
+  .limits-grid article,
+  .evidence-card,
+  .about-manifesto,
+  .trust-panel,
+  .trust-dimension,
+  .radar-list,
+  .radar-item,
+  .release-item,
+  .radar-signal,
+  .compare-table-wrap,
+  .compare-table thead th,
+  .pwa-toast,
+  .category-chip,
+  .active-filter,
+  .quick-search,
+  .featured-badge,
+  .category-pill,
+  .free-badge,
+  .tag-chip,
+  .eyebrow-pill,
+  .theme-toggle,
+  .menu-toggle,
+  .history-button,
+  .button--secondary,
+  .button--ghost,
+  .category-icon-wrap,
+  .step-icon,
+  .closing-icon,
+  .panel-icon--good,
+  .category-help-icon,
+  .state-icon,
+  .switch-node--free,
+  .switch-node--paid,
+  .recent-hero-stat,
+  .evidence-seal,
+  .admin-lock,
+  .admin-action-icon,
+  .admin-result,
+  .comment-avatar,
+  .download-guide-number,
+  .radar-version-pill,
+  .compare-hero-icon,
+  .compare-shared-pill,
+  .compare-remove,
+  .trust-dimension-icon,
+  .app-mark,
+  .installer-platform,
+  .field input,
+  .field select,
+  .field textarea,
+  .installer-build-select select,
+  .radar-search input,
+  .radar-select select,
+  .receipt-form-row input
+) {
+  background: var(--box-sheen), var(--box-bg);
+  border-color: var(--box-border);
+  backdrop-filter: var(--box-blur);
+  -webkit-backdrop-filter: var(--box-blur);
+  box-shadow: var(--box-shadow);
+}
+
+:root :is(
+  .app-card:hover,
+  .category-card:hover,
+  .admin-action:not(:disabled):hover,
+  .switch-app:hover,
+  .switch-pick:hover,
+  .theme-toggle:hover,
+  .history-button:hover:not(:disabled),
+  .button--secondary:hover,
+  .button--ghost:hover,
+  .category-chip:hover,
+  .quick-search:hover,
+  .active-filter:hover,
+  .evidence-card:hover,
+  .trust-dimension:hover,
+  .mini-app:hover,
+  .spotlight-card:hover,
+  .release-item:hover,
+  .radar-item:hover
+) {
+  background: var(--box-sheen), var(--box-bg-hover);
+  border-color: var(--box-border-strong);
+  box-shadow: var(--box-shadow-hover);
+}
+
+/* Tinted glass notices keep their semantic colour while sharing the frosted finish. */
+:root :is(
+  .install-caution,
+  .alternatives-note,
+  .license-note,
+  .installer-note,
+  .download-guide-warning
+) {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.04)),
+    rgba(42, 34, 18, 0.46);
+  border-color: rgba(251, 191, 36, 0.24);
+  backdrop-filter: var(--box-blur);
+  -webkit-backdrop-filter: var(--box-blur);
+  box-shadow: var(--box-shadow);
+}
+
+:root .admin-alert {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.04)),
+    rgba(46, 18, 26, 0.5);
+  border-color: rgba(251, 113, 133, 0.28);
+  backdrop-filter: var(--box-blur);
+  -webkit-backdrop-filter: var(--box-blur);
+  box-shadow: var(--box-shadow);
+}
+
+:root :is(
+  .category-chip.is-active,
+  .download-guide-platform.is-active,
+  .installer-platform.is-active,
+  .active-filter
+) {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025) 46%, rgba(255, 255, 255, 0.06)),
+    color-mix(in srgb, var(--chip-accent, var(--accent)) 26%, rgba(16, 18, 28, 0.7));
+  border-color: color-mix(in srgb, var(--chip-accent, var(--accent)) 55%, transparent);
+  backdrop-filter: var(--box-blur);
+  -webkit-backdrop-filter: var(--box-blur);
+  box-shadow: var(--box-shadow);
+}
+
+:root[data-theme="light"] :is(
+  .install-caution,
+  .alternatives-note,
+  .license-note,
+  .installer-note,
+  .download-guide-warning
+) {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58) 46%, rgba(255, 255, 255, 0.72)),
+    rgba(255, 241, 205, 0.62);
+}
+
+:root[data-theme="light"] .admin-alert {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58) 46%, rgba(255, 255, 255, 0.72)),
+    rgba(255, 226, 232, 0.64);
+}
+
+:root[data-theme="light"] :is(
+  .category-chip.is-active,
+  .download-guide-platform.is-active,
+  .installer-platform.is-active,
+  .active-filter
+) {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.68) 46%, rgba(255, 255, 255, 0.8)),
+    color-mix(in srgb, var(--chip-accent, var(--accent)) 16%, rgba(255, 255, 255, 0.72));
+  border-color: color-mix(in srgb, var(--chip-accent, var(--accent)) 45%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  :root[data-theme="light"] {
+    --box-bg: var(--surface);
+    --box-bg-hover: var(--surface-2);
+    --box-sheen: none;
+    --box-blur: none;
+    --box-border: var(--border);
+    --box-border-strong: var(--border-strong);
+    --box-shadow: none;
+    --box-shadow-hover: var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme="light"] {
+    --box-bg: var(--surface);
+    --box-bg-hover: var(--surface-2);
+    --box-sheen: none;
+    --box-blur: none;
+    --box-border: var(--border);
+    --box-border-strong: var(--border-strong);
+    --box-shadow: none;
+    --box-shadow-hover: var(--shadow-card);
+  }
 }
