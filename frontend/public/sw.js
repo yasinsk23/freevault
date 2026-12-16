@@ -5,7 +5,7 @@
  * - Never caches admin, installer download, or suggestion endpoints, and never
  *   caches installer binaries.
  */
-const VERSION = "freevault-v2";
+const VERSION = "freevault-v3";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const API_CACHE = `${VERSION}-api`;
@@ -17,6 +17,7 @@ const SHELL_PRECACHE = [
   OFFLINE_URL,
   "/favicon.svg",
   "/manifest.webmanifest",
+  "/site-background.jpg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
@@ -141,7 +142,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/assets/") ||
     url.pathname.startsWith("/icons/") ||
     url.pathname === "/favicon.svg" ||
-    url.pathname === "/manifest.webmanifest"
+    url.pathname === "/manifest.webmanifest" ||
+    url.pathname === "/site-background.jpg"
   ) {
     event.respondWith(cacheFirst(request));
   }
