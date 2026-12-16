@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import Logo from "./Logo";
+import { isDesktopShell } from "../services/desktop";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
@@ -18,6 +19,19 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const desktop = isDesktopShell();
+  const [historyPosition, setHistoryPosition] = useState(() =>
+    desktop ? window.history.state?.idx ?? 0 : 0,
+  );
+  const [furthestPosition, setFurthestPosition] = useState(historyPosition);
+
+  useEffect(() => {
+    if (!desktop) return;
+    const position = window.history.state?.idx ?? 0;
+    setHistoryPosition(position);
+    setFurthestPosition((previous) => Math.max(previous, position));
+  }, [desktop, location.key]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -48,6 +62,31 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
       <div className="shell nav-inner">
+        {desktop && (
+          <div className="desktop-history" role="group" aria-label="Navigation history">
+            <button
+              type="button"
+              className="history-button"
+              onClick={() => navigate(-1)}
+              disabled={historyPosition <= 0}
+              aria-label="Go back"
+              title="Go back (Alt+Left)"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="history-button"
+              onClick={() => navigate(1)}
+              disabled={historyPosition >= furthestPosition}
+              aria-label="Go forward"
+              title="Go forward (Alt+Right)"
+            >
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
         <Logo />
 
         <nav className="desktop-nav" aria-label="Primary navigation">

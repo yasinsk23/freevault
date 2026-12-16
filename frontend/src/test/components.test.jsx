@@ -1,10 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import AppCard from "../components/AppCard";
 import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
+import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
 import { HealthBadge, VerificationBadge } from "../components/StatusBadge";
 
@@ -112,5 +113,25 @@ describe("SearchBar", () => {
     renderWithRouter(<SearchBar defaultValue="gimp" />);
     await user.click(screen.getByRole("button", { name: /clear search/i }));
     expect(screen.getByRole("searchbox")).toHaveValue("");
+  });
+});
+
+describe("Navbar", () => {
+  afterEach(() => {
+    delete window.__TAURI_INTERNALS__;
+  });
+
+  it("shows history controls inside the desktop shell", () => {
+    window.__TAURI_INTERNALS__ = {};
+    renderWithRouter(<Navbar />);
+
+    expect(screen.getByRole("button", { name: "Go back" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Go forward" })).toBeInTheDocument();
+  });
+
+  it("keeps history controls out of the web build", () => {
+    renderWithRouter(<Navbar />);
+
+    expect(screen.queryByRole("button", { name: "Go back" })).not.toBeInTheDocument();
   });
 });
