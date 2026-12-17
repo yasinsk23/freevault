@@ -176,6 +176,7 @@ class DirectDownloadOut(BaseModel):
     url: str
     release_url: str | None = None
     source: str | None = None
+    artifact: str | None = None
 
 
 class AppDetail(AppCard):

@@ -108,6 +108,7 @@ def test_application_detail_includes_direct_publisher_links(client, monkeypatch)
         "url": "https://github.com/pbatard/rufus/releases/download/v4.17/rufus-4.17.dmg",
         "release_url": "https://github.com/pbatard/rufus/releases/tag/v4.17",
         "source": None,
+        "artifact": None,
     }
     monkeypatch.setattr(
         direct_downloads, "_catalog", lambda: {"rufus": [entry]}
@@ -116,3 +117,20 @@ def test_application_detail_includes_direct_publisher_links(client, monkeypatch)
     payload = client.get("/api/apps/rufus").json()
 
     assert payload["direct_downloads"] == [entry]
+
+    source_entry = {
+        **entry,
+        "platform": "source",
+        "architecture": "universal",
+        "file_name": "rufus-v4.17.zip",
+        "url": "https://github.com/pbatard/rufus/archive/refs/tags/v4.17.zip",
+        "source": "GitHub source archive",
+        "artifact": "source",
+    }
+    monkeypatch.setattr(
+        direct_downloads, "_catalog", lambda: {"rufus": [source_entry]}
+    )
+
+    source_payload = client.get("/api/apps/rufus").json()
+
+    assert source_payload["direct_downloads"] == [source_entry]
