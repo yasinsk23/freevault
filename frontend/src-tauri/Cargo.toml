@@ -1,6 +1,6 @@
 [package]
 name = "freevault"
-version = "1.0.2"
+version = "1.0.3"
 description = "A curated catalog of free, open-source software."
 authors = ["FreeVault"]
 edition = "2021"

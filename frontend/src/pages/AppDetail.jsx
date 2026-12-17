@@ -170,6 +170,16 @@ export default function AppDetail() {
     }
   };
 
+  const scrollToDownloads = () => {
+    const target = document.getElementById("installer-store");
+    if (!target) return;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
   if (loading) {
     return (
       <main id="main-content" className="app-main detail-page">
@@ -249,10 +259,14 @@ export default function AppDetail() {
 
           <div className="detail-actions">
             {hasDownloads ? (
-              <a className="button button--primary" href="#installer-store">
+              <button
+                type="button"
+                className="button button--primary"
+                onClick={scrollToDownloads}
+              >
                 <Download size={16} aria-hidden="true" />
                 {installers.length > 0 ? "Install with FreeVault" : "Get download links"}
-              </a>
+              </button>
             ) : (
               <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>
                 Official download
