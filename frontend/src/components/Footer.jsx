@@ -39,7 +39,7 @@ export default function Footer() {
             <Link to="/contact">Corrections</Link>
             <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
             <a
-              href="https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.1"
+              href="https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.2"
               target="_blank"
               rel="noreferrer"
               className="footer-desktop"
@@ -47,7 +47,7 @@ export default function Footer() {
               <MonitorDown size={13} aria-hidden="true" /> Desktop app
             </a>
             <a
-              href="https://github.com/yasinsk23/freevault/releases/tag/android-v1.0.0"
+              href="https://github.com/yasinsk23/freevault/releases/tag/android-v1.0.2"
               target="_blank"
               rel="noreferrer"
               className="footer-desktop"

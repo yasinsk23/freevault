@@ -118,7 +118,7 @@ Notes for the current free-plan deployment:
 
 FreeVault also ships as a native desktop app. The Tauri shell bundles the Vite build and loads catalog data from the hosted API, so browsing stays instant while releases, comments, and suggestions remain live.
 
-**Download:** <https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.0>
+**Download:** <https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.2>
 
 - Windows 10/11: `.exe` installer (recommended) or `.msi`
 - macOS 12+: `.dmg` for Apple silicon or Intel
@@ -141,7 +141,7 @@ Installers are also built in the cloud by the **Desktop app** GitHub Actions wor
 
 ### 7. Android app (Tauri)
 
-The same Tauri shell builds for Android. Download the APK from <https://github.com/yasinsk23/freevault/releases/tag/android-v1.0.0> and sideload it (Android 7.0+, universal APK for arm64/armv7/x86).
+The same Tauri shell builds for Android. Download the APK from <https://github.com/yasinsk23/freevault/releases/tag/android-v1.0.2> and sideload it (Android 7.0+, universal APK for arm64/armv7/x86).
 
 ```powershell
 cd frontend
