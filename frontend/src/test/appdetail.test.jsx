@@ -91,4 +91,46 @@ describe("AppDetail download actions", () => {
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
   });
+
+  it("labels a source-only download as source code", async () => {
+    const sourceApp = {
+      ...APP,
+      name: "PDF.js",
+      slug: "mozilla-pdf-js",
+      installers: [],
+      direct_downloads: [
+        {
+          platform: "source",
+          architecture: "universal",
+          version: "v6.5.438",
+          file_name: "pdf.js-v6.5.438.zip",
+          url: "https://github.com/mozilla/pdf.js/archive/refs/tags/v6.5.438.zip",
+          source: "GitHub source archive",
+          artifact: "source",
+        },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url) => {
+        const target = String(url);
+        if (target.includes("/comments")) return jsonResponse([]);
+        if (target.includes("/api/apps/mozilla-pdf-js")) return jsonResponse(sourceApp);
+        return jsonResponse({});
+      }),
+    );
+
+    render(
+      <MemoryRouter initialEntries={["/apps/mozilla-pdf-js"]}>
+        <Routes>
+          <Route path="/apps/:slug" element={<AppDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const button = await screen.findByRole("button", { name: /get source code/i });
+    expect(button).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Source code for PDF.js" })).toBeInTheDocument();
+    expect(screen.queryByText(/install pdf\\.js for source/i)).toBeNull();
+  });
 });

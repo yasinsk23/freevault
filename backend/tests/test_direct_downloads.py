@@ -45,6 +45,15 @@ def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
                         "url": "http://example.com/rufus-4.17.exe",
                     },
                     {
+                        "platform": "source",
+                        "architecture": "universal",
+                        "version": "v4.17",
+                        "file_name": "rufus-v4.17.zip",
+                        "url": "https://github.com/pbatard/rufus/archive/refs/tags/v4.17.zip",
+                        "source": "GitHub source archive",
+                        "artifact": "source",
+                    },
+                    {
                         "platform": "ios",
                         "architecture": "universal",
                         "version": "1.0",
@@ -64,10 +73,28 @@ def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
         direct_downloads._catalog.cache_clear()
 
     assert list(catalog) == ["rufus"]
-    assert len(catalog["rufus"]) == 2
+    assert len(catalog["rufus"]) == 3
     assert catalog["rufus"][0]["file_name"] == "rufus-4.17.exe"
     assert catalog["rufus"][0]["source"] == "GitHub"
     assert catalog["rufus"][1]["file_name"] == "rufus-4.17-linux-x64.tar.xz"
+    assert catalog["rufus"][2]["artifact"] == "source"
+    assert catalog["rufus"][2]["platform"] == "source"
+
+
+def test_catalog_covers_the_whole_seeded_catalog():
+    from app.seed_data import APPS
+    from app.seed_extra import EXTRA_APPS
+
+    direct_downloads._catalog.cache_clear()
+    try:
+        catalog = direct_downloads._catalog()
+    finally:
+        direct_downloads._catalog.cache_clear()
+
+    slugs = {item["slug"] for item in [*APPS, *EXTRA_APPS]}
+    assert len(slugs) == 315
+    assert slugs <= set(catalog)
+    assert all(catalog.values())
 
 
 def test_application_detail_includes_direct_publisher_links(client, monkeypatch):

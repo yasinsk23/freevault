@@ -1,13 +1,15 @@
 """Regenerate ``backend/app/direct_downloads.json``.
 
-For every published application, FreeVault inspects its GitHub releases and
+For every catalog application, FreeVault inspects its GitHub releases and
 records the best publisher-hosted asset per platform. Native installers are
 preferred; when a platform only ships an archive, a platform-specific archive
 is used as a fallback. A small set of well-known projects ship installers from
 their own CDN instead of GitHub, so they are resolved from official download
 endpoints. Android apps that are distributed through F-Droid are linked to the
-suggested F-Droid build. Nothing is downloaded or re-hosted: these are direct
-links to the publisher's (or F-Droid's) own files.
+suggested F-Droid build. Applications without a native or official file link
+receive a clearly labelled official source archive as a last resort. Nothing
+is downloaded or re-hosted: these are direct links to the publisher's (or
+F-Droid's) own files.
 
 Every candidate is checked with a HEAD request before it is written, and
 failures are dropped, so the catalog never ships an obviously dead link.
@@ -27,7 +29,7 @@ import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 import httpx
 
@@ -44,6 +46,8 @@ from app.services.mirroring import (  # noqa: E402
 from app.utils import parse_github_url  # noqa: E402
 
 PLATFORMS = ("windows", "macos", "linux", "android")
+SOURCE_PLATFORM = "source"
+SOURCE_EXTENSIONS = (".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".7z")
 NATIVE_EXTENSIONS = {
     "windows": (".exe", ".msi", ".msix", ".msixbundle"),
     "macos": (".dmg", ".pkg"),
@@ -288,6 +292,8 @@ def entry(
     architecture: str = "universal",
     file_name: str | None = None,
     source: str | None = None,
+    artifact: str | None = None,
+    release_url: str | None = None,
 ) -> dict:
     return {
         "platform": platform,
@@ -297,9 +303,78 @@ def entry(
         "size_bytes": None,
         "sha256": None,
         "url": url,
-        "release_url": app.download_url,
+        "release_url": release_url or app.download_url,
         "source": source,
+        "artifact": artifact,
     }
+
+
+def source_archive_entry(
+    app: Application,
+    owner: str,
+    repo: str,
+    releases: list[dict],
+    *,
+    repo_url: str | None = None,
+    default_branch: str | None = None,
+) -> dict | None:
+    """Build a link to the publisher's official source archive.
+
+    Some catalog entries are web applications, libraries, or tools that only
+    publish source code. The source snapshot is still a real, publisher-hosted
+    artifact, so exposing it keeps every application useful without pretending
+    that a source archive is a platform installer.
+    """
+
+    usable = [
+        release
+        for release in releases
+        if not release.get("draft") and release.get("version")
+    ]
+    usable.sort(
+        key=lambda item: (
+            bool(item.get("prerelease")),
+            -(item.get("published_at") or 0).timestamp()
+            if hasattr(item.get("published_at"), "timestamp")
+            else 0,
+        )
+    )
+    if usable:
+        release = usable[0]
+        tag = str(release["version"])
+        safe_tag = re.sub(r"[^A-Za-z0-9._-]+", "-", tag).strip(".-") or "source"
+        url = (
+            f"https://github.com/{owner}/{repo}/archive/refs/tags/"
+            f"{quote(tag, safe='/')}.zip"
+        )
+        return entry(
+            app,
+            SOURCE_PLATFORM,
+            url,
+            version=tag,
+            file_name=f"{repo}-{safe_tag}.zip",
+            source="GitHub source archive",
+            artifact="source",
+            release_url=release.get("url") or repo_url,
+        )
+
+    if default_branch:
+        branch = default_branch
+        url = (
+            f"https://github.com/{owner}/{repo}/archive/refs/heads/"
+            f"{quote(branch, safe='/')}.zip"
+        )
+        return entry(
+            app,
+            SOURCE_PLATFORM,
+            url,
+            version=app.latest_version or "",
+            file_name=f"{repo}-{re.sub(r'[^A-Za-z0-9._-]+', '-', branch)}.zip",
+            source="GitHub source archive",
+            artifact="source",
+            release_url=repo_url,
+        )
+    return None
 
 
 def clean_version(value: str | None) -> str:
@@ -575,6 +650,134 @@ async def official_entries(
                     ]
                 )
 
+    if slug == "libreoffice":
+        links = await directory_links(
+            client, "https://download.documentfoundation.org/libreoffice/stable/"
+        )
+        versions = sorted(
+            {
+                link.strip("/")
+                for link in links
+                if re.fullmatch(r"\d+(?:\.\d+)+/?", link)
+            },
+            key=version_tuple,
+        )
+        selected = version if version in versions else (versions[-1] if versions else "")
+        if selected:
+            base = f"https://download.documentfoundation.org/libreoffice/stable/{selected}"
+            entries.extend(
+                [
+                    entry(
+                        app,
+                        "windows",
+                        f"{base}/win/x86_64/LibreOffice_{selected}_Win_x86-64.msi",
+                        version=selected,
+                        architecture="x64",
+                    ),
+                    entry(
+                        app,
+                        "macos",
+                        f"{base}/mac/x86_64/LibreOffice_{selected}_MacOS_x86-64.dmg",
+                        version=selected,
+                        architecture="x64",
+                    ),
+                    entry(
+                        app,
+                        "linux",
+                        f"{base}/deb/x86_64/LibreOffice_{selected}_Linux_x86-64_deb.tar.gz",
+                        version=selected,
+                        architecture="x64",
+                    ),
+                ]
+            )
+
+    if slug == "vlc":
+        win_links = await directory_links(client, "https://get.videolan.org/vlc/last/win64/")
+        win_exe = sorted(
+            {
+                name
+                for name in win_links
+                if re.fullmatch(r"vlc-[\d.]+-win64\.exe", name)
+            },
+            key=version_tuple,
+        )
+        if win_exe:
+            name = win_exe[-1]
+            release = re.search(r"vlc-([\d.]+)-win64\.exe", name).group(1)
+            entries.append(
+                entry(
+                    app,
+                    "windows",
+                    f"https://get.videolan.org/vlc/last/win64/{name}",
+                    version=release,
+                    architecture="x64",
+                )
+            )
+        mac_links = await directory_links(
+            client, "https://get.videolan.org/vlc/last/macosx/"
+        )
+        mac_dmg = sorted(
+            {
+                name
+                for name in mac_links
+                if re.fullmatch(r"vlc-[\d.]+-(?:universal|intel64|arm64)\.dmg", name)
+            },
+            key=version_tuple,
+        )
+        preferred = next((n for n in mac_dmg if n.endswith("-universal.dmg")), None)
+        if preferred is None and mac_dmg:
+            preferred = max(mac_dmg, key=version_tuple)
+        if preferred:
+            release = re.search(r"vlc-([\d.]+)-", preferred).group(1)
+            entries.append(
+                entry(
+                    app,
+                    "macos",
+                    f"https://get.videolan.org/vlc/last/macosx/{preferred}",
+                    version=release,
+                    architecture="universal" if "universal" in preferred else "x64",
+                )
+            )
+        if version:
+            entries.append(
+                entry(
+                    app,
+                    SOURCE_PLATFORM,
+                    f"https://download.videolan.org/pub/videolan/vlc/{version}/vlc-{version}.tar.xz",
+                    version=version,
+                    file_name=f"vlc-{version}.tar.xz",
+                    source="VideoLAN source archive",
+                    artifact="source",
+                )
+            )
+
+    if slug == "postgresql" and version:
+        entries.append(
+            entry(
+                app,
+                SOURCE_PLATFORM,
+                f"https://ftp.postgresql.org/pub/source/v{version}/postgresql-{version}.tar.gz",
+                version=version,
+                file_name=f"postgresql-{version}.tar.gz",
+                source="PostgreSQL source archive",
+                artifact="source",
+            )
+        )
+
+    if slug == "inkscape" and version:
+        tag = f"INKSCAPE_{version.replace('.', '_')}"
+        entries.append(
+            entry(
+                app,
+                SOURCE_PLATFORM,
+                f"https://gitlab.com/inkscape/inkscape/-/archive/{tag}/inkscape-{tag}.tar.gz",
+                version=version,
+                file_name=f"inkscape-{tag}.tar.gz",
+                source="Inkscape source archive",
+                artifact="source",
+            )
+        )
+
     return entries
 
 
@@ -607,10 +810,11 @@ async def fdroid_entry(client: httpx.AsyncClient, app: Application) -> dict | No
 
 def has_valid_extension(url: str, platform: str) -> bool:
     path = unquote(urlparse(url).path).lower()
-    return any(
-        path.endswith(suffix)
-        for suffix in NATIVE_EXTENSIONS.get(platform, ()) + ARCHIVE_SUFFIXES
-    )
+    if platform == SOURCE_PLATFORM:
+        suffixes = SOURCE_EXTENSIONS
+    else:
+        suffixes = NATIVE_EXTENSIONS.get(platform, ()) + ARCHIVE_SUFFIXES
+    return any(path.endswith(suffix) for suffix in suffixes)
 
 
 async def verify_entries(
@@ -668,16 +872,12 @@ async def main() -> None:
     init_db()
     db = SessionLocal()
     data: dict[str, list[dict]] = {}
+    source_fallbacks: dict[str, dict] = {}
     errors: list[tuple[str, str]] = []
     counts = Counter()
     started = time.monotonic()
     try:
-        apps = (
-            db.query(Application)
-            .filter(Application.verification_status == "published")
-            .order_by(Application.id)
-            .all()
-        )
+        apps = db.query(Application).order_by(Application.id).all()
         async with GitHubClient() as github, httpx.AsyncClient(
             follow_redirects=True, timeout=60
         ) as client:
@@ -692,6 +892,27 @@ async def main() -> None:
                         releases = []
                         errors.append((app.slug, str(exc)))
                     entries.update(release_entries(app, releases))
+
+                    source_candidate = source_archive_entry(
+                        app, owner, repo, releases
+                    )
+                    if source_candidate is None:
+                        try:
+                            repo_payload = await github.get_repository(owner, repo)
+                        except GitHubError as exc:
+                            repo_payload = None
+                            errors.append((app.slug, f"repository: {exc}"))
+                        if repo_payload:
+                            source_candidate = source_archive_entry(
+                                app,
+                                owner,
+                                repo,
+                                releases,
+                                repo_url=repo_payload.get("html_url"),
+                                default_branch=repo_payload.get("default_branch"),
+                            )
+                    if source_candidate is not None:
+                        source_fallbacks[app.slug] = source_candidate
 
                 missing = [p for p in target_platforms(app) if p not in entries]
                 for extra in EXTRA_REPOS.get(app.slug, ()):
@@ -730,6 +951,9 @@ async def main() -> None:
                                 version=app.latest_version or "",
                             )
 
+                if not entries and app.slug in source_fallbacks:
+                    entries[SOURCE_PLATFORM] = source_fallbacks[app.slug]
+
                 if entries:
                     data[app.slug] = list(entries.values())
 
@@ -743,6 +967,19 @@ async def main() -> None:
             data, failures = await verify_entries(client, data)
             for slug, url, reason in failures:
                 errors.append((slug, f"dead link {reason}: {url}"))
+
+            missing_fallbacks = {
+                app.slug: [source_fallbacks[app.slug]]
+                for app in apps
+                if app.slug not in data and app.slug in source_fallbacks
+            }
+            if missing_fallbacks:
+                verified_fallbacks, fallback_failures = await verify_entries(
+                    client, missing_fallbacks
+                )
+                data.update(verified_fallbacks)
+                for slug, url, reason in fallback_failures:
+                    errors.append((slug, f"dead source link {reason}: {url}"))
     finally:
         db.close()
 

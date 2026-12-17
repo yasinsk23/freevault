@@ -215,6 +215,10 @@ export default function AppDetail() {
   const installers = app.installers || [];
   const directDownloads = app.direct_downloads || [];
   const hasDownloads = installers.length > 0 || directDownloads.length > 0;
+  const onlySourceDownloads =
+    installers.length === 0 &&
+    directDownloads.length > 0 &&
+    directDownloads.every((item) => item.artifact === "source" || item.platform === "source");
 
   return (
     <main id="main-content" className="app-main detail-page" style={{ "--accent": accent }}>
@@ -265,7 +269,11 @@ export default function AppDetail() {
                 onClick={scrollToDownloads}
               >
                 <Download size={16} aria-hidden="true" />
-                {installers.length > 0 ? "Install with FreeVault" : "Get download links"}
+                {installers.length > 0
+                  ? "Install with FreeVault"
+                  : onlySourceDownloads
+                    ? "Get source code"
+                    : "Get download links"}
               </button>
             ) : (
               <DownloadAction app={app} onOpenGuide={() => setDownloadGuideOpen(true)}>

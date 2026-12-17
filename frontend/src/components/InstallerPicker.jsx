@@ -17,9 +17,10 @@ const PLATFORM_LABELS = {
   macos: "macOS",
   linux: "Linux",
   android: "Android",
+  source: "Source code",
 };
 
-const PLATFORM_ORDER = ["windows", "android", "macos", "linux"];
+const PLATFORM_ORDER = ["windows", "android", "macos", "linux", "source"];
 
 const ARCH_LABELS = {
   x64: "64-bit",
@@ -184,6 +185,7 @@ function InstallerSection({ app, platform, installers }) {
 
 function DirectDownloadSection({ app, platform, download }) {
   const platformLabel = PLATFORM_LABELS[platform] || platform;
+  const isSource = download.artifact === "source" || platform === "source";
   const downloadUrl = safeExternalUrl(download.url);
   const architectureLabel =
     ARCH_LABELS[download.architecture] || download.architecture || "Any";
@@ -192,13 +194,19 @@ function DirectDownloadSection({ app, platform, download }) {
   return (
     <section
       className="installer-section installer-section--direct"
-      aria-label={`${platformLabel} direct download`}
+      aria-label={isSource ? "Source code download" : `${platformLabel} direct download`}
     >
       <h2>
-        Install {app?.name || "this app"} for {platformLabel}
+        {isSource
+          ? `Source code for ${app?.name || "this app"}`
+          : `Install ${app?.name || "this app"} for ${platformLabel}`}
       </h2>
       <span className="installer-direct-badge">
-        {download.source ? `${download.source} direct download` : "Official direct download"}
+        {isSource
+          ? download.source || "Official source archive"
+          : download.source
+            ? `${download.source} direct download`
+            : "Official direct download"}
       </span>
 
       <a
@@ -209,17 +217,19 @@ function DirectDownloadSection({ app, platform, download }) {
         aria-disabled={!downloadUrl}
       >
         <Download size={16} aria-hidden="true" />
-        Download {download.version || "latest"}
+        {isSource
+          ? `Download source${download.version ? ` ${download.version}` : ""}`
+          : `Download ${download.version || "latest"}`}
         <ArrowUpRight size={14} aria-hidden="true" className="button-tail" />
       </a>
 
       <dl className="installer-facts">
         <div>
           <dt>
-            <Cpu size={13} aria-hidden="true" /> Platform
+            <Cpu size={13} aria-hidden="true" /> {isSource ? "Type" : "Platform"}
           </dt>
           <dd>
-            {platformLabel} · {architectureLabel}
+            {isSource ? "Source archive" : `${platformLabel} · ${architectureLabel}`}
           </dd>
         </div>
         <div>
@@ -247,11 +257,21 @@ function DirectDownloadSection({ app, platform, download }) {
       </dl>
 
       <p className="side-fine-print">
-        This button downloads {download.file_name}{" "}
-        {download.source
-          ? `from ${download.source}, which builds it from the project's published source.`
-          : "straight from the publisher's official release."}{" "}
-        FreeVault does not host, modify, or scan this file.
+        {isSource ? (
+          <>
+            This button downloads the publisher&apos;s official source archive{" "}
+            {download.file_name}. FreeVault does not host, modify, or scan this
+            file.
+          </>
+        ) : (
+          <>
+            This button downloads {download.file_name}{" "}
+            {download.source
+              ? `from ${download.source}, which builds it from the project's published source.`
+              : "straight from the publisher's official release."}{" "}
+            FreeVault does not host, modify, or scan this file.
+          </>
+        )}
         {officialUrl && (
           <>
             {" "}

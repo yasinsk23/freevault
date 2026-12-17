@@ -183,6 +183,37 @@ describe("InstallerPicker", () => {
     expect(screen.getByRole("region", { name: "Android direct download" })).toBeInTheDocument();
   });
 
+  it("labels an official source archive without calling it an installer", () => {
+    const directDownloads = [
+      {
+        platform: "source",
+        architecture: "universal",
+        version: "v6.5.438",
+        file_name: "pdf.js-v6.5.438.zip",
+        size_bytes: null,
+        sha256: null,
+        url: "https://github.com/mozilla/pdf.js/archive/refs/tags/v6.5.438.zip",
+        release_url: "https://github.com/mozilla/pdf.js/releases/tag/v6.5.438",
+        source: "GitHub source archive",
+        artifact: "source",
+      },
+    ];
+
+    render(<InstallerPicker app={{ ...APP, name: "PDF.js" }} installers={[]} directDownloads={directDownloads} />);
+
+    const source = screen.getByRole("region", { name: "Source code download" });
+    expect(
+      within(source).getByRole("heading", { name: "Source code for PDF.js" }),
+    ).toBeInTheDocument();
+    expect(within(source).getByText("GitHub source archive")).toBeInTheDocument();
+    expect(within(source).getByText("Source archive")).toBeInTheDocument();
+    expect(within(source).getByRole("link", { name: /download source v6.5.438/i })).toHaveAttribute(
+      "href",
+      "https://github.com/mozilla/pdf.js/archive/refs/tags/v6.5.438.zip",
+    );
+    expect(within(source).getByText(/official source archive pdf\.js-v6\.5\.438\.zip/i)).toBeInTheDocument();
+  });
+
   it("credits the build source when it is not the publisher", () => {
     const directDownloads = [
       {
