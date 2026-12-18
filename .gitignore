@@ -36,3 +36,4 @@ logs/
 Thumbs.db
 desktop-artifacts/
 android-artifact/
+.wrangler/
