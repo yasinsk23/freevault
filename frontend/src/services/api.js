@@ -140,6 +140,19 @@ export function postComment(slug, payload) {
   });
 }
 
+export function getRatings(slug, clientId, signal) {
+  return request(`/api/apps/${encodeURIComponent(slug)}/ratings${buildQuery({ client_id: clientId })}`, {
+    signal,
+  });
+}
+
+export function postRating(slug, payload) {
+  return request(`/api/apps/${encodeURIComponent(slug)}/ratings`, {
+    method: "POST",
+    body: payload,
+  });
+}
+
 // Administrative operations. The token is supplied by the admin console and
 // is never bundled into the frontend or stored anywhere except sessionStorage.
 export function adminGetStats(token, signal) {

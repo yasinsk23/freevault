@@ -13,9 +13,21 @@ class CategorySummary(BaseModel):
     accent: str
 
 
+class CategoryTopApp(BaseModel):
+    id: int
+    name: str
+    slug: str
+    repository_url: str
+    website_url: str | None = None
+    logo_url: str | None = None
+    rating_average: float | None = None
+    rating_count: int = 0
+
+
 class CategoryOut(CategorySummary):
     description: str
     application_count: int = 0
+    top_apps: list[CategoryTopApp] = Field(default_factory=list)
 
 
 class LicenseSummary(BaseModel):
@@ -163,6 +175,8 @@ class AppCard(BaseModel):
     discovered_at: datetime
     last_checked: datetime | None
     last_activity: datetime | None
+    rating_average: float | None = None
+    rating_count: int = 0
     trust: TrustOut
 
 
@@ -177,6 +191,26 @@ class DirectDownloadOut(BaseModel):
     release_url: str | None = None
     source: str | None = None
     artifact: str | None = None
+
+
+class RatingCreate(BaseModel):
+    score: int = Field(ge=1, le=5)
+    feedback: str | None = Field(default=None, max_length=1000)
+    client_id: str | None = Field(
+        default=None,
+        min_length=8,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_-]+$",
+    )
+    source: str = Field(default="app_page", max_length=30)
+
+
+class RatingSummaryOut(BaseModel):
+    average: float | None = None
+    count: int = 0
+    distribution: dict[str, int] = Field(default_factory=dict)
+    user_rating: int | None = None
+    message: str | None = None
 
 
 class AppDetail(AppCard):

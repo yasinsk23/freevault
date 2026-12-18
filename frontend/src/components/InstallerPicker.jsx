@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { installerDownloadUrl } from "../services/api";
+import { recordDownload } from "../services/ratings";
 import { formatDate, safeExternalUrl } from "../utils";
 
 const PLATFORM_LABELS = {
@@ -123,6 +124,7 @@ function InstallerSection({ app, platform, installers }) {
         href={downloadUrl || "#"}
         rel="noreferrer"
         aria-disabled={!downloadUrl}
+        onClick={() => downloadUrl && recordDownload(app)}
       >
         <Download size={16} aria-hidden="true" />
         Download {selected.version}
@@ -215,6 +217,7 @@ function DirectDownloadSection({ app, platform, download }) {
         target="_blank"
         rel="noreferrer"
         aria-disabled={!downloadUrl}
+        onClick={() => downloadUrl && !isSource && recordDownload(app)}
       >
         <Download size={16} aria-hidden="true" />
         {isSource

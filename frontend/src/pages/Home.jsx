@@ -202,9 +202,11 @@ export default function Home() {
         </div>
 
         <div className="shell hero-stats">
-          <div>
-            <strong>{appCount || "—"}</strong>
-            <span>curated applications</span>
+          <div className="hero-stat-block">
+            <Link to="/explore" className="hero-stat-link" aria-label="Browse all curated applications">
+              <strong>{appCount || "—"}</strong>
+              <span>curated applications</span>
+            </Link>
           </div>
           <div>
             <strong>{categories.length || "—"}</strong>

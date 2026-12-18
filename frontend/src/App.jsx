@@ -4,6 +4,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import PwaPrompts from "./components/PwaPrompts";
+import RatingPrompt from "./components/RatingPrompt";
 import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
@@ -63,6 +64,7 @@ export default function App() {
       </ErrorBoundary>
       {!isAdmin && <Footer />}
       <PwaPrompts />
+      {!isAdmin && <RatingPrompt />}
     </div>
   );
 }

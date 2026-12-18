@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 
+import { recordDownload } from "../services/ratings";
 import { safeExternalUrl } from "../utils";
 
 const PLATFORM_ORDER = ["Windows", "macOS", "Linux", "Android", "iOS", "Web"];
@@ -259,6 +260,7 @@ export default function GitHubDownloadGuide({ app, onClose }) {
               href={releaseUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => recordDownload(app)}
             >
               <Download size={16} aria-hidden="true" />
               Open the release page

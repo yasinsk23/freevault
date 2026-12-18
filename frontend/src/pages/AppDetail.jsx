@@ -27,6 +27,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import AppMark from "../components/AppMark";
 import AppCard from "../components/AppCard";
+import AppRating from "../components/StarRating";
 import CommentSection from "../components/CommentSection";
 import GitHubDownloadGuide from "../components/GitHubDownloadGuide";
 import InstallerPicker from "../components/InstallerPicker";
@@ -41,6 +42,7 @@ import TrustPanel from "../components/TrustPanel";
 import { HealthBadge, TrustBadge } from "../components/StatusBadge";
 import { useApiQuery, usePageMeta } from "../hooks/useApps";
 import { getApp } from "../services/api";
+import { recordDownload } from "../services/ratings";
 import {
   formatCount,
   formatDate,
@@ -63,11 +65,17 @@ function FactRow({ icon: Icon, label, children }) {
   );
 }
 
-function ExternalButton({ href, children, variant = "secondary", icon: Icon = ExternalLink }) {
+function ExternalButton({ href, children, variant = "secondary", icon: Icon = ExternalLink, onClick }) {
   const url = safeExternalUrl(href);
   if (!url) return null;
   return (
-    <a className={`button button--${variant}`} href={url} target="_blank" rel="noopener noreferrer">
+    <a
+      className={`button button--${variant}`}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+    >
       <Icon size={16} aria-hidden="true" />
       {children}
       <ArrowUpRight size={14} aria-hidden="true" className="button-tail" />
@@ -90,7 +98,12 @@ function DownloadAction({ app, onOpenGuide, children, variant = "primary" }) {
   }
 
   return (
-    <ExternalButton href={url} variant={variant} icon={Download}>
+    <ExternalButton
+      href={url}
+      variant={variant}
+      icon={Download}
+      onClick={() => recordDownload(app)}
+    >
       {children}
     </ExternalButton>
   );
@@ -315,6 +328,13 @@ export default function AppDetail() {
                 ))}
               </div>
             </section>
+
+            <AppRating
+              slug={app.slug}
+              appName={app.name}
+              average={app.rating_average}
+              count={app.rating_count}
+            />
 
             <TrustPanel app={app} />
 

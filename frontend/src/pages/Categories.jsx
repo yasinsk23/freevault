@@ -41,8 +41,10 @@ export default function Categories() {
             </div>
             <div className="categories-hero-aside">
               <div className="hero-stat-block">
-                <strong>{published || "—"}</strong>
-                <span>verified applications</span>
+                <Link to="/explore" className="hero-stat-link" aria-label="Browse all verified applications">
+                  <strong>{published || "—"}</strong>
+                  <span>verified applications</span>
+                </Link>
               </div>
               <div className="hero-stat-block">
                 <strong>{categories.length || "8"}</strong>

@@ -8,6 +8,7 @@ from ..database import get_db
 from ..models import Application, Category, License, Platform
 from ..schemas import CategoryOut, LicenseOut, PlatformOut
 from ..services.health import HEALTH_LABELS, HEALTH_RULES
+from ..services.ratings import rating_stats
 from ..services.search import SOFTWARE_TYPES, category_counts
 from ..serializers import category_summary
 
@@ -20,15 +21,59 @@ HEALTH_OPTIONS = [
 ]
 
 
+def _category_top_apps(db: Session, limit: int = 5) -> dict[int, list[dict]]:
+    """Pick real catalog apps to represent each category with a tiny logo.
+
+    Selection uses only recorded data: apps with ratings first (highest average
+    and most ratings), then featured status and GitHub stars. No popularity or
+    download counts are invented.
+    """
+    apps = db.scalars(
+        select(Application)
+        .where(Application.verification_status == "published")
+        .order_by(Application.is_featured.desc(), Application.stars.desc(), Application.name)
+    ).unique().all()
+    grouped: dict[int, list[tuple[tuple, Application, float | None, int]]] = {}
+    for app in apps:
+        average, count = rating_stats(app.ratings or [])
+        rank = (
+            0 if count else 1,
+            -(average or 0),
+            -count,
+            -app.stars if app.stars is not None else 0,
+            app.name.lower(),
+        )
+        grouped.setdefault(app.category_id, []).append((rank, app, average, count))
+    result: dict[int, list[dict]] = {}
+    for category_id, items in grouped.items():
+        items.sort(key=lambda item: item[0])
+        result[category_id] = [
+            {
+                "id": app.id,
+                "name": app.name,
+                "slug": app.slug,
+                "repository_url": app.repository_url,
+                "website_url": app.website_url,
+                "logo_url": None,
+                "rating_average": average,
+                "rating_count": count,
+            }
+            for _, app, average, count in items[:limit]
+        ]
+    return result
+
+
 @router.get("/categories", response_model=list[CategoryOut])
 def list_categories(db: Session = Depends(get_db)):
     counts = category_counts(db)
+    top_apps = _category_top_apps(db)
     categories = db.scalars(select(Category).order_by(Category.sort_order, Category.name)).all()
     return [
         {
             **category_summary(category),
             "description": category.description,
             "application_count": counts.get(category.id, 0),
+            "top_apps": top_apps.get(category.id, []),
         }
         for category in categories
     ]

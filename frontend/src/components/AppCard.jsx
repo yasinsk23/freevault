@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { compactPlatforms } from "../utils";
 import AppMark from "./AppMark";
+import { RatingScore } from "./StarRating";
 import { HealthBadge, TrustBadge } from "./StatusBadge";
 
 export default function AppCard({ app, featured = false, compact = false }) {
@@ -42,7 +43,14 @@ export default function AppCard({ app, featured = false, compact = false }) {
 
         <div className="app-card-footer">
           <HealthBadge status={app.health_status} />
-          <TrustBadge trust={app.trust} compact />
+          <span className="app-card-footer-right">
+            <RatingScore
+              average={app.rating_average}
+              count={app.rating_count}
+              compact
+            />
+            <TrustBadge trust={app.trust} compact />
+          </span>
         </div>
       </Link>
     </article>

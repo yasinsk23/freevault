@@ -3,6 +3,7 @@ from __future__ import annotations
 from .direct_downloads import direct_downloads_for
 from .models import Application, Category, InstallerAsset, License, Release
 from .services.installers import public_installers
+from .services.ratings import rating_stats
 from .services.trust import build_verification
 
 
@@ -84,6 +85,7 @@ def installer_admin_out(asset: InstallerAsset) -> dict:
 
 
 def app_card(app: Application) -> dict:
+    rating_average, rating_count = rating_stats(app.ratings or [])
     return {
         "id": app.id,
         "name": app.name,
@@ -106,6 +108,8 @@ def app_card(app: Application) -> dict:
         "discovered_at": app.discovered_at,
         "last_checked": app.last_checked,
         "last_activity": app.last_activity,
+        "rating_average": rating_average,
+        "rating_count": rating_count,
         "trust": build_verification(app),
     }
 
