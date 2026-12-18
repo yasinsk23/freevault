@@ -128,6 +128,12 @@ Cloudflare Pages project settings:
 - Build output directory: `dist`
 - Environment variable: `VITE_API_URL=https://freevault-y5wl.onrender.com`
 
+The project is connected to GitHub, so pushes to `main` trigger production builds automatically and other branches produce preview deployments. To start a production build manually from the CLI:
+
+```powershell
+cf.cmd pages deployments create freevault --branch main
+```
+
 The build ships `frontend/public/_redirects` for SPA route fallback and `frontend/public/_headers` for security headers and asset caching. The service worker serves `/data/*` snapshots stale-while-revalidate and keeps the summary available offline.
 
 Refresh the public snapshot after catalog changes (run from the repository root):
