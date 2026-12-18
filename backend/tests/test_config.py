@@ -17,3 +17,16 @@ def test_desktop_shell_origins_cannot_be_removed_by_configuration():
 
     assert "http://tauri.localhost" in settings.cors_origins
     assert "https://example.com" in settings.cors_origins
+
+
+def test_cloudflare_pages_origins_match_regex():
+    import re
+
+    settings = Settings()
+    pattern = re.compile(settings.allowed_origin_regex)
+
+    assert pattern.match("https://freevault.pages.dev")
+    assert pattern.match("https://feature-cloudflare-deployment.freevault.pages.dev")
+    assert not pattern.match("https://freevault.pages.dev.evil.example")
+    assert not pattern.match("https://evilfreevault.pages.dev")
+    assert not pattern.match("http://freevault.pages.dev")

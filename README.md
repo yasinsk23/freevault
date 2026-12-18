@@ -114,6 +114,29 @@ Notes for the current free-plan deployment:
 - The filesystem is ephemeral and `/data` has no disk. SQLite is recreated and reseeded after a deploy or restart.
 - For durable data, upgrade to the Starter plan and add a disk mounted at `/data` (a commented example is in `render.yaml`).
 
+### 5. Deploy the frontend to Cloudflare Pages
+
+The frontend can be hosted on Cloudflare Pages while the Render backend and its SQLite database stay in place. The frontend calls the Render API directly through `VITE_API_URL`, and a static catalog snapshot lets the homepage, category pages, catalog search, and app details render immediately even while Render wakes from its free-plan sleep.
+
+Cloudflare Pages project settings:
+
+- Repository: `yasinsk23/freevault`
+- Production branch: `main` (deploy feature work from `feature/cloudflare-deployment` as a preview first)
+- Root directory: `frontend`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Environment variable: `VITE_API_URL=https://freevault-y5wl.onrender.com`
+
+The build ships `frontend/public/_redirects` for SPA route fallback and `frontend/public/_headers` for security headers and asset caching. The service worker serves `/data/*` snapshots stale-while-revalidate and keeps the summary available offline.
+
+Refresh the public snapshot after catalog changes (run from the repository root):
+
+```powershell
+.\.venv\Scripts\python.exe backend/scripts/export_catalog_snapshot.py --api-url https://freevault-y5wl.onrender.com
+```
+
+The backend CORS configuration automatically allows `https://freevault.pages.dev` and preview origins under `*.freevault.pages.dev` through `ALLOWED_ORIGIN_REGEX`. Add any custom domain to `ALLOWED_ORIGINS` and to the `connect-src` policy in `frontend/public/_headers`, then redeploy the Render backend so the new CORS rule takes effect.
+
 ### 6. Desktop app (Tauri)
 
 FreeVault also ships as a native desktop app. The Tauri shell bundles the Vite build and loads catalog data from the hosted API, so browsing stays instant while releases, comments, and suggestions remain live.

@@ -5,7 +5,7 @@
  * - Never caches admin, installer download, or suggestion endpoints, and never
  *   caches installer binaries.
  */
-const VERSION = "freevault-v4";
+const VERSION = "freevault-v5";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const API_CACHE = `${VERSION}-api`;
@@ -21,6 +21,7 @@ const SHELL_PRECACHE = [
   "/site-background-mobile.jpg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
+  "/data/catalogue-summary.json",
 ];
 
 self.addEventListener("install", (event) => {
@@ -121,6 +122,26 @@ async function cacheFirst(request) {
   return response;
 }
 
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(API_CACHE);
+  const cached = await cache.match(request);
+  const network = fetch(request)
+    .then((response) => {
+      if (response && response.ok && response.type === "basic") {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+  if (cached) {
+    network.catch(() => {});
+    return cached;
+  }
+  const response = await network;
+  if (response) return response;
+  throw new Error("Catalogue snapshot unavailable.");
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -136,6 +157,11 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirstNavigation(request));
+    return;
+  }
+
+  if (url.pathname.startsWith("/data/")) {
+    event.respondWith(staleWhileRevalidate(request));
     return;
   }
 

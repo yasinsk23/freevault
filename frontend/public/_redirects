@@ -1,0 +1,3 @@
+# Cloudflare Pages SPA fallback. Existing static assets (including the
+# catalogue snapshot under /data/) are served before this rewrite applies.
+/* /index.html 200

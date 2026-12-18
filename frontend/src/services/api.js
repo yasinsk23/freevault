@@ -22,10 +22,46 @@ function buildQuery(params = {}) {
   return query ? `?${query}` : "";
 }
 
-async function request(path, { signal, method = "GET", body, token } = {}) {
-  const headers = { Accept: "application/json" };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
+const REQUEST_TIMEOUT_MS = 15000;
+const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
+const RETRY_DELAY_MS = 700;
+
+function abortError() {
+  const error = new Error("The request was aborted.");
+  error.name = "AbortError";
+  return error;
+}
+
+function waitForRetry(delay, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(abortError());
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, delay);
+    function onAbort() {
+      clearTimeout(timer);
+      reject(abortError());
+    }
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+async function attemptRequest(path, { signal, method, body, headers, timeoutMs }) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  const onAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener("abort", onAbort, { once: true });
+  }
 
   let response;
   try {
@@ -33,15 +69,22 @@ async function request(path, { signal, method = "GET", body, token } = {}) {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal,
+      signal: controller.signal,
     });
   } catch (error) {
-    if (error.name === "AbortError") throw error;
+    if (signal?.aborted) throw abortError();
+    if (error.name === "AbortError" && !timedOut) throw error;
+    if (timedOut) {
+      throw new ApiError("The FreeVault server is taking too long to respond. Please try again shortly.", 0);
+    }
     throw new ApiError("FreeVault could not reach the server. Check your connection and try again.", 0);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
   }
 
   let payload = null;
-  const contentType = response.headers.get("content-type") || "";
+  const contentType = response.headers?.get?.("content-type") || "";
   if (contentType.includes("application/json")) {
     payload = await response.json().catch(() => null);
   }
@@ -54,6 +97,30 @@ async function request(path, { signal, method = "GET", body, token } = {}) {
     throw new ApiError(detail || `Request failed with status ${response.status}.`, response.status);
   }
   return payload;
+}
+
+async function request(path, { signal, method = "GET", body, token, timeoutMs = REQUEST_TIMEOUT_MS } = {}) {
+  const headers = { Accept: "application/json" };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  // Safe reads (and idempotent server cold-start wake-ups) get one retry so a
+  // sleeping or briefly unavailable backend recovers without a manual reload.
+  const maxAttempts = method === "GET" ? 2 : 1;
+  let lastError;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      return await attemptRequest(path, { signal, method, body, headers, timeoutMs });
+    } catch (error) {
+      lastError = error;
+      const retryable =
+        error.name !== "AbortError" &&
+        (error.status === 0 || RETRYABLE_STATUSES.has(error.status));
+      if (!retryable || attempt === maxAttempts - 1) throw error;
+      await waitForRetry(RETRY_DELAY_MS, signal);
+    }
+  }
+  throw lastError;
 }
 
 export function getApiHealth(signal) {

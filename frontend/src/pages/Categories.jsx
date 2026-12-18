@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Boxes } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -5,23 +6,41 @@ import CategoryCard from "../components/CategoryCard";
 import { AppGridSkeleton, ErrorState, SectionHeader, TextLink } from "../components/Feedback";
 import { useApiQuery, usePageMeta } from "../hooks/useApps";
 import { getApiHealth, getCategories } from "../services/api";
-import { pluralize } from "../utils";
+import { loadCatalogueSummary } from "../services/catalogue";
+import { formatDate, pluralize } from "../utils";
 
 export default function Categories() {
   usePageMeta(
     "Browse by category",
     "Eight focused categories of free and open-source software, from AI tools to everyday utilities.",
   );
-  const { data, loading, error, reload } = useApiQuery(
-    (signal) =>
-      Promise.all([getCategories(signal), getApiHealth(signal)]).then(([categories, health]) => ({
-        categories,
-        health,
-      })),
-    [],
-  );
-  const categories = data?.categories || [];
-  const published = data?.health?.catalog?.published || 0;
+  const categoriesQuery = useApiQuery((signal) => getCategories(signal), []);
+  const healthQuery = useApiQuery((signal) => getApiHealth(signal), []);
+  const [snapshot, setSnapshot] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    loadCatalogueSummary()
+      .then((payload) => {
+        if (active) setSnapshot(payload);
+      })
+      .catch(() => {
+        // The live API remains the primary source if the snapshot is missing.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const categories = categoriesQuery.data || snapshot?.categories || [];
+  const published =
+    healthQuery.data?.catalog?.published || snapshot?.catalog?.published || 0;
+  const queries = [categoriesQuery, healthQuery];
+  const firstError = queries.find((query) => query.error)?.error || null;
+  const reload = () => queries.forEach((query) => query.reload());
+  const loading = categories.length === 0 && (categoriesQuery.loading || !snapshot);
+  const usingSnapshot = Boolean(snapshot) && queries.some((query) => query.error);
+  const error = firstError && !snapshot ? firstError : null;
 
   return (
     <main id="main-content" className="app-main categories-page">
@@ -64,6 +83,17 @@ export default function Categories() {
           action={<TextLink to="/explore">Browse everything <ArrowRight size={14} /></TextLink>}
         />
         {error && <ErrorState error={error} onRetry={reload} />}
+        {usingSnapshot && (
+          <div className="snapshot-notice" role="status">
+            <span>
+              Live catalog data is catching up. Showing the cached snapshot from{" "}
+              {formatDate(snapshot.generated_at)} while categories refresh.
+            </span>
+            <button type="button" className="button button--ghost button--small" onClick={reload}>
+              Retry live data
+            </button>
+          </div>
+        )}
         {loading && <AppGridSkeleton count={6} />}
         {!loading && !error && (
           <div className="category-grid category-grid--page">

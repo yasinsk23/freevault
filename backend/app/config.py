@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{(BASE_DIR / 'freevault.db').as_posix()}"
     frontend_origin: str = "http://localhost:5173"
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Cloudflare Pages production and preview deployments for the `freevault`
+    # project (for example https://freevault.pages.dev and
+    # https://feature-x.freevault.pages.dev). Configure ALLOWED_ORIGINS for any
+    # custom domain added later.
+    allowed_origin_regex: str = r"^https://([a-z0-9-]+\.)*freevault\.pages\.dev$"
 
     admin_api_token: str = "freevault-local-admin"
     github_token: str | None = None

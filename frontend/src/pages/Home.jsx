@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowRight,
@@ -31,6 +32,7 @@ import {
   getRecent,
   getUpdated,
 } from "../services/api";
+import { loadCatalogueSummary } from "../services/catalogue";
 import { formatDate, formatRelativeDate, pluralize } from "../utils";
 
 const POPULAR_SEARCHES = [
@@ -39,24 +41,6 @@ const POPULAR_SEARCHES = [
   { label: "Local AI", query: "local ai" },
   { label: "Password manager", query: "password manager" },
 ];
-
-function loadHomeData(signal) {
-  return Promise.all([
-    getFeatured(6, signal),
-    getRecent(6, signal),
-    getUpdated(6, signal),
-    getCategories(signal),
-    getFilters(signal),
-    getApiHealth(signal),
-  ]).then(([featured, recent, updated, categories, filters, health]) => ({
-    featured,
-    recent,
-    updated,
-    categories,
-    filters,
-    health,
-  }));
-}
 
 function HeroVisual({ apps = [] }) {
   const spotlight = apps[0];
@@ -130,13 +114,41 @@ export default function Home() {
     "A curated catalog of genuinely free and open-source software with clear licenses, official links, and beginner-friendly explanations.",
   );
   const navigate = useNavigate();
-  const { data, loading, error, reload } = useApiQuery(loadHomeData, []);
-  const featured = data?.featured || [];
-  const recent = data?.recent || [];
-  const updated = data?.updated || [];
-  const categories = data?.categories || [];
-  const appCount = data?.health?.catalog?.published || 0;
-  const licenseCount = data?.filters?.licenses?.length || 0;
+  const featuredQuery = useApiQuery((signal) => getFeatured(6, signal), []);
+  const recentQuery = useApiQuery((signal) => getRecent(6, signal), []);
+  const updatedQuery = useApiQuery((signal) => getUpdated(6, signal), []);
+  const categoriesQuery = useApiQuery((signal) => getCategories(signal), []);
+  const filtersQuery = useApiQuery((signal) => getFilters(signal), []);
+  const healthQuery = useApiQuery((signal) => getApiHealth(signal), []);
+  const [snapshot, setSnapshot] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    loadCatalogueSummary()
+      .then((payload) => {
+        if (active) setSnapshot(payload);
+      })
+      .catch(() => {
+        // The API can still populate every section if the snapshot is missing.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const queries = [featuredQuery, recentQuery, updatedQuery, categoriesQuery, filtersQuery, healthQuery];
+  const firstError = queries.find((query) => query.error)?.error || null;
+  const reload = () => queries.forEach((query) => query.reload());
+  const featured = featuredQuery.data || snapshot?.featured || [];
+  const recent = recentQuery.data || snapshot?.recent || [];
+  const updated = updatedQuery.data || snapshot?.updated || [];
+  const categories = categoriesQuery.data || snapshot?.categories || [];
+  const appCount =
+    healthQuery.data?.catalog?.published || snapshot?.catalog?.published || 0;
+  const licenseCount =
+    filtersQuery.data?.licenses?.length || snapshot?.filters?.licenses?.length || 0;
+  const usingSnapshot = Boolean(snapshot) && queries.some((query) => query.error);
+  const error = firstError && !snapshot ? firstError : null;
 
   const search = (term) => {
     navigate(term ? `/explore?q=${encodeURIComponent(term)}` : "/explore");
@@ -229,6 +241,17 @@ export default function Home() {
             <ErrorState error={error} onRetry={reload} />
           </div>
         )}
+        {usingSnapshot && (
+          <div className="snapshot-notice" role="status">
+            <span>
+              Live catalog data is catching up. Showing the cached snapshot from{" "}
+              {formatDate(snapshot.generated_at)} while sections update.
+            </span>
+            <button type="button" className="button button--ghost button--small" onClick={reload}>
+              Retry live data
+            </button>
+          </div>
+        )}
 
         <section className="section" aria-labelledby="featured-heading">
           <SectionHeader
@@ -238,7 +261,7 @@ export default function Home() {
             copy="A handful of standout tools our reviewers would happily install first."
             action={<TextLink to="/explore">See all applications <ArrowRight size={15} /></TextLink>}
           />
-          {loading ? (
+          {(featuredQuery.loading && featured.length === 0) ? (
             <AppGridSkeleton count={6} />
           ) : (
             <div className="app-grid">
@@ -272,7 +295,7 @@ export default function Home() {
             copy="New tools enter the catalog only after their license and source evidence check out."
             action={<TextLink to="/recent">View recently added <ArrowRight size={15} /></TextLink>}
           />
-          {loading ? (
+          {(recentQuery.loading && recent.length === 0) ? (
             <AppGridSkeleton count={3} />
           ) : (
             <div className="app-row">

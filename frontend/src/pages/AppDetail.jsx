@@ -42,6 +42,7 @@ import TrustPanel from "../components/TrustPanel";
 import { HealthBadge, TrustBadge } from "../components/StatusBadge";
 import { useApiQuery, usePageMeta } from "../hooks/useApps";
 import { getApp } from "../services/api";
+import { loadCatalogue } from "../services/catalogue";
 import { recordDownload } from "../services/ratings";
 import {
   formatCount,
@@ -153,14 +154,45 @@ function ReleaseTimeline({ releases = [] }) {
 export default function AppDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { data: app, loading, error, reload } = useApiQuery(
-    (signal) => getApp(slug, signal),
-    [slug],
-  );
+  const {
+    data: liveApp,
+    loading: liveLoading,
+    error: liveError,
+    reload,
+  } = useApiQuery((signal) => getApp(slug, signal), [slug]);
   const [installOpen, setInstallOpen] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloadGuideOpen, setDownloadGuideOpen] = useState(false);
+  const [fallbackApp, setFallbackApp] = useState(null);
+  const [snapshotChecked, setSnapshotChecked] = useState(false);
+  const [snapshotGeneratedAt, setSnapshotGeneratedAt] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    setFallbackApp(null);
+    setSnapshotChecked(false);
+    loadCatalogue()
+      .then((payload) => {
+        if (!active) return;
+        setFallbackApp((payload.apps || []).find((item) => item.slug === slug) || null);
+        setSnapshotGeneratedAt(payload.generated_at || null);
+        setSnapshotChecked(true);
+      })
+      .catch(() => {
+        if (active) setSnapshotChecked(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const transientError =
+    Boolean(liveError) && (liveError.status === 0 || liveError.status >= 500);
+  const app = liveApp || (!liveError || transientError ? fallbackApp : null);
+  const usingSnapshot = !liveApp && Boolean(app) && Boolean(liveError);
+  const loading = !app && (!liveError || (!snapshotChecked && transientError));
+  const error = !app && liveError ? liveError : null;
 
   usePageMeta(
     app ? `${app.name} — free and open source` : "Application",
@@ -246,6 +278,19 @@ export default function AppDetail() {
           <span aria-current="page">{app.name}</span>
         </nav>
 
+        {usingSnapshot && (
+          <div className="snapshot-notice snapshot-notice--detail" role="status">
+            <span>
+              Live app details are catching up. Showing the cached catalog snapshot
+              {snapshotGeneratedAt ? ` from ${formatDate(snapshotGeneratedAt)}` : ""}. Installer
+              and verification details load as soon as the server responds.
+            </span>
+            <button type="button" className="button button--ghost button--small" onClick={reload}>
+              Retry live data
+            </button>
+          </div>
+        )}
+
         <header className="detail-hero">
           <div className="detail-hero-main">
             <AppMark app={app} size="xl" />
@@ -307,7 +352,7 @@ export default function AppDetail() {
           <div className="detail-main">
             <section className="detail-section" aria-labelledby="overview-heading">
               <h2 id="overview-heading">What is {app.name}?</h2>
-              <p className="detail-prose">{app.description}</p>
+              <p className="detail-prose">{app.description || app.short_description}</p>
               <div className="type-tags">
                 {(app.software_types || []).map((type) => (
                   <span key={type} className="type-tag">
@@ -436,7 +481,7 @@ export default function AppDetail() {
                   }
                 />
                 <div className="app-grid app-grid--three">
-                  {app.similar_apps.slice(0, 3).map((item) => (
+                  {(app.similar_apps || []).slice(0, 3).map((item) => (
                     <AppCard app={item} key={item.slug} compact />
                   ))}
                 </div>

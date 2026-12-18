@@ -8,6 +8,11 @@ import FilterPanel from "../components/FilterPanel";
 import SearchBar from "../components/SearchBar";
 import { useApiQuery, useDebouncedValue, usePageMeta, useSearch } from "../hooks/useApps";
 import { getFilters } from "../services/api";
+import {
+  loadCatalogue,
+  loadCatalogueSummary,
+  searchSnapshotApps,
+} from "../services/catalogue";
 import { pluralize } from "../utils";
 
 const FILTER_KEYS = ["category", "platform", "software_type", "license", "health"];
@@ -39,7 +44,64 @@ export default function Explore() {
   const resultsRef = useRef(null);
   const { data, loading, error, reload } = useSearch(params);
   const filtersQuery = useApiQuery((signal) => getFilters(signal), []);
-  const filters = filtersQuery.data || {};
+  const [summary, setSummary] = useState(null);
+  const [catalogue, setCatalogue] = useState(null);
+  const [catalogueLoading, setCatalogueLoading] = useState(true);
+  const [snapshotVersion, setSnapshotVersion] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    loadCatalogueSummary()
+      .then((payload) => {
+        if (active) setSummary(payload);
+      })
+      .catch(() => {
+        // The live filters endpoint remains the primary source.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    setCatalogueLoading(true);
+    loadCatalogue()
+      .then((payload) => {
+        if (!active) return;
+        setCatalogue(payload);
+        setCatalogueLoading(false);
+      })
+      .catch(() => {
+        if (active) setCatalogueLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [snapshotVersion]);
+
+  const filters = filtersQuery.data || summary?.filters || {};
+  const fallbackData = useMemo(
+    () =>
+      catalogue
+        ? searchSnapshotApps(
+            catalogue.apps || [],
+            params,
+            catalogue.filters?.software_types || {},
+          )
+        : null,
+    [catalogue, params],
+  );
+  const viewData = data || fallbackData;
+  const results = viewData?.items || [];
+  const usingSnapshot = Boolean(fallbackData) && Boolean(error);
+  const showSkeleton = !viewData && (loading || catalogueLoading);
+  const showError = Boolean(error) && !fallbackData && !catalogueLoading;
+  const retryAll = () => {
+    reload();
+    filtersQuery.reload();
+    setSnapshotVersion((value) => value + 1);
+  };
 
   useEffect(() => {
     setTerm(params.q);
@@ -132,7 +194,6 @@ export default function Explore() {
   }
   if (params.q) activeFilterTags.push({ key: "q", label: `“${params.q}”` });
 
-  const results = data?.items || [];
   const baseSort = params.q ? "relevance" : "featured";
   const hasFilters = activeFilterTags.length > 0 || params.sort !== baseSort;
 
@@ -153,8 +214,8 @@ export default function Explore() {
               </p>
             </div>
             <div className="explore-count" aria-live="polite">
-              <strong>{data?.total ?? "—"}</strong>
-              <span>{data?.total === 1 ? "application" : "applications"}</span>
+              <strong>{viewData?.total ?? "—"}</strong>
+              <span>{viewData?.total === 1 ? "application" : "applications"}</span>
             </div>
           </div>
 
@@ -197,9 +258,9 @@ export default function Explore() {
               {params.q ? `Results for “${params.q}”` : activeCategory ? activeCategory.name : "All applications"}
             </h2>
             <p className="catalog-subline">
-              {loading
+              {showSkeleton
                 ? "Looking through the vault…"
-                : `${pluralize(data?.total || 0, "verified app")} found`}
+                : `${pluralize(viewData?.total || 0, "verified app")} found`}
             </p>
           </div>
           <Link to="/categories" className="text-link catalog-categories-link">
@@ -239,10 +300,22 @@ export default function Explore() {
           </div>
         )}
 
+        {usingSnapshot && (
+          <div className="snapshot-notice" role="status">
+            <span>
+              Live search is catching up. Showing matches from the cached catalog snapshot
+              {catalogue?.generated_at ? ` from ${catalogue.generated_at.slice(0, 10)}` : ""}.
+            </span>
+            <button type="button" className="button button--ghost button--small" onClick={retryAll}>
+              Retry live data
+            </button>
+          </div>
+        )}
+
         <div id="catalog-results" ref={resultsRef} className="catalog-results" aria-live="polite">
-          {loading && <AppGridSkeleton count={6} />}
-          {error && !loading && <ErrorState error={error} onRetry={reload} />}
-          {!loading && !error && results.length === 0 && (
+          {showSkeleton && <AppGridSkeleton count={6} />}
+          {showError && <ErrorState error={error || filtersQuery.error} onRetry={retryAll} />}
+          {!showSkeleton && !showError && viewData && results.length === 0 && (
             <EmptyState
               title="Nothing matches that combination yet."
               copy="Try a broader search, remove a filter, or browse a different category. The catalog grows as new projects pass verification."
@@ -253,14 +326,14 @@ export default function Explore() {
               }
             />
           )}
-          {!loading && !error && results.length > 0 && (
+          {!showSkeleton && !showError && results.length > 0 && (
             <>
               <div className="app-grid">
                 {results.map((app) => (
                   <AppCard app={app} key={app.slug} />
                 ))}
               </div>
-              {(data?.total_pages || 0) > 1 && (
+              {(viewData?.total_pages || 0) > 1 && (
                 <nav className="pagination" aria-label="Search result pages">
                   <button
                     type="button"
@@ -273,12 +346,12 @@ export default function Explore() {
                     <ArrowLeft size={15} /> Previous
                   </button>
                   <span>
-                    Page <strong>{params.page}</strong> of {data.total_pages}
+                    Page <strong>{params.page}</strong> of {viewData.total_pages}
                   </span>
                   <button
                     type="button"
                     className="button button--secondary button--small"
-                    disabled={params.page >= data.total_pages}
+                    disabled={params.page >= viewData.total_pages}
                     onClick={() =>
                       updateParams((next) => next.set("page", String(params.page + 1)))
                     }
@@ -291,7 +364,7 @@ export default function Explore() {
           )}
         </div>
 
-        {hasFilters && results.length > 0 && !loading && (
+        {hasFilters && results.length > 0 && !showSkeleton && (
           <p className="results-note">
             <Search size={14} /> Showing filtered results from the verified FreeVault catalog.
           </p>
