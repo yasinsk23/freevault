@@ -88,9 +88,9 @@ import type {
 } from "./lib/types";
 import { sha256Hex } from "./lib/utils";
 import { runDiscovery, DiscoveryInputError } from "./services/discovery";
-import { auditHealth } from "./services/health-audit";
+import { auditHealth, HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS } from "./services/health-audit";
 import { mirrorApplications } from "./services/mirroring";
-import { refreshReleases } from "./services/releases";
+import { refreshReleases, RELEASE_REFRESH_MAX_LIMIT } from "./services/releases";
 import { getInstallerStorage, StorageError } from "./services/storage/github";
 import {
   SuggestionError,
@@ -1576,14 +1576,14 @@ app.post("/api/admin/discover", async (c) => {
 app.post("/api/admin/refresh-releases", async (c) => {
   const body = await optionalBodyObject(c);
   let slugs: string[] | null = null;
-  let limit = 50;
+  let limit = RELEASE_REFRESH_MAX_LIMIT;
   if (body) {
     const parsedSlugs = readStringArray(body, "slugs", {
       nullable: true,
       maxItems: 100,
     });
     slugs = parsedSlugs ?? null;
-    limit = readInt(body, "limit", { min: 1, max: 100 }) ?? 50;
+    limit = readInt(body, "limit", { min: 1, max: 100 }) ?? RELEASE_REFRESH_MAX_LIMIT;
   }
   const result = await refreshReleases(c.env.DB, c.env, { slugs, limit });
   return jsonResponse({ summary: result });
@@ -1636,10 +1636,10 @@ app.post("/api/admin/installers/discover", async (c) => {
 app.post("/api/admin/audit", async (c) => {
   const body = await optionalBodyObject(c);
   let checkLinks = true;
-  let limit = 100;
+  let limit: number | undefined;
   if (body) {
     checkLinks = readBool(body, "check_links", { default: true }) ?? true;
-    limit = readInt(body, "limit", { min: 1, max: 500 }) ?? 100;
+    limit = readInt(body, "limit", { min: 1, max: 500 }) ?? undefined;
   }
   const result = await auditHealth(c.env.DB, c.env, {
     checkOfficialLinks: checkLinks,
@@ -1886,13 +1886,13 @@ async function runScheduledJob(env: Env, cron: string): Promise<void> {
         `Scheduled discovery ${result.jobId} finished: ${result.published} published, ${result.quarantined} quarantined`,
       );
     } else if (cron === "0 */6 * * *") {
-      const limit = numberEnv(env.SCHEDULER_RELEASE_LIMIT, 75);
+      const limit = numberEnv(env.SCHEDULER_RELEASE_LIMIT, RELEASE_REFRESH_MAX_LIMIT);
       const result = await refreshReleases(env.DB, env, { limit });
       console.log(
         `Scheduled release refresh checked ${result.checked} apps and added ${result.new_releases} releases`,
       );
     } else if (cron === "30 4 * * *") {
-      const limit = numberEnv(env.SCHEDULER_HEALTH_LIMIT, 150);
+      const limit = numberEnv(env.SCHEDULER_HEALTH_LIMIT, HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS);
       const result = await auditHealth(env.DB, env, {
         checkOfficialLinks: true,
         limit,

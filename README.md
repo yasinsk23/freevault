@@ -327,6 +327,8 @@ Worker cron triggers run in UTC when `SCHEDULER_ENABLED=true`:
 
 Scheduled work is best-effort. Failures are logged to audit/job records and do not interrupt the API. Link checks can be blocked by bot protection; FreeVault keeps the original official URL and records the result rather than deleting a link.
 
+Cloudflare's free plan allows 50 subrequests per Worker invocation, and a GitHub or website request can consume more than one. To stay inside that budget, a release refresh processes at most 40 apps and a health-and-link audit processes at most 20 apps per invocation; larger `limit` values are clamped and callers should repeat the request to cover the catalog. If an invocation does run out of subrequests, the audit records a skipped check and leaves the last known link status untouched rather than marking the website unreachable.
+
 ---
 
 ## API overview

@@ -5,6 +5,13 @@ export interface LinkCheckResult {
   ok: boolean;
   status_code: number | null;
   error: string | null;
+  /** True when the check never reached the site because the Worker ran out of subrequests. */
+  retryable?: boolean;
+}
+
+/** Cloudflare reports this when an invocation exceeds its subrequest allowance. */
+export function isSubrequestLimitError(message: string | null | undefined): boolean {
+  return Boolean(message && /too many subrequests/i.test(message));
 }
 
 async function checkLink(url: string, timeoutMs: number): Promise<LinkCheckResult> {
@@ -31,7 +38,14 @@ async function checkLink(url: string, timeoutMs: number): Promise<LinkCheckResul
     };
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    return { url, ok: false, status_code: null, error: detail.slice(0, 300) };
+    const shortened = detail.slice(0, 300);
+    return {
+      url,
+      ok: false,
+      status_code: null,
+      error: shortened,
+      retryable: isSubrequestLimitError(shortened),
+    };
   }
 }
 

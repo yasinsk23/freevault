@@ -7,6 +7,12 @@ import { nowSql, toSqlDate } from "../lib/time";
 import type { ApplicationRow } from "../lib/types";
 import { parseGithubUrl } from "../lib/utils";
 
+/**
+ * Cloudflare's free plan allows 50 subrequests per invocation. Each release
+ * check uses one GitHub request, so keep batches comfortably below the ceiling.
+ */
+export const RELEASE_REFRESH_MAX_LIMIT = 40;
+
 export interface RefreshReleasesOptions {
   slugs?: string[] | null;
   limit?: number;
@@ -17,19 +23,29 @@ function placeholders(count: number): string {
   return Array.from({ length: count }, () => "?").join(",");
 }
 
+function isSubrequestLimitError(message: string): boolean {
+  return /too many subrequests/i.test(message);
+}
+
 export async function refreshReleases(
   db: D1Database,
   env: Env,
   options: RefreshReleasesOptions = {},
 ): Promise<Record<string, unknown>> {
-  const limit = Math.max(1, Math.min(options.limit ?? 50, 100));
+  const limit = Math.max(
+    1,
+    Math.min(options.limit ?? RELEASE_REFRESH_MAX_LIMIT, RELEASE_REFRESH_MAX_LIMIT),
+  );
+  const requested = options.slugs?.length ?? 0;
   let applications: ApplicationRow[];
   if (options.slugs && options.slugs.length) {
     applications = await all<ApplicationRow>(
       db,
       `SELECT * FROM applications WHERE verification_status = 'published'
-       AND slug IN (${placeholders(options.slugs.length)})`,
+       AND slug IN (${placeholders(options.slugs.length)})
+       ORDER BY last_checked ASC NULLS FIRST, id ASC LIMIT ?`,
       ...options.slugs,
+      limit,
     );
   } else {
     applications = await all<ApplicationRow>(
@@ -69,7 +85,21 @@ export async function refreshReleases(
     for (const app of applications) {
       const parsed = parseGithubUrl(app.repository_url);
       if (!parsed) {
+        const skippedAt = nowSql();
         warnings.push(`${app.name}: repository is not a supported GitHub URL.`);
+        await run(
+          db,
+          "UPDATE applications SET last_checked = ? WHERE id = ?",
+          skippedAt,
+          app.id,
+        );
+        await audit(
+          app.id,
+          "release_check",
+          "unsupported_repository",
+          "Release discovery is limited to GitHub repositories; existing data was preserved.",
+          skippedAt,
+        );
         continue;
       }
       checked += 1;
@@ -87,6 +117,10 @@ export async function refreshReleases(
         if (error instanceof GitHubError) {
           errors += 1;
           warnings.push(`${app.name}: ${error.message}`);
+          if (isSubrequestLimitError(error.message)) {
+            await audit(app.id, "release_check", "skipped", error.message, nowSql());
+            break;
+          }
           await audit(app.id, "release_check", "error", error.message, nowSql());
           continue;
         }
@@ -181,6 +215,8 @@ export async function refreshReleases(
 
   return {
     checked,
+    requested,
+    processed: applications.length,
     updated,
     new_releases: newReleases,
     errors,

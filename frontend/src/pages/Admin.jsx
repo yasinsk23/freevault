@@ -295,12 +295,12 @@ export default function Admin() {
               type="button"
               className="admin-action"
               disabled={Boolean(action)}
-              onClick={() => runAction("releases", adminRefreshReleases, { limit: 75 })}
+              onClick={() => runAction("releases", adminRefreshReleases, { limit: 40 })}
             >
               <span className="admin-action-icon"><RefreshCw size={19} /></span>
               <span>
                 <strong>Refresh releases</strong>
-                <small>Fetch official release data for published apps, preserving the previous good data on failure.</small>
+                <small>Fetch official release data for up to 40 published apps, preserving the previous good data on failure.</small>
               </span>
               {action === "releases" ? <Loader2 size={16} className="spin" /> : <Play size={16} />}
             </button>
@@ -308,12 +308,12 @@ export default function Admin() {
               type="button"
               className="admin-action"
               disabled={Boolean(action)}
-              onClick={() => runAction("audit", adminAudit, { check_links: true, limit: 150 })}
+              onClick={() => runAction("audit", adminAudit, { check_links: true, limit: 20 })}
             >
               <span className="admin-action-icon"><Activity size={19} /></span>
               <span>
-                <strong>Audit health & links</strong>
-                <small>Check official websites, license evidence, archived status, and project activity.</small>
+                <strong>Audit health &amp; links</strong>
+                <small>Check official websites, license evidence, archived status, and project activity for up to 20 apps.</small>
               </span>
               {action === "audit" ? <Loader2 size={16} className="spin" /> : <Play size={16} />}
             </button>

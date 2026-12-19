@@ -4,7 +4,7 @@ import type { Env } from "../env";
 import { all, run } from "../lib/db";
 import { GitHubClient, GitHubError, GitHubRateLimitError } from "../lib/github";
 import { classifyHealth } from "../lib/health";
-import { checkLinks } from "../lib/links";
+import { checkLinks, isSubrequestLimitError } from "../lib/links";
 import { nowSql, parseGithubDate, toSqlDate } from "../lib/time";
 import type { ApplicationRow } from "../lib/types";
 import { parseGithubUrl } from "../lib/utils";
@@ -20,13 +20,25 @@ interface AppWithLicense extends ApplicationRow {
   license_spdx: string | null;
 }
 
+/**
+ * Cloudflare's free plan allows 50 subrequests per invocation. An audit with
+ * link checks performs one GitHub request and one website request per app, so
+ * cap the batch well below that ceiling. Without link checks, only the GitHub
+ * requests count.
+ */
+export const HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS = 20;
+export const HEALTH_AUDIT_MAX_LIMIT_WITHOUT_LINKS = 40;
+
 export async function auditHealth(
   db: D1Database,
   env: Env,
   options: AuditOptions = {},
 ): Promise<Record<string, unknown>> {
-  const limit = Math.max(1, Math.min(options.limit ?? 100, 500));
   const checkOfficialLinks = options.checkOfficialLinks ?? true;
+  const maxLimit = checkOfficialLinks
+    ? HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS
+    : HEALTH_AUDIT_MAX_LIMIT_WITHOUT_LINKS;
+  const limit = Math.max(1, Math.min(options.limit ?? maxLimit, maxLimit));
   const applications = await all<AppWithLicense>(
     db,
     `SELECT a.*, l.spdx_id AS license_spdx
@@ -67,7 +79,21 @@ export async function auditHealth(
     for (const app of applications) {
       const parsed = parseGithubUrl(app.repository_url);
       if (!parsed) {
+        const skippedAt = nowSql();
         warnings.push(`${app.name}: unsupported repository URL.`);
+        await run(
+          db,
+          "UPDATE applications SET last_checked = ? WHERE id = ?",
+          skippedAt,
+          app.id,
+        );
+        await audit(
+          app.id,
+          "repository_health",
+          "unsupported_repository",
+          "This project is not hosted on GitHub, so the GitHub health check was skipped.",
+          skippedAt,
+        );
         continue;
       }
       const [owner, name] = parsed;
@@ -83,6 +109,10 @@ export async function auditHealth(
         }
         if (error instanceof GitHubError) {
           warnings.push(`${app.name}: ${error.message}`);
+          if (isSubrequestLimitError(error.message)) {
+            await audit(app.id, "repository_health", "skipped", error.message, nowSql());
+            break;
+          }
           await audit(app.id, "repository_health", "error", error.message, nowSql());
           continue;
         }
@@ -243,6 +273,22 @@ export async function auditHealth(
       if (!app.website_url) continue;
       const result = results.get(app.website_url);
       if (!result) continue;
+      if (result.retryable) {
+        // The request never reached the site. Do not overwrite the last known
+        // link status with a failure caused by the Worker's request budget.
+        warnings.push(`${app.name}: official link check skipped (${result.error}).`);
+        await audit(
+          app.id,
+          "official_link",
+          "skipped",
+          JSON.stringify({
+            url: result.url,
+            error: result.error,
+          }),
+          linkNowText,
+        );
+        continue;
+      }
       await run(
         db,
         `UPDATE applications SET website_ok = ?, last_link_check = ?, updated_at = ? WHERE id = ?`,
