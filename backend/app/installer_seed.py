@@ -1,9 +1,10 @@
 """Curated, pre-verified installer mirrors.
 
-Render's free plan recreates its SQLite database on every restart, so mirrored
-builds discovered at runtime would disappear. The approved records in
-``installer_seed.json`` are seeded on startup to keep installs available across
-deploys. Each entry was downloaded from the project's official GitHub release,
+Application data lives in Cloudflare D1, and mirrored builds discovered at
+runtime would not be present on a fresh local or preview database. The approved
+records in ``installer_seed.json`` are seeded on startup to keep installs
+available across fresh databases. Each entry was downloaded from the project's
+official GitHub release,
 hashed, uploaded to the FreeVault mirror release, and re-verified against
 GitHub's published digest.
 

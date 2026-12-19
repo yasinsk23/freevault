@@ -121,7 +121,13 @@ def build_snapshot() -> tuple[dict, dict]:
 
 
 def _get(url: str, timeout: float = 180.0):
-    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "FreeVaultCatalogSnapshot/1.0",
+        },
+    )
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
