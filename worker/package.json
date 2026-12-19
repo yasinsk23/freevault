@@ -1,0 +1,28 @@
+{
+  "name": "freevault-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply freevault-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply freevault-db --remote",
+    "db:seed:local": "wrangler d1 execute freevault-db --local --file=seed/seed.sql",
+    "db:seed:remote": "wrangler d1 execute freevault-db --remote --file=seed/seed.sql",
+    "data:sync": "node scripts/sync-data.mjs",
+    "seed:export": "..\\.venv\\Scripts\\python.exe scripts/export_seed.py"
+  },
+  "dependencies": {
+    "hono": "4.13.27"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@cloudflare/workers-types": "5.20261216.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.176.0"
+  }
+}
