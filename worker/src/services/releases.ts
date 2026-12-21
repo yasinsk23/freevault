@@ -15,6 +15,8 @@ export const RELEASE_REFRESH_MAX_LIMIT = 40;
 
 export interface RefreshReleasesOptions {
   slugs?: string[] | null;
+  /** Internal batch selector used by the weekly verification orchestrator. */
+  applicationIds?: number[] | null;
   limit?: number;
   client?: GitHubClient;
 }
@@ -38,7 +40,17 @@ export async function refreshReleases(
   );
   const requested = options.slugs?.length ?? 0;
   let applications: ApplicationRow[];
-  if (options.slugs && options.slugs.length) {
+  if (options.applicationIds && options.applicationIds.length) {
+    const ids = [...new Set(options.applicationIds)].slice(0, 90);
+    applications = await all<ApplicationRow>(
+      db,
+      `SELECT * FROM applications WHERE verification_status = 'published'
+       AND id IN (${placeholders(ids.length)})
+       ORDER BY last_checked ASC NULLS FIRST, id ASC LIMIT ?`,
+      ...ids,
+      limit,
+    );
+  } else if (options.slugs && options.slugs.length) {
     applications = await all<ApplicationRow>(
       db,
       `SELECT * FROM applications WHERE verification_status = 'published'
@@ -61,6 +73,7 @@ export async function refreshReleases(
   let newReleases = 0;
   let errors = 0;
   const warnings: string[] = [];
+  const processedIds: number[] = [];
 
   async function audit(
     applicationId: number,
@@ -100,6 +113,7 @@ export async function refreshReleases(
           "Release discovery is limited to GitHub repositories; existing data was preserved.",
           skippedAt,
         );
+        processedIds.push(app.id);
         continue;
       }
       checked += 1;
@@ -122,6 +136,7 @@ export async function refreshReleases(
             break;
           }
           await audit(app.id, "release_check", "error", error.message, nowSql());
+          processedIds.push(app.id);
           continue;
         }
         throw error;
@@ -138,6 +153,7 @@ export async function refreshReleases(
           "No published GitHub release was found. Existing data was preserved.",
           nowText,
         );
+        processedIds.push(app.id);
         continue;
       }
 
@@ -145,6 +161,7 @@ export async function refreshReleases(
       if (!version) {
         errors += 1;
         warnings.push(`${app.name}: GitHub returned a release without a version.`);
+        processedIds.push(app.id);
         continue;
       }
 
@@ -208,6 +225,7 @@ export async function refreshReleases(
         }),
         nowText,
       );
+      processedIds.push(app.id);
     }
   }
 
@@ -216,7 +234,8 @@ export async function refreshReleases(
   return {
     checked,
     requested,
-    processed: applications.length,
+    processed: processedIds.length,
+    processed_ids: processedIds,
     updated,
     new_releases: newReleases,
     errors,

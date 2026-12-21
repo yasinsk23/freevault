@@ -87,10 +87,16 @@ import type {
   SuggestionRow,
 } from "./lib/types";
 import { sha256Hex } from "./lib/utils";
+import { createFreeVaultMcpHandler } from "./mcp";
 import { runDiscovery, DiscoveryInputError } from "./services/discovery";
-import { auditHealth, HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS } from "./services/health-audit";
+import { auditHealth } from "./services/health-audit";
+import {
+  runWeeklyMaintenanceTick,
+  startMaintenanceRun,
+} from "./services/maintenance";
 import { mirrorApplications } from "./services/mirroring";
 import { refreshReleases, RELEASE_REFRESH_MAX_LIMIT } from "./services/releases";
+import { getCatalogStats } from "./services/stats";
 import { getInstallerStorage, StorageError } from "./services/storage/github";
 import {
   SuggestionError,
@@ -1693,72 +1699,8 @@ app.get("/api/admin/quarantine", async (c) => {
 });
 
 app.get("/api/admin/stats", async (c) => {
-  const db = c.env.DB;
-  const countApps = async (status?: string): Promise<number> => {
-    const row = status
-      ? await first<{ count: number }>(
-          db,
-          "SELECT COUNT(*) AS count FROM applications WHERE verification_status = ?",
-          status,
-        )
-      : await first<{ count: number }>(db, "SELECT COUNT(*) AS count FROM applications");
-    return Number(row?.count || 0);
-  };
-  const scalar = async (sql: string, ...values: unknown[]): Promise<number> => {
-    const row = await first<{ value: number }>(db, sql, ...values);
-    return Number(row?.value || 0);
-  };
-  const staleCutoff = toSqlDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
-  const [
-    published,
-    quarantined,
-    rejected,
-    totalCatalog,
-    categoriesCount,
-    releasesTracked,
-    auditEvents,
-    latestDiscovery,
-    latestCheck,
-    stale,
-  ] = await Promise.all([
-    countApps("published"),
-    countApps("quarantined"),
-    countApps("rejected"),
-    countApps(),
-    scalar("SELECT COUNT(*) AS value FROM categories"),
-    scalar("SELECT COUNT(*) AS value FROM releases"),
-    scalar("SELECT COUNT(*) AS value FROM audit_logs"),
-    first<{ value: string | null }>(
-      db,
-      "SELECT MAX(finished_at) AS value FROM discovery_jobs",
-    ),
-    first<{ value: string | null }>(
-      db,
-      "SELECT MAX(last_checked) AS value FROM applications WHERE verification_status = 'published'",
-    ),
-    (async () => {
-      const row = await first<{ count: number }>(
-        db,
-        `SELECT COUNT(*) AS count FROM applications
-         WHERE verification_status = 'published'
-         AND (last_checked IS NULL OR last_checked < ?)`,
-        staleCutoff,
-      );
-      return Number(row?.count || 0);
-    })(),
-  ]);
-  return jsonResponse({
-    published,
-    quarantined,
-    rejected,
-    categories: categoriesCount,
-    releases_tracked: releasesTracked,
-    audit_events: auditEvents,
-    last_discovery: naiveIso(latestDiscovery?.value ?? null),
-    last_successful_check: naiveIso(latestCheck?.value ?? null),
-    stale_applications: stale,
-    total_catalog: totalCatalog,
-  });
+  const stats = await getCatalogStats(c.env.DB);
+  return jsonResponse(stats);
 });
 
 app.get("/api/admin/audit-logs", async (c) => {
@@ -1855,6 +1797,27 @@ app.post("/api/admin/comments/:comment_id/moderate", async (c) => {
 });
 
 /* --------------------------------------------------------------------------
+ * MCP server (admin bearer token required)
+ * ------------------------------------------------------------------------ */
+
+app.all("/mcp", async (c) => {
+  await requireAdmin(c.env, c.req.raw);
+  await enforceRateLimit(
+    c.req.raw,
+    c.env,
+    {
+      bucket: "mcp",
+      limit: 60,
+      windowSeconds: 60,
+      message: "Too many MCP requests. Please slow down and try again shortly.",
+    },
+    { withRetryPayload: true },
+  );
+  const handler = createFreeVaultMcpHandler(c.env);
+  return handler.fetch(c.req.raw);
+});
+
+/* --------------------------------------------------------------------------
  * Fallbacks
  * ------------------------------------------------------------------------ */
 
@@ -1885,21 +1848,24 @@ async function runScheduledJob(env: Env, cron: string): Promise<void> {
       console.log(
         `Scheduled discovery ${result.jobId} finished: ${result.published} published, ${result.quarantined} quarantined`,
       );
-    } else if (cron === "0 */6 * * *") {
-      const limit = numberEnv(env.SCHEDULER_RELEASE_LIMIT, RELEASE_REFRESH_MAX_LIMIT);
-      const result = await refreshReleases(env.DB, env, { limit });
-      console.log(
-        `Scheduled release refresh checked ${result.checked} apps and added ${result.new_releases} releases`,
-      );
-    } else if (cron === "30 4 * * *") {
-      const limit = numberEnv(env.SCHEDULER_HEALTH_LIMIT, HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS);
-      const result = await auditHealth(env.DB, env, {
-        checkOfficialLinks: true,
-        limit,
+    } else if (cron === "0 3 * * 0") {
+      const { run, created } = await startMaintenanceRun(env.DB, env, {
+        triggeredBy: "weekly_cron",
       });
       console.log(
-        `Scheduled health audit checked ${result.checked} apps (${result.link_failures} link failures)`,
+        created
+          ? `Weekly verification run ${run.id} started for ${run.total_apps} apps`
+          : `Weekly verification run ${run.id} is already active`,
       );
+    } else if (cron === "2-59/5 * * * *") {
+      const result = await runWeeklyMaintenanceTick(env.DB, env);
+      if (result.action !== "idle" && result.run) {
+        console.log(
+          `Weekly verification run ${result.run.id}${result.started ? " started" : ""}: ` +
+            `${result.action} batch; refresh ${result.run.refresh_done}/${result.run.total_apps}, ` +
+            `health ${result.run.health_done}/${result.run.total_apps}, status ${result.run.status}`,
+        );
+      }
     } else {
       console.warn(`Unknown cron expression: ${cron}`);
     }

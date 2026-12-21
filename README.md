@@ -35,7 +35,7 @@ The catalog ships with 315 curated applications across 9 categories, a full disc
 | Frontend | React 19, Vite 6, React Router 7, lucide-react, custom CSS, Cloudflare Pages |
 | Production API | Cloudflare Worker (TypeScript, Hono) |
 | Database | Cloudflare D1 (SQLite) |
-| Jobs | Cloudflare Worker cron triggers |
+| Jobs | Cloudflare Worker cron triggers (weekly verification orchestrator) |
 | Offline/fallback data | Static catalog snapshots under `frontend/public/data` |
 | Tests | Vitest + Workers pool (`worker/`), Vitest + Testing Library (`frontend/`), pytest (`backend/` reference) |
 
@@ -46,7 +46,7 @@ API responses use `snake_case` fields. The `backend/` directory retains the orig
 ## Architecture
 
 - **Cloudflare Pages** serves the Vite SPA, security headers (`frontend/public/_headers`), SPA fallback (`_redirects`), the service worker, and static catalog snapshots.
-- **Cloudflare Worker `freevault-api`** implements the public and admin REST APIs, CORS/security middleware, rate limiting, installer verification, GitHub discovery, and scheduled jobs.
+- **Cloudflare Worker `freevault-api`** implements the public and admin REST APIs, the authenticated verification MCP endpoint, CORS/security middleware, rate limiting, installer verification, GitHub discovery, and scheduled jobs.
 - **Cloudflare D1 `freevault-db`** stores the catalog, releases, installer assets, ratings, comments, suggestions, audit logs, discovery jobs, and rate-limit windows.
 - The Pages build receives `VITE_API_URL=https://freevault-api.yasinshaiksk23.workers.dev` and calls the Worker directly. The static snapshot lets the homepage, category pages, catalog search, and app details paint before live API requests finish.
 - The Tauri desktop/mobile shells call the same Worker URL.
@@ -322,12 +322,56 @@ Worker cron triggers run in UTC when `SCHEDULER_ENABLED=true`:
 | Job | Cron | Schedule | Work |
 | --- | --- | --- | --- |
 | Daily discovery | `15 3 * * *` | 03:15 UTC | GitHub discovery, verification, quarantine/publish |
-| Release monitoring | `0 */6 * * *` | Every 6 hours | Refresh latest releases for tracked apps |
-| Health and link audit | `30 4 * * *` | 04:30 UTC | Classify project health and check official URLs |
+| Weekly verification start | `0 3 * * 0` | Sundays 03:00 UTC | Snapshot all published apps into a verification/update run |
+| Weekly verification tick | `2-59/5 * * * *` | Every 5 minutes | Advance the active run by one safe batch; start a catch-up run if none started in 7 days |
+
+Each weekly run refreshes releases for every published app, then audits repository health, license evidence, and official links. It runs in safe per-invocation batches and completes automatically without manual steps. Quarantined or rejected listings stay hidden until manual review; the run never restores them automatically.
 
 Scheduled work is best-effort. Failures are logged to audit/job records and do not interrupt the API. Link checks can be blocked by bot protection; FreeVault keeps the original official URL and records the result rather than deleting a link.
 
 Cloudflare's free plan allows 50 subrequests per Worker invocation, and a GitHub or website request can consume more than one. To stay inside that budget, a release refresh processes at most 40 apps and a health-and-link audit processes at most 20 apps per invocation; larger `limit` values are clamped and callers should repeat the request to cover the catalog. If an invocation does run out of subrequests, the audit records a skipped check and leaves the last known link status untouched rather than marking the website unreachable.
+
+---
+
+## Verification MCP
+
+The Worker exposes a stateless Streamable HTTP MCP server at:
+
+`https://freevault-api.yasinshaiksk23.workers.dev/mcp`
+
+Authenticate every request with `Authorization: Bearer <ADMIN_API_TOKEN>`. The endpoint is protected by the same administrator token as the admin API and is rate limited separately. Browser origins are restricted to the FreeVault Pages origin and localhost; origin-less MCP clients work normally.
+
+Available tools:
+
+| Tool | Purpose |
+| --- | --- |
+| `get_catalog_status` | Catalog counts, official-link status, and latest weekly verification run |
+| `get_application` | Inspect any app by slug, including quarantined/rejected listings |
+| `list_review_queue` | List quarantined/rejected apps awaiting manual review |
+| `get_recent_audit_logs` | Recent verification audit entries |
+| `start_weekly_verification` | Queue a full run over all published apps (or return the active run) |
+| `get_verification_run` | Read progress and counters for a run |
+| `advance_verification_run` | Process one safe batch immediately; the 5-minute cron normally does this automatically |
+| `refresh_release_batch` | Run one release refresh batch (max 40 apps) |
+| `audit_health_batch` | Run one health/link audit batch (max 20 with links, 40 without) |
+
+Example MCP client configuration (the client must support sending an `Authorization` header):
+
+```json
+{
+  "mcpServers": {
+    "freevault": {
+      "type": "http",
+      "url": "https://freevault-api.yasinshaiksk23.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ADMIN_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+The MCP endpoint is for inspection and on-demand control; the weekly cron runs verification and updating automatically even if no MCP client is connected.
 
 ---
 

@@ -12,6 +12,8 @@ import { normalizeLicense } from "../lib/verification";
 
 export interface AuditOptions {
   checkOfficialLinks?: boolean;
+  /** Internal batch selector used by the weekly verification orchestrator. */
+  applicationIds?: number[] | null;
   limit?: number;
   client?: GitHubClient;
 }
@@ -39,15 +41,31 @@ export async function auditHealth(
     ? HEALTH_AUDIT_MAX_LIMIT_WITH_LINKS
     : HEALTH_AUDIT_MAX_LIMIT_WITHOUT_LINKS;
   const limit = Math.max(1, Math.min(options.limit ?? maxLimit, maxLimit));
-  const applications = await all<AppWithLicense>(
-    db,
-    `SELECT a.*, l.spdx_id AS license_spdx
-     FROM applications a LEFT JOIN licenses l ON l.id = a.license_id
-     WHERE a.verification_status = 'published'
-     ORDER BY a.last_checked ASC NULLS FIRST, a.id ASC
-     LIMIT ?`,
-    limit,
-  );
+  let applications: AppWithLicense[];
+  if (options.applicationIds && options.applicationIds.length) {
+    const ids = [...new Set(options.applicationIds)].slice(0, 90);
+    const placeholders = ids.map(() => "?").join(",");
+    applications = await all<AppWithLicense>(
+      db,
+      `SELECT a.*, l.spdx_id AS license_spdx
+       FROM applications a LEFT JOIN licenses l ON l.id = a.license_id
+       WHERE a.verification_status = 'published' AND a.id IN (${placeholders})
+       ORDER BY a.last_checked ASC NULLS FIRST, a.id ASC
+       LIMIT ?`,
+      ...ids,
+      limit,
+    );
+  } else {
+    applications = await all<AppWithLicense>(
+      db,
+      `SELECT a.*, l.spdx_id AS license_spdx
+       FROM applications a LEFT JOIN licenses l ON l.id = a.license_id
+       WHERE a.verification_status = 'published'
+       ORDER BY a.last_checked ASC NULLS FIRST, a.id ASC
+       LIMIT ?`,
+      limit,
+    );
+  }
 
   let checked = 0;
   let archived = 0;
@@ -55,6 +73,8 @@ export async function auditHealth(
   let licenseChanges = 0;
   let linkFailures = 0;
   const warnings: string[] = [];
+  const processedIds: number[] = [];
+  const linkSkippedIds: number[] = [];
 
   async function audit(
     applicationId: number,
@@ -94,6 +114,7 @@ export async function auditHealth(
           "This project is not hosted on GitHub, so the GitHub health check was skipped.",
           skippedAt,
         );
+        processedIds.push(app.id);
         continue;
       }
       const [owner, name] = parsed;
@@ -114,6 +135,7 @@ export async function auditHealth(
             break;
           }
           await audit(app.id, "repository_health", "error", error.message, nowSql());
+          processedIds.push(app.id);
           continue;
         }
         throw error;
@@ -140,6 +162,7 @@ export async function auditHealth(
           "GitHub returned 404 for the repository.",
           nowText,
         );
+        processedIds.push(app.id);
         continue;
       }
 
@@ -205,6 +228,7 @@ export async function auditHealth(
           JSON.stringify(details),
           nowText,
         );
+        processedIds.push(app.id);
         continue;
       }
 
@@ -236,6 +260,7 @@ export async function auditHealth(
           JSON.stringify(details),
           nowText,
         );
+        processedIds.push(app.id);
         continue;
       }
       if (!newLicense && oldLicense) {
@@ -257,6 +282,7 @@ export async function auditHealth(
         JSON.stringify(details),
         nowText,
       );
+      processedIds.push(app.id);
     }
   }
 
@@ -277,6 +303,7 @@ export async function auditHealth(
         // The request never reached the site. Do not overwrite the last known
         // link status with a failure caused by the Worker's request budget.
         warnings.push(`${app.name}: official link check skipped (${result.error}).`);
+        linkSkippedIds.push(app.id);
         await audit(
           app.id,
           "official_link",
@@ -314,6 +341,9 @@ export async function auditHealth(
 
   return {
     checked,
+    processed: processedIds.length,
+    processed_ids: processedIds,
+    link_skipped_ids: linkSkippedIds,
     archived,
     quarantined,
     license_changes: licenseChanges,
