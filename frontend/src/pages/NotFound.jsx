@@ -5,7 +5,7 @@ import SearchBar from "../components/SearchBar";
 import { usePageMeta } from "../hooks/useApps";
 
 export default function NotFound() {
-  usePageMeta("Page not found", "This FreeVault page does not exist.");
+  usePageMeta("Page not found", "This FreeVault page does not exist.", { noindex: true });
   const navigate = useNavigate();
   return (
     <main id="main-content" className="app-main notfound-page">

@@ -194,9 +194,39 @@ export default function AppDetail() {
   const loading = !app && (!liveError || (!snapshotChecked && transientError));
   const error = !app && liveError ? liveError : null;
 
+  const appJsonLd =
+    app && typeof window !== "undefined"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: app.name,
+          description: app.short_description || app.description || undefined,
+          url: `${window.location.origin}/apps/${app.slug || slug}`,
+          applicationCategory: app.category?.name || "UtilitiesApplication",
+          operatingSystem: (app.platforms || []).join(", ") || "Any",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          ...(app.license?.spdx_id
+            ? { license: `https://spdx.org/licenses/${app.license.spdx_id}.html` }
+            : {}),
+          ...(app.repository_url ? { codeRepository: app.repository_url } : {}),
+          ...(app.latest_version ? { softwareVersion: app.latest_version } : {}),
+          ...(app.download_url ? { downloadUrl: app.download_url } : {}),
+          ...(Number(app.rating_count) > 0 && Number.isFinite(Number(app.rating_average))
+            ? {
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: Number(app.rating_average).toFixed(1),
+                  ratingCount: Number(app.rating_count),
+                },
+              }
+            : {}),
+        }
+      : null;
+
   usePageMeta(
     app ? `${app.name} — free and open source` : "Application",
     app?.short_description,
+    { jsonLd: appJsonLd },
   );
 
   useEffect(() => {

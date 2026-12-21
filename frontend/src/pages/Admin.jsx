@@ -112,7 +112,7 @@ function LoginPanel({ onSubmit, error, loading }) {
 }
 
 export default function Admin() {
-  usePageMeta("Admin console", "Protected FreeVault administration.");
+  usePageMeta("Admin console", "Protected FreeVault administration.", { noindex: true });
   const { token, saveToken, clearToken } = useAdminSession();
   const [data, setData] = useState(EMPTY_DATA);
   const [loading, setLoading] = useState(false);

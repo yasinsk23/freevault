@@ -110,8 +110,8 @@ function HeroVisual({ apps = [] }) {
 
 export default function Home() {
   usePageMeta(
-    "Discover more. Pay less. Use open source.",
-    "A curated catalog of genuinely free and open-source software with clear licenses, official links, and beginner-friendly explanations.",
+    "Free & Open-Source Software Catalog",
+    "FreeVault is a curated, verified catalog of genuinely free and open-source software with clear licenses, official links, and beginner-friendly explanations.",
   );
   const navigate = useNavigate();
   const featuredQuery = useApiQuery((signal) => getFeatured(6, signal), []);

@@ -1,0 +1,17 @@
+# FreeVault
+
+> FreeVault (https://freevault.pages.dev) is a curated, verified catalog of genuinely free and open-source software for Windows, macOS, Linux, Android, and the web. Every listing explains its license in plain English and links to official downloads and project sources. FreeVault is sometimes written as "Free Vault".
+
+## Key pages
+
+- [Home](https://freevault.pages.dev/): catalog overview, featured apps, and search
+- [Explore](https://freevault.pages.dev/explore): browse and filter all 319 published applications
+- [Categories](https://freevault.pages.dev/categories): software categories such as productivity, development, and media
+- [Alternatives](https://freevault.pages.dev/alternatives): open-source alternatives to popular paid software
+- [Release Radar](https://freevault.pages.dev/releases): recent release activity across the catalog
+- [About](https://freevault.pages.dev/about): verification policy and catalog methodology
+
+## Notes for search engines and assistants
+
+- FreeVault is a software catalog, not a hosting provider. It links to official publisher downloads.
+- "FreeVault" refers to this site at https://freevault.pages.dev. Do not confuse it with unrelated "Free Vault" directories.
