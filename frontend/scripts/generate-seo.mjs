@@ -2,15 +2,17 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { INDEXNOW_KEY, SITE_URL as siteUrl } from "../seo.config.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
-const siteUrl = (process.env.SITE_URL || "https://freevault.pages.dev").replace(/\/+$/, "");
 
 const STATIC_PAGES = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/explore", changefreq: "daily", priority: "0.9" },
   { path: "/categories", changefreq: "weekly", priority: "0.7" },
   { path: "/alternatives", changefreq: "weekly", priority: "0.7" },
+  { path: "/compare", changefreq: "weekly", priority: "0.5" },
   { path: "/releases", changefreq: "daily", priority: "0.7" },
   { path: "/recent", changefreq: "daily", priority: "0.6" },
   { path: "/about", changefreq: "monthly", priority: "0.5" },
@@ -110,6 +112,9 @@ await Promise.all([
   writeFile(path.join(publicDir, "sitemap.xml"), sitemap, "utf8"),
   writeFile(path.join(publicDir, "robots.txt"), robots, "utf8"),
   writeFile(path.join(publicDir, "llms.txt"), llms, "utf8"),
+  writeFile(path.join(publicDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, "utf8"),
 ]);
 
-console.log(`Generated robots.txt, sitemap.xml, and llms.txt for ${urls.length} URLs.`);
+console.log(
+  `Generated robots.txt, sitemap.xml, llms.txt, and the IndexNow key file for ${urls.length} URLs.`,
+);

@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { INDEXNOW_KEY } from "../../seo.config.mjs";
 import { usePageMeta } from "../hooks/useApps";
 
 describe("usePageMeta", () => {
@@ -49,13 +50,19 @@ describe("generated SEO files", () => {
     const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
     const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+    const indexNowKey = readFileSync(
+      resolve(process.cwd(), `public/${INDEXNOW_KEY}.txt`),
+      "utf8",
+    );
 
     expect(robots).toContain("Sitemap: https://freevault.pages.dev/sitemap.xml");
     expect(robots).toContain("Disallow: /admin");
     expect(sitemap).toContain("https://freevault.pages.dev/apps/bitchord");
     expect(sitemap).toContain("https://freevault.pages.dev/explore");
     expect(llms).toContain("FreeVault");
+    expect(indexNowKey).toBe(INDEXNOW_KEY);
     expect(html).toContain('"@type": "WebSite"');
     expect(html).toContain("FreeVault — free and open-source software, verified.");
+    expect(html).toContain("__SITE_URL__/");
   });
 });
