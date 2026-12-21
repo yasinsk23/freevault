@@ -1848,7 +1848,7 @@ async function runScheduledJob(env: Env, cron: string): Promise<void> {
       console.log(
         `Scheduled discovery ${result.jobId} finished: ${result.published} published, ${result.quarantined} quarantined`,
       );
-    } else if (cron === "0 3 * * 0") {
+    } else if (cron === "0 3 * * SUN") {
       const { run, created } = await startMaintenanceRun(env.DB, env, {
         triggeredBy: "weekly_cron",
       });

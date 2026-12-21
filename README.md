@@ -322,7 +322,7 @@ Worker cron triggers run in UTC when `SCHEDULER_ENABLED=true`:
 | Job | Cron | Schedule | Work |
 | --- | --- | --- | --- |
 | Daily discovery | `15 3 * * *` | 03:15 UTC | GitHub discovery, verification, quarantine/publish |
-| Weekly verification start | `0 3 * * 0` | Sundays 03:00 UTC | Snapshot all published apps into a verification/update run |
+| Weekly verification start | `0 3 * * SUN` | Sundays 03:00 UTC | Snapshot all published apps into a verification/update run |
 | Weekly verification tick | `2-59/5 * * * *` | Every 5 minutes | Advance the active run by one safe batch; start a catch-up run if none started in 7 days |
 
 Each weekly run refreshes releases for every published app, then audits repository health, license evidence, and official links. It runs in safe per-invocation batches and completes automatically without manual steps. Quarantined or rejected listings stay hidden until manual review; the run never restores them automatically.
