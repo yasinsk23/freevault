@@ -1544,18 +1544,27 @@ app.post("/api/admin/discover", async (c) => {
   const db = c.env.DB;
   const body = await optionalBodyObject(c);
   let queries: string[] | null = null;
-  let perQuery = 5;
+  let categories: string[] | null = null;
+  let perQuery = 2;
+  let page: number | undefined;
   if (body) {
     const parsedQueries = readStringArray(body, "queries", {
       nullable: true,
       maxItems: 12,
     });
+    const parsedCategories = readStringArray(body, "categories", {
+      nullable: true,
+      maxItems: 20,
+    });
     queries = parsedQueries ?? null;
-    perQuery = readInt(body, "per_query", { min: 1, max: 15 }) ?? 5;
+    categories = parsedCategories ?? null;
+    perQuery = readInt(body, "per_query", { min: 1, max: 15 }) ?? 2;
+    const parsedPage = readInt(body, "page", { min: 1, max: 50 });
+    page = parsedPage ?? undefined;
   }
   let result;
   try {
-    result = await runDiscovery(db, c.env, { queries, perQuery });
+    result = await runDiscovery(db, c.env, { queries, categories, perQuery, page });
   } catch (error) {
     if (error instanceof DiscoveryInputError) {
       throw new ApiError(422, error.message);
@@ -1571,10 +1580,14 @@ app.post("/api/admin/discover", async (c) => {
     job: job ? jobOut(job) : null,
     summary: {
       repositories_found: result.repositoriesFound,
+      new_repositories_checked: result.newRepositoriesChecked,
+      duplicates: result.duplicates,
       published: result.published,
       quarantined: result.quarantined,
       rejected: result.rejected,
+      truncated: result.truncated,
     },
+    queries: result.queries,
     warnings: result.warnings,
   });
 });

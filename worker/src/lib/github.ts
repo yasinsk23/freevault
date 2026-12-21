@@ -109,12 +109,14 @@ export class GitHubClient {
 
   async searchRepositories(
     query: string,
-    options: { perPage?: number; sort?: string } = {},
+    options: { perPage?: number; sort?: string; page?: number } = {},
   ): Promise<Record<string, unknown>[]> {
     const perPage = Math.max(1, Math.min(options.perPage ?? 10, 30));
+    const page = Math.max(1, Math.min(options.page ?? 1, 100));
     const payload = (await this.get("/search/repositories", {
       q: query,
       per_page: perPage,
+      page,
       sort: options.sort ?? "stars",
       order: "desc",
     })) as { items?: Record<string, unknown>[] } | null;

@@ -263,7 +263,7 @@ The same operations are available through protected endpoints:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `POST` | `/api/admin/discover` | Run GitHub discovery (optional `queries`, `per_query`) |
+| `POST` | `/api/admin/discover` | Run GitHub discovery (optional `categories`, `queries`, `per_query`, `page`) |
 | `POST` | `/api/admin/refresh-releases` | Refresh releases (optional `slugs`, `limit`) |
 | `POST` | `/api/admin/audit` | Run health and official-link checks |
 | `GET` | `/api/admin/jobs` | Recent discovery jobs |
@@ -321,9 +321,11 @@ Worker cron triggers run in UTC when `SCHEDULER_ENABLED=true`:
 
 | Job | Cron | Schedule | Work |
 | --- | --- | --- | --- |
-| Daily discovery | `15 3 * * *` | 03:15 UTC | GitHub discovery, verification, quarantine/publish |
+| Daily discovery | `15 3 * * *` | 03:15 UTC | Search all 9 website sections on GitHub, verify, and publish/quarantine new apps |
 | Weekly verification start | `0 3 * * SUN` | Sundays 03:00 UTC | Snapshot all published apps into a verification/update run |
 | Weekly verification tick | `2-59/5 * * * *` | Every 5 minutes | Advance the active run by one safe batch; start a catch-up run if none started in 7 days |
+
+Daily discovery maps a saved GitHub search to every website section (including Books & Reading), alternates between configured search variants, and rotates through result pages so it does not repeatedly read the same top-starred repositories. Each run checks at most 18 new repositories (2 results per section by default) and stops cleanly if the budget is reached; the next run resumes from the same page. Eligible apps are published into their matching section automatically after deterministic license, repository, and platform checks. Uncertain or ineligible projects are stored as quarantined or rejected and stay hidden from public listings.
 
 Each weekly run refreshes releases for every published app, then audits repository health, license evidence, and official links. It runs in safe per-invocation batches and completes automatically without manual steps. Quarantined or rejected listings stay hidden until manual review; the run never restores them automatically.
 
@@ -354,6 +356,8 @@ Available tools:
 | `advance_verification_run` | Process one safe batch immediately; the 5-minute cron normally does this automatically |
 | `refresh_release_batch` | Run one release refresh batch (max 40 apps) |
 | `audit_health_batch` | Run one health/link audit batch (max 20 with links, 40 without) |
+| `get_discovery_status` | Discovery coverage for every website section, saved query pages, and recent jobs |
+| `discover_apps` | Search GitHub now for one or all sections, verify results, and add eligible apps (safe batch, rotates pages) |
 
 Example MCP client configuration (the client must support sending an `Authorization` header):
 
@@ -371,7 +375,7 @@ Example MCP client configuration (the client must support sending an `Authorizat
 }
 ```
 
-The MCP endpoint is for inspection and on-demand control; the weekly cron runs verification and updating automatically even if no MCP client is connected.
+The MCP endpoint is for inspection and on-demand control; the daily discovery cron and weekly verification cron run automatically even if no MCP client is connected.
 
 ---
 

@@ -14,6 +14,11 @@ import { all, first, getApplication, hydrateApp } from "./lib/db";
 import { naiveIso } from "./lib/time";
 import { buildVerification } from "./lib/trust";
 import type { AuditLogRow } from "./lib/types";
+import {
+  CATEGORY_DISCOVERY_QUERIES,
+  DiscoveryInputError,
+  runDiscovery,
+} from "./services/discovery";
 import { auditHealth } from "./services/health-audit";
 import {
   advanceMaintenanceRun,
@@ -294,6 +299,122 @@ function createFreeVaultMcpServer(env: Env): McpServer {
         limit: limit ?? (checkLinks ? 20 : 40),
       });
       return jsonResult(result);
+    },
+  );
+
+  server.registerTool(
+    "get_discovery_status",
+    {
+      description:
+        "Show every website section covered by automatic app discovery, its configured official GitHub searches, the next result page for each search, published counts, and recent discovery jobs.",
+      inputSchema: z.object({
+        job_limit: z.number().int().min(1).max(20).optional(),
+      }),
+    },
+    async ({ job_limit }) => {
+      const maxJobs = job_limit ?? 5;
+      const [categories, jobs, states] = await Promise.all([
+        all<{ id: number; name: string; slug: string; published: number }>(
+          env.DB,
+          `SELECT c.id, c.name, c.slug,
+                  (SELECT COUNT(*) FROM applications a
+                   WHERE a.category_id = c.id AND a.verification_status = 'published') AS published
+           FROM categories c ORDER BY c.sort_order, c.name`,
+        ),
+        all<Record<string, unknown>>(
+          env.DB,
+          `SELECT id, query, status, started_at, finished_at, repositories_found,
+                  projects_published, projects_quarantined, projects_rejected, error_details
+           FROM discovery_jobs ORDER BY id DESC LIMIT ?`,
+          maxJobs,
+        ),
+        all<{
+          query: string;
+          category_slug: string;
+          next_page: number;
+          last_run_at: string | null;
+        }>(
+          env.DB,
+          `SELECT query, category_slug, next_page, last_run_at
+           FROM discovery_query_state ORDER BY category_slug, query`,
+        ),
+      ]);
+      const statesByCategory = new Map<string, Array<Record<string, unknown>>>();
+      for (const state of states) {
+        const key = state.category_slug || "";
+        const list = statesByCategory.get(key) ?? [];
+        list.push({
+          query: state.query,
+          next_page: Number(state.next_page || 1),
+          last_run_at: naiveIso(state.last_run_at),
+        });
+        statesByCategory.set(key, list);
+      }
+      return jsonResult({
+        daily_cron: "15 3 * * * (03:15 UTC)",
+        discovery_policy:
+          "Official GitHub searches with deterministic license/repository verification. Eligible apps are published into their matching website section; uncertain or ineligible projects are quarantined/rejected.",
+        categories: categories.map((category) => ({
+          ...category,
+          published: Number(category.published || 0),
+          configured_queries: [...(CATEGORY_DISCOVERY_QUERIES[category.slug] ?? [])],
+          query_states: statesByCategory.get(category.slug) ?? [],
+        })),
+        latest_jobs: jobs.map((job) => ({
+          ...job,
+          started_at: naiveIso(job.started_at as string | null),
+          finished_at: naiveIso(job.finished_at as string | null),
+        })),
+      });
+    },
+  );
+
+  server.registerTool(
+    "discover_apps",
+    {
+      description:
+        "Check GitHub for new free and open-source apps, run FreeVault's deterministic license/repository/platform verification, and add eligible apps to their matching website section. Duplicate repositories are skipped and result pages rotate automatically. Uncertain or ineligible projects are stored as quarantined/rejected, never published. Target all sections or specific category slugs, or pass explicit GitHub search queries. Runs automatically every day at 03:15 UTC; this tool runs a safe batch now.",
+      inputSchema: z.object({
+        categories: z
+          .array(z.string().min(1).max(80))
+          .max(20)
+          .optional()
+          .describe(
+            "Website category slugs to search, for example books-reading or ai-machine-learning. Omit to cover every section.",
+          ),
+        queries: z
+          .array(z.string().min(1).max(240))
+          .max(12)
+          .optional()
+          .describe(
+            "Optional explicit GitHub repository search queries. Mutually exclusive with categories.",
+          ),
+        per_query: z.number().int().min(1).max(5).optional(),
+        start_page: z
+          .number()
+          .int()
+          .min(1)
+          .max(50)
+          .optional()
+          .describe("Optional GitHub result page to inspect instead of the saved rotation page."),
+      }),
+    },
+    async ({ categories, queries, per_query, start_page }) => {
+      if ((categories?.length ?? 0) > 0 && (queries?.length ?? 0) > 0) {
+        return errorResult("Provide either 'categories' or 'queries', not both.");
+      }
+      try {
+        const result = await runDiscovery(env.DB, env, {
+          categories: categories ?? null,
+          queries: queries ?? null,
+          perQuery: per_query ?? 2,
+          page: start_page,
+        });
+        return jsonResult(result);
+      } catch (error) {
+        if (error instanceof DiscoveryInputError) return errorResult(error.message);
+        throw error;
+      }
     },
   );
 

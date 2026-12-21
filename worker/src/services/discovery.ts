@@ -9,16 +9,52 @@ import type { ApplicationRow, CategoryRow, LicenseRow, PlatformRow, TagRow } fro
 import { canonicalizeRepositoryUrl, slugify, truncate } from "../lib/utils";
 import { evaluateRepository, LICENSE_CATALOG, type LicenseDecision } from "../lib/verification";
 
-export const DEFAULT_QUERIES: Array<{ query: string; category: string }> = [
-  { query: "topic:artificial-intelligence archived:false fork:false stars:>250", category: "ai-machine-learning" },
-  { query: "topic:photo-editor archived:false fork:false stars:>200", category: "photo-design" },
-  { query: "topic:video-editor archived:false fork:false stars:>200", category: "video-audio" },
-  { query: "topic:productivity archived:false fork:false stars:>300", category: "productivity" },
-  { query: "topic:developer-tools archived:false fork:false stars:>500", category: "development" },
-  { query: "topic:privacy archived:false fork:false stars:>300", category: "privacy-security" },
-  { query: "topic:education archived:false fork:false stars:>100", category: "education" },
-  { query: "topic:utilities archived:false fork:false stars:>300", category: "utilities" },
-];
+export const DISCOVERY_MAX_SEARCH_PAGE = 50;
+export const DISCOVERY_MAX_NEW_REPOSITORIES = 18;
+
+/** GitHub search queries mapped to every section provided by the website. */
+export const CATEGORY_DISCOVERY_QUERIES: Record<string, readonly string[]> = {
+  "ai-machine-learning": [
+    "topic:artificial-intelligence archived:false fork:false stars:>250",
+    "topic:machine-learning archived:false fork:false stars:>200",
+  ],
+  "photo-design": [
+    "topic:photo-editor archived:false fork:false stars:>200",
+    "topic:image-editor archived:false fork:false stars:>100",
+  ],
+  "video-audio": [
+    "topic:video-editor archived:false fork:false stars:>200",
+    "topic:audio-editor archived:false fork:false stars:>100",
+  ],
+  productivity: [
+    "topic:productivity archived:false fork:false stars:>300",
+    "topic:note-taking archived:false fork:false stars:>200",
+  ],
+  development: [
+    "topic:developer-tools archived:false fork:false stars:>500",
+    "topic:code-editor archived:false fork:false stars:>200",
+  ],
+  "privacy-security": [
+    "topic:privacy archived:false fork:false stars:>300",
+    "topic:password-manager archived:false fork:false stars:>200",
+  ],
+  education: [
+    "topic:education archived:false fork:false stars:>100",
+    "topic:language-learning archived:false fork:false stars:>100",
+  ],
+  utilities: [
+    "topic:utilities archived:false fork:false stars:>300",
+    "topic:file-manager archived:false fork:false stars:>100",
+  ],
+  "books-reading": [
+    "topic:ebook archived:false fork:false stars:>50",
+    "topic:ebook-reader archived:false fork:false stars:>50",
+  ],
+};
+
+export const DEFAULT_QUERIES: Array<{ query: string; category: string }> = Object.entries(
+  CATEGORY_DISCOVERY_QUERIES,
+).map(([category, queries]) => ({ query: queries[0], category }));
 
 export const PLATFORM_MARKERS: Record<string, readonly string[]> = {
   Windows: ["windows", "win32", "win64"],
@@ -38,6 +74,19 @@ export const CATEGORY_MARKERS: Record<string, readonly string[]> = {
   "privacy-security": ["privacy", "security", "password", "encryption", "vpn", "messenger", "secure"],
   education: ["education", "learning", "study", "flashcard", "school", "language", "science"],
   utilities: ["utility", "file", "sync", "archive", "download", "usb", "system", "tool"],
+  "books-reading": [
+    "book",
+    "books",
+    "ebook",
+    "ebooks",
+    "epub",
+    "reader",
+    "reading",
+    "comic",
+    "comics",
+    "audiobook",
+    "audiobooks",
+  ],
 };
 
 export interface QuerySpec {
@@ -45,14 +94,29 @@ export interface QuerySpec {
   categoryHint: string | null;
 }
 
+export interface DiscoveryQueryReport {
+  category: string | null;
+  query: string;
+  page: number;
+  repositoriesFound: number;
+  duplicates: number;
+  published: number;
+  quarantined: number;
+  rejected: number;
+}
+
 export interface DiscoveryResult {
   jobId: number;
   status: string;
   repositoriesFound: number;
+  newRepositoriesChecked: number;
+  duplicates: number;
   published: number;
   quarantined: number;
   rejected: number;
+  truncated: boolean;
   warnings: string[];
+  queries: DiscoveryQueryReport[];
 }
 
 export class DiscoveryInputError extends Error {}
@@ -61,15 +125,114 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const QUERY_CATEGORY_HINTS = new Map<string, string>(
+  Object.entries(CATEGORY_DISCOVERY_QUERIES).flatMap(([category, queries]) =>
+    queries.map((query) => [query, category] as const),
+  ),
+);
+
 export function buildQuerySpecs(queries: string[] | null | undefined): QuerySpec[] {
   if (!queries || queries.length === 0) {
     return DEFAULT_QUERIES.map((item) => ({ query: item.query, categoryHint: item.category }));
   }
-  const defaults = new Map(DEFAULT_QUERIES.map((item) => [item.query, item.category]));
-  return queries
-    .map((query) => query.trim())
-    .filter(Boolean)
-    .map((query) => ({ query, categoryHint: defaults.get(query) ?? null }));
+  const seen = new Set<string>();
+  const specs: QuerySpec[] = [];
+  for (const raw of queries) {
+    const query = raw.trim();
+    if (!query || seen.has(query)) continue;
+    seen.add(query);
+    specs.push({ query, categoryHint: QUERY_CATEGORY_HINTS.get(query) ?? null });
+  }
+  return specs;
+}
+
+export async function resolveQuerySpecs(
+  db: D1Database,
+  options: {
+    categories?: string[] | null;
+    queries?: string[] | null;
+    rotation?: number;
+  } = {},
+): Promise<QuerySpec[]> {
+  const explicitQueries = (options.queries ?? []).map((query) => query.trim()).filter(Boolean);
+  const requestedCategories = [
+    ...new Set((options.categories ?? []).map((category) => category.trim()).filter(Boolean)),
+  ];
+  if (explicitQueries.length && requestedCategories.length) {
+    throw new DiscoveryInputError("Provide either 'queries' or 'categories', not both.");
+  }
+  if (explicitQueries.length) {
+    return buildQuerySpecs(explicitQueries);
+  }
+
+  const categories = await all<CategoryRow>(
+    db,
+    "SELECT * FROM categories ORDER BY sort_order, name",
+  );
+  if (!categories.length) {
+    return DEFAULT_QUERIES.map((item) => ({ query: item.query, categoryHint: item.category }));
+  }
+  const bySlug = new Map(categories.map((category) => [category.slug, category]));
+  if (requestedCategories.length) {
+    const unknown = requestedCategories.filter((slug) => !bySlug.has(slug));
+    if (unknown.length) {
+      throw new DiscoveryInputError(
+        `Unknown category slug(s): ${unknown.join(", ")}. Available: ${categories
+          .map((category) => category.slug)
+          .join(", ")}.`,
+      );
+    }
+  }
+  const targets = requestedCategories.length
+    ? requestedCategories.map((slug) => bySlug.get(slug)!)
+    : categories;
+  const rotation = options.rotation ?? Math.floor(Date.now() / 86_400_000);
+  return targets.map((category) => {
+    const configured = CATEGORY_DISCOVERY_QUERIES[category.slug];
+    const variants = configured?.length
+      ? configured
+      : [
+          `topic:${category.slug} archived:false fork:false stars:>50`,
+          `${category.name} in:name,description,topics archived:false fork:false stars:>50`,
+        ];
+    const index = ((rotation % variants.length) + variants.length) % variants.length;
+    return { query: variants[index], categoryHint: category.slug };
+  });
+}
+
+async function nextPageForQuery(db: D1Database, query: string): Promise<number> {
+  const state = await first<{ next_page: number }>(
+    db,
+    "SELECT next_page FROM discovery_query_state WHERE query = ?",
+    query,
+  );
+  const page = Math.trunc(Number(state?.next_page) || 1);
+  if (page < 1 || page > DISCOVERY_MAX_SEARCH_PAGE) return 1;
+  return page;
+}
+
+async function saveQueryPage(
+  db: D1Database,
+  query: string,
+  categorySlug: string | null,
+  nextPage: number,
+  nowText: string,
+): Promise<void> {
+  await run(
+    db,
+    `INSERT INTO discovery_query_state (query, category_slug, next_page, last_run_at, updated_at)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(query) DO UPDATE SET
+       category_slug = excluded.category_slug,
+       next_page = excluded.next_page,
+       last_run_at = excluded.last_run_at,
+       updated_at = excluded.updated_at`,
+    query,
+    categorySlug || "",
+    nextPage,
+    nowText,
+    nowText,
+  );
 }
 
 export function classifyCategory(
@@ -467,7 +630,11 @@ export async function createApplicationFromRepo(
 
 export interface RunDiscoveryOptions {
   queries?: string[] | null;
+  categories?: string[] | null;
   perQuery?: number;
+  page?: number;
+  rotation?: number;
+  maxNewRepositories?: number;
   client?: GitHubClient;
   maxPerQuery?: number;
   batchSize?: number;
@@ -478,9 +645,21 @@ export async function runDiscovery(
   env: Env,
   options: RunDiscoveryOptions = {},
 ): Promise<DiscoveryResult> {
-  const specs = buildQuerySpecs(options.queries);
+  const specs = await resolveQuerySpecs(db, {
+    categories: options.categories ?? null,
+    queries: options.queries ?? null,
+    rotation: options.rotation,
+  });
   if (!specs.length) throw new DiscoveryInputError("At least one discovery query is required.");
-  const perQuery = Math.max(1, Math.min(options.perQuery ?? 5, 15));
+  const perQuery = Math.max(1, Math.min(options.perQuery ?? 2, 15));
+  const maxNew = Math.max(
+    1,
+    Math.min(options.maxNewRepositories ?? DISCOVERY_MAX_NEW_REPOSITORIES, 40),
+  );
+  const explicitPage =
+    options.page !== undefined
+      ? Math.max(1, Math.min(Math.trunc(options.page), DISCOVERY_MAX_SEARCH_PAGE))
+      : null;
   const now = new Date();
   const jobId = await insertId(
     db,
@@ -492,19 +671,38 @@ export async function runDiscovery(
   );
 
   const warnings: string[] = [];
+  const reports: DiscoveryQueryReport[] = [];
   let publishedCount = 0;
   let quarantinedCount = 0;
   let rejectedCount = 0;
   let foundCount = 0;
+  let duplicateCount = 0;
+  let newCheckedCount = 0;
   let rateLimited = false;
+  let truncated = false;
 
   const gh = options.client ?? GitHubClient.fromEnv(env);
 
   async function process(client: GitHubClient): Promise<void> {
     for (const spec of specs) {
+      if (rateLimited || truncated) break;
+      const page = explicitPage ?? (await nextPageForQuery(db, spec.query));
+      const report: DiscoveryQueryReport = {
+        category: spec.categoryHint,
+        query: spec.query,
+        page,
+        repositoriesFound: 0,
+        duplicates: 0,
+        published: 0,
+        quarantined: 0,
+        rejected: 0,
+      };
       let repositories: Record<string, unknown>[];
       try {
-        repositories = await client.searchRepositories(spec.query, { perPage: perQuery });
+        repositories = await client.searchRepositories(spec.query, {
+          perPage: perQuery,
+          page,
+        });
       } catch (error) {
         if (error instanceof GitHubRateLimitError) {
           warnings.push(error.message);
@@ -513,11 +711,15 @@ export async function runDiscovery(
         }
         if (error instanceof GitHubError) {
           warnings.push(`Search failed for '${spec.query}': ${error.message}`);
+          reports.push(report);
           continue;
         }
         throw error;
       }
+
       foundCount += repositories.length;
+      report.repositoriesFound = repositories.length;
+      let completedPage = true;
       for (const rawRepo of repositories) {
         const repoData = asRecord(rawRepo);
         const fullName = String(repoData.full_name || "");
@@ -534,6 +736,8 @@ export async function runDiscovery(
           canonicalUrl,
         );
         if (existing) {
+          duplicateCount += 1;
+          report.duplicates += 1;
           await run(
             db,
             `INSERT INTO audit_logs (application_id, job_id, check_type, result, details, checked_at)
@@ -547,6 +751,12 @@ export async function runDiscovery(
           );
           continue;
         }
+        if (newCheckedCount >= maxNew) {
+          truncated = true;
+          completedPage = false;
+          break;
+        }
+        newCheckedCount += 1;
 
         const [owner, repoName] = cleanOwnerRepo(fullName);
         let release: Record<string, unknown> | null = null;
@@ -603,17 +813,35 @@ export async function runDiscovery(
             release,
             now: new Date(),
           });
-          if (eligibility.status === "published") publishedCount += 1;
-          else if (eligibility.status === "quarantined") quarantinedCount += 1;
-          else rejectedCount += 1;
+          if (eligibility.status === "published") {
+            publishedCount += 1;
+            report.published += 1;
+          } else if (eligibility.status === "quarantined") {
+            quarantinedCount += 1;
+            report.quarantined += 1;
+          } else {
+            rejectedCount += 1;
+            report.rejected += 1;
+          }
           void app;
         } catch (error) {
           const detail = error instanceof Error ? error.message : String(error);
           warnings.push(`Could not store ${fullName}: ${detail}`);
           continue;
         }
+
+        if (rateLimited) {
+          completedPage = false;
+          break;
+        }
       }
-      if (rateLimited) break;
+
+      if (completedPage) {
+        const nextPage =
+          repositories.length >= perQuery && page < DISCOVERY_MAX_SEARCH_PAGE ? page + 1 : 1;
+        await saveQueryPage(db, spec.query, spec.categoryHint, nextPage, nowSql());
+      }
+      reports.push(report);
     }
   }
 
@@ -645,9 +873,13 @@ export async function runDiscovery(
     jobId,
     status,
     repositoriesFound: foundCount,
+    newRepositoriesChecked: newCheckedCount,
+    duplicates: duplicateCount,
     published: publishedCount,
     quarantined: quarantinedCount,
     rejected: rejectedCount,
+    truncated,
     warnings,
+    queries: reports,
   };
 }

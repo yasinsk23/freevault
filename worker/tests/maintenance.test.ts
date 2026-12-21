@@ -170,5 +170,67 @@ describe("MCP endpoint", () => {
     expect(names).toContain("advance_verification_run");
     expect(names).toContain("refresh_release_batch");
     expect(names).toContain("audit_health_batch");
+    expect(names).toContain("get_discovery_status");
+    expect(names).toContain("discover_apps");
+  });
+
+  it("reports discovery coverage for every website section", async () => {
+    await mcpRequest({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "test", version: "1.0.0" },
+      },
+    });
+    const response = await mcpRequest({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: { name: "get_discovery_status", arguments: {} },
+    });
+    expect(response.status).toBe(200);
+    const payload = await mcpJson<{
+      result?: { content?: Array<{ text?: string }> };
+    }>(response);
+    const data = JSON.parse(payload.result?.content?.[0]?.text ?? "{}") as {
+      categories?: Array<{ slug: string; configured_queries: string[] }>;
+    };
+    const slugs = (data.categories ?? []).map((category) => category.slug);
+    expect(slugs).toContain("books-reading");
+    expect(slugs).toHaveLength(9);
+    expect(
+      (data.categories ?? []).every((category) => category.configured_queries.length > 0),
+    ).toBe(true);
+  });
+
+  it("rejects unknown discovery categories without calling GitHub", async () => {
+    await mcpRequest({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "test", version: "1.0.0" },
+      },
+    });
+    const response = await mcpRequest({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: {
+        name: "discover_apps",
+        arguments: { categories: ["section-that-does-not-exist"] },
+      },
+    });
+    expect(response.status).toBe(200);
+    const payload = await mcpJson<{
+      result?: { isError?: boolean; content?: Array<{ text?: string }> };
+    }>(response);
+    expect(payload.result?.isError).toBe(true);
+    expect(payload.result?.content?.[0]?.text).toContain("Unknown category slug");
   });
 });
