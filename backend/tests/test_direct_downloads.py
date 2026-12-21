@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from app import direct_downloads
 
@@ -124,6 +125,28 @@ def test_catalog_covers_the_whole_seeded_catalog():
     assert len(slugs) == 315
     assert slugs <= set(catalog)
     assert all(catalog.values())
+
+
+def test_curated_android_downloads_match_catalog():
+    root = Path(__file__).resolve().parents[2]
+    curated = json.loads(
+        (root / "scripts" / "curated_android_downloads.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    direct_downloads._catalog.cache_clear()
+    try:
+        catalog = direct_downloads._catalog()
+    finally:
+        direct_downloads._catalog.cache_clear()
+
+    for slug, items in curated.items():
+        android = [
+            item for item in catalog[slug] if item["platform"] == "android"
+        ]
+        assert len(android) == len(items)
+        for actual, expected in zip(android, items):
+            assert {key: actual.get(key) for key in expected} == expected
 
 
 def test_application_detail_includes_direct_publisher_links(client, monkeypatch):

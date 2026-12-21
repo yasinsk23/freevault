@@ -79,15 +79,32 @@ PLATFORM_TOKENS = {
     "android": (),
 }
 OUT = ROOT / "backend" / "app" / "direct_downloads.json"
+CURATED_ANDROID_FILE = Path(__file__).with_name("curated_android_downloads.json")
 
 # Projects whose catalog repository is not the one that publishes installers.
 EXTRA_REPOS: dict[str, tuple[str, ...]] = {
+    "anki": ("ankidroid/Anki-Android",),
+    "bitwarden": ("bitwarden/android",),
+    "cryptomator": ("cryptomator/android",),
     "draw-io": ("jgraph/drawio-desktop",),
+    "home-assistant": ("home-assistant/android",),
+    "jellyfin": ("jellyfin/jellyfin-android",),
     "jitsi-meet": ("jitsi/jitsi-meet-electron",),
+    "joplin": ("laurent22/joplin-android",),
     "mattermost": ("mattermost/desktop",),
-    "rocket-chat": ("RocketChat/Rocket.Chat.Electron",),
+    "nextcloud": ("nextcloud/android",),
+    "rocket-chat": ("RocketChat/Rocket.Chat.Electron", "RocketChat/Rocket.Chat.ReactNative"),
+    "t8rin-imagetoolbox": ("T8RIN/ImageToolbox",),
+    "thunderbird": ("thunderbird/thunderbird-android",),
     "zulip": ("zulip/zulip-desktop",),
 }
+
+# Curated Android builds that carry multiple architectures or variants (such as
+# Android TV, Libre, or FOSS). These override the single best APK chosen by
+# release_entries so a regeneration keeps every official Android build.
+CURATED_ANDROID: dict[str, list[dict]] = json.loads(
+    CURATED_ANDROID_FILE.read_text(encoding="utf-8")
+)
 
 # Official download endpoints that always serve the current stable build.
 STABLE_ENDPOINTS: dict[str, dict[str, str]] = {
@@ -954,8 +971,14 @@ async def main() -> None:
                 if not entries and app.slug in source_fallbacks:
                     entries[SOURCE_PLATFORM] = source_fallbacks[app.slug]
 
-                if entries:
-                    data[app.slug] = list(entries.values())
+                items = list(entries.values())
+                curated_android = CURATED_ANDROID.get(app.slug)
+                if curated_android:
+                    items = [
+                        item for item in items if item.get("platform") != "android"
+                    ] + [dict(item) for item in curated_android]
+                if items:
+                    data[app.slug] = items
 
                 if index % 25 == 0:
                     print(
