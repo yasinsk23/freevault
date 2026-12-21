@@ -214,6 +214,105 @@ describe("InstallerPicker", () => {
     expect(within(source).getByText(/official source archive pdf\.js-v6\.5\.438\.zip/i)).toBeInTheDocument();
   });
 
+  it("shows verified and official direct downloads for the same platform", () => {
+    useWindowsNavigator();
+    const directDownloads = [
+      {
+        platform: "android",
+        architecture: "arm64",
+        version: "v1.11.1",
+        file_name: "BitChord-v1.11.1_arm64-v8a.apk",
+        size_bytes: 50569645,
+        sha256: "d".repeat(64),
+        url: "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_arm64-v8a.apk",
+        release_url: "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1",
+      },
+    ];
+
+    render(
+      <InstallerPicker app={APP} installers={[INSTALLERS[1]]} directDownloads={directDownloads} />,
+    );
+
+    const verified = screen.getByRole("region", { name: "Android download" });
+    const direct = screen.getByRole("region", { name: "Android direct download" });
+    expect(within(verified).getByRole("link", { name: /download v4.16/i })).toHaveAttribute(
+      "href",
+      "/api/installers/2/download",
+    );
+    expect(within(direct).getByRole("link", { name: /download v1.11.1/i })).toHaveAttribute(
+      "href",
+      directDownloads[0].url,
+    );
+  });
+
+  it("lets visitors choose between official direct builds and variants", async () => {
+    vi.stubGlobal("navigator", {
+      ...window.navigator,
+      userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 arm64",
+      platform: "Linux armv8l",
+    });
+    const user = userEvent.setup();
+    const directDownloads = [
+      {
+        platform: "android",
+        architecture: "universal",
+        version: "v1.11.1",
+        file_name: "BitChord-v1.11.1.apk",
+        size_bytes: 91358692,
+        sha256: "e".repeat(64),
+        url: "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1.apk",
+        release_url: "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1",
+      },
+      {
+        platform: "android",
+        architecture: "arm64",
+        version: "v1.11.1",
+        file_name: "BitChord-v1.11.1_arm64-v8a.apk",
+        size_bytes: 50569645,
+        sha256: "f".repeat(64),
+        url: "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_arm64-v8a.apk",
+        release_url: "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1",
+      },
+      {
+        platform: "android",
+        architecture: "arm64",
+        variant: "Android TV",
+        version: "v1.11.1",
+        file_name: "BitChordTV-v1.11.1_arm64-v8a.apk",
+        size_bytes: 39936307,
+        sha256: "0".repeat(64),
+        url: "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_arm64-v8a.apk",
+        release_url: "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1",
+      },
+    ];
+
+    render(
+      <InstallerPicker
+        app={{ ...APP, name: "BitChord" }}
+        installers={[]}
+        directDownloads={directDownloads}
+      />,
+    );
+
+    const android = screen.getByRole("region", { name: "Android direct download" });
+    expect(within(android).getByRole("link", { name: /download v1.11.1/i })).toHaveAttribute(
+      "href",
+      directDownloads[1].url,
+    );
+    expect(within(android).getByText("Android · ARM64")).toBeInTheDocument();
+
+    await user.selectOptions(
+      within(android).getByLabelText("Android direct build"),
+      "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_arm64-v8a.apk|Android TV|arm64",
+    );
+
+    expect(within(android).getByRole("link", { name: /download v1.11.1/i })).toHaveAttribute(
+      "href",
+      directDownloads[2].url,
+    );
+    expect(within(android).getByText("Android (Android TV) · ARM64")).toBeInTheDocument();
+  });
+
   it("credits the build source when it is not the publisher", () => {
     const directDownloads = [
       {

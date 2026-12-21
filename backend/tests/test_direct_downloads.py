@@ -81,6 +81,35 @@ def test_catalog_loader_validates_urls_and_extensions(tmp_path, monkeypatch):
     assert catalog["rufus"][2]["platform"] == "source"
 
 
+def test_catalog_loader_preserves_optional_variant(tmp_path, monkeypatch):
+    catalog_file = tmp_path / "direct_downloads.json"
+    catalog_file.write_text(
+        json.dumps(
+            {
+                "bitchord": [
+                    {
+                        "platform": "android",
+                        "architecture": "arm64",
+                        "variant": "Android TV",
+                        "version": "v1.11.1",
+                        "file_name": "BitChordTV-v1.11.1_arm64-v8a.apk",
+                        "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_arm64-v8a.apk",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(direct_downloads, "CATALOG_FILE", catalog_file)
+    direct_downloads._catalog.cache_clear()
+    try:
+        catalog = direct_downloads._catalog()
+    finally:
+        direct_downloads._catalog.cache_clear()
+
+    assert catalog["bitchord"][0]["variant"] == "Android TV"
+
+
 def test_catalog_covers_the_whole_seeded_catalog():
     from app.seed_data import APPS
     from app.seed_extra import EXTRA_APPS

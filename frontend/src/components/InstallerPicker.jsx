@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Cpu,
@@ -69,12 +69,27 @@ function normalizedVersion(value) {
 
 function preferredBuild(builds) {
   const architecture = detectArchitecture();
+  const primary = builds.filter((item) => !item.variant);
+  const pool = primary.length ? primary : builds;
   return (
-    builds.find((item) => item.architecture === architecture) ||
+    (architecture && pool.find((item) => item.architecture === architecture)) ||
+    (architecture && builds.find((item) => item.architecture === architecture)) ||
+    pool.find((item) => item.architecture === "universal") ||
     builds.find((item) => item.architecture === "universal") ||
+    pool.find((item) => item.architecture === "x64") ||
     builds.find((item) => item.architecture === "x64") ||
     builds[0]
   );
+}
+
+function directBuildKey(build) {
+  return `${build.url}|${build.variant || ""}|${build.architecture}`;
+}
+
+function directBuildLabel(build) {
+  const architecture = ARCH_LABELS[build.architecture] || build.architecture || "Any";
+  const variant = build.variant ? `${build.variant} · ` : "";
+  return `${variant}${architecture} · ${build.version || "latest"}`;
 }
 
 function platformRank(value) {
@@ -185,8 +200,11 @@ function InstallerSection({ app, platform, installers }) {
   );
 }
 
-function DirectDownloadSection({ app, platform, download }) {
+function DirectDownloadSection({ app, platform, downloads }) {
   const platformLabel = PLATFORM_LABELS[platform] || platform;
+  const initial = useMemo(() => preferredBuild(downloads), [downloads]);
+  const [buildKey, setBuildKey] = useState(initial ? directBuildKey(initial) : null);
+  const download = downloads.find((item) => directBuildKey(item) === buildKey) || downloads[0];
   const isSource = download.artifact === "source" || platform === "source";
   const downloadUrl = safeExternalUrl(download.url);
   const architectureLabel =
@@ -211,6 +229,23 @@ function DirectDownloadSection({ app, platform, download }) {
             : "Official direct download"}
       </span>
 
+      {downloads.length > 1 && (
+        <label className="installer-build-select">
+          <span>{platformLabel} direct build</span>
+          <select
+            aria-label={`${platformLabel} direct build`}
+            value={directBuildKey(download)}
+            onChange={(event) => setBuildKey(event.target.value)}
+          >
+            {downloads.map((item) => (
+              <option key={directBuildKey(item)} value={directBuildKey(item)}>
+                {directBuildLabel(item)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
       <a
         className="button button--primary installer-download"
         href={downloadUrl || "#"}
@@ -232,7 +267,9 @@ function DirectDownloadSection({ app, platform, download }) {
             <Cpu size={13} aria-hidden="true" /> {isSource ? "Type" : "Platform"}
           </dt>
           <dd>
-            {isSource ? "Source archive" : `${platformLabel} · ${architectureLabel}`}
+            {isSource
+              ? "Source archive"
+              : `${platformLabel}${download.variant ? ` (${download.variant})` : ""} · ${architectureLabel}`}
           </dd>
         </div>
         <div>
@@ -324,24 +361,16 @@ export default function InstallerPicker({ app, installers = [], directDownloads 
       </div>
       {orderedPlatforms.map((platform) => {
         const builds = installers.filter((item) => item.platform === platform);
-        if (builds.length) {
-          return (
-            <InstallerSection
-              key={platform}
-              app={app}
-              platform={platform}
-              installers={builds}
-            />
-          );
-        }
-        const direct = preferredBuild(directByPlatform.get(platform) || []);
+        const directs = directByPlatform.get(platform) || [];
         return (
-          <DirectDownloadSection
-            key={platform}
-            app={app}
-            platform={platform}
-            download={direct}
-          />
+          <Fragment key={platform}>
+            {builds.length > 0 && (
+              <InstallerSection app={app} platform={platform} installers={builds} />
+            )}
+            {directs.length > 0 && (
+              <DirectDownloadSection app={app} platform={platform} downloads={directs} />
+            )}
+          </Fragment>
         );
       })}
     </div>

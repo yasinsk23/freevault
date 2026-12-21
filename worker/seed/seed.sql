@@ -1870,7 +1870,7 @@ INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description",
 
 This listing was generated from public GitHub metadata and the project''s official repository. FreeVault links only to official sources and never hosts downloads or runs binaries.', 'https://github.com/esphome/esphome', 'esphome', 'esphome', 'https://esphome.io/', 'https://github.com/esphome/esphome/releases/tag/2026.11.3', 'https://github.com/esphome/esphome', 8, 6, '2026.11.3', '2026-12-10 00:00:00.000000', '2026-12-13 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Command-line tool"]', '["Focus: esp32", "Focus: esp8266", "Focus: hacktoberfest", "Focus: home assistant"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations."]', 'Download the latest official release from the project''s GitHub releases page or official website, then follow the project''s setup instructions for your platform.', 12274, 0, 0, 0, 0, 1, 'github', '2026-12-11 20:49:41.389933', '2026-12-15 11:08:44.695564', '2026-12-12 18:49:41.389933', '2026-12-10 04:49:41.389933', '2026-12-13 04:49:41.912516', '2026-12-15 11:08:44.697549');
 
--- application_platforms: 930 rows
+-- application_platforms: 939 rows
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (1, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (2, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (2, 2, NULL);
@@ -2801,6 +2801,15 @@ INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", 
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 2, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 3, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (3, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (7, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (16, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (43, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (51, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (138, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (149, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (307, 4, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (314, 4, NULL);
 
 -- application_tags: 1547 rows
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (1, 15);

@@ -136,6 +136,34 @@ describe("system, catalog, and trust surfaces", () => {
     expect(search.data.results.length).toBeLessThanOrEqual(5);
   });
 
+  it("exposes all official BitChord Android builds and newly added Android apps", async () => {
+    const { response, data } = await jsonApi<Record<string, any>>("/api/apps/bitchord");
+    expect(response.status).toBe(200);
+    expect(data.platforms).toContain("Android");
+    const android = data.direct_downloads.filter(
+      (item: Record<string, any>) => item.platform === "android",
+    );
+    expect(android).toHaveLength(8);
+    expect(android.filter((item: Record<string, any>) => item.variant === "Android TV")).toHaveLength(4);
+    expect(
+      android.some(
+        (item: Record<string, any>) => item.architecture === "universal" && !item.variant,
+      ),
+    ).toBe(true);
+    expect(android.some((item: Record<string, any>) => item.architecture === "armv7")).toBe(true);
+    expect(android.some((item: Record<string, any>) => item.architecture === "x64")).toBe(true);
+
+    const jellyfin = await jsonApi<Record<string, any>>("/api/apps/jellyfin");
+    expect(jellyfin.response.status).toBe(200);
+    expect(jellyfin.data.platforms).toContain("Android");
+    expect(jellyfin.data.direct_downloads).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ platform: "android", variant: "Libre" }),
+        expect.objectContaining({ platform: "android", variant: "Proprietary" }),
+      ]),
+    );
+  });
+
   it("returns app detail with trust labels and source links", async () => {
     const { response, data } = await jsonApi<Record<string, any>>("/api/apps/gimp");
     expect(response.status).toBe(200);

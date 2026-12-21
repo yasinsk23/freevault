@@ -17,6 +17,7 @@ const PLATFORM_ORDER = ["windows", "android", "macos", "linux"];
 export interface DirectDownloadOut {
   platform: string;
   architecture: string;
+  variant?: string | null;
   version: string;
   file_name: string;
   size_bytes: number | null;
@@ -51,6 +52,7 @@ function buildCatalog(): Record<string, DirectDownloadOut[]> {
       valid.push({
         platform,
         architecture: String(record.architecture || "universal"),
+        ...(record.variant ? { variant: String(record.variant) } : {}),
         version: String(record.version || ""),
         file_name: String(record.file_name || url.split("/").pop() || ""),
         size_bytes:

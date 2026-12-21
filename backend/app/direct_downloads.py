@@ -68,20 +68,21 @@ def _catalog() -> dict[str, list[dict]]:
                 urlparse(url).path.lower().endswith(suffix) for suffix in extensions
             ):
                 continue
-            valid.append(
-                {
-                    "platform": platform,
-                    "architecture": item.get("architecture") or "universal",
-                    "version": str(item.get("version") or ""),
-                    "file_name": item.get("file_name") or url.rsplit("/", 1)[-1],
-                    "size_bytes": item.get("size_bytes"),
-                    "sha256": item.get("sha256"),
-                    "url": url,
-                    "release_url": item.get("release_url"),
-                    "source": item.get("source"),
-                    "artifact": item.get("artifact"),
-                }
-            )
+            entry = {
+                "platform": platform,
+                "architecture": item.get("architecture") or "universal",
+                "version": str(item.get("version") or ""),
+                "file_name": item.get("file_name") or url.rsplit("/", 1)[-1],
+                "size_bytes": item.get("size_bytes"),
+                "sha256": item.get("sha256"),
+                "url": url,
+                "release_url": item.get("release_url"),
+                "source": item.get("source"),
+                "artifact": item.get("artifact"),
+            }
+            if item.get("variant"):
+                entry["variant"] = str(item["variant"])
+            valid.append(entry)
         if valid:
             valid.sort(
                 key=lambda entry: (
