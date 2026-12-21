@@ -168,8 +168,8 @@ export default function Home() {
               Pay less. <span>Use open source.</span>
             </h1>
             <p className="hero-lede">
-              A curated vault of genuinely free software—verified, explained in plain
-              English, and linked straight to the official source.
+              FreeVault is a curated vault of genuinely free software—verified, explained in
+              plain English, and linked straight to the official source.
             </p>
 
             <SearchBar
