@@ -36,9 +36,20 @@ function buildParams(searchParams) {
   };
 }
 
+function publisherLink(app) {
+  const website = safeExternalUrl(app.website_url);
+  if (website) return { url: website, label: "Official site" };
+  const download = safeExternalUrl(app.download_url);
+  if (download) return { url: download, label: "Official download" };
+  const repository = safeExternalUrl(app.repository_url);
+  if (repository) return { url: repository, label: "Official repository" };
+  return null;
+}
+
 function ReleaseRow({ item }) {
   const app = item.application;
   const releaseUrl = safeExternalUrl(item.release_url);
+  const publisher = publisherLink(app);
   return (
     <article className="radar-item">
       <div className="radar-item-app">
@@ -48,7 +59,8 @@ function ReleaseRow({ item }) {
             {app.name}
           </Link>
           <span className="radar-app-meta">
-            {app.category?.name} · {app.license?.spdx_id || "License under review"}
+            {app.category?.name} · {app.license?.spdx_id || "License under review"} · Checked{" "}
+            {formatDate(app.last_checked)}
           </span>
         </div>
       </div>
@@ -69,6 +81,16 @@ function ReleaseRow({ item }) {
           <Link to={`/apps/${app.slug}`} className="text-link">
             View app <ArrowRight size={13} aria-hidden="true" />
           </Link>
+          {publisher && (
+            <a
+              className="text-link"
+              href={publisher.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {publisher.label} <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
           {releaseUrl && (
             <a className="text-link" href={releaseUrl} target="_blank" rel="noopener noreferrer">
               Release page <ArrowUpRight size={13} aria-hidden="true" />

@@ -2,9 +2,9 @@ import { ArrowUpRight, LockKeyhole, MonitorDown, ShieldCheck, Smartphone } from 
 import { Link } from "react-router-dom";
 
 import Logo from "./Logo";
+import { CONTACT_EMAIL, CONTACT_URL, REPOSITORY_URL } from "../contact";
 
-export const CONTACT_EMAIL =
-  import.meta.env.VITE_CONTACT_EMAIL || "hello@freevault.example";
+export { CONTACT_EMAIL };
 
 export default function Footer() {
   return (
@@ -36,8 +36,17 @@ export default function Footer() {
           <div>
             <h2>FreeVault</h2>
             <Link to="/about">About & standards</Link>
-            <Link to="/contact">Corrections</Link>
-            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link to="/contact">Contact & corrections</Link>
+            {CONTACT_EMAIL ? (
+              <a href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
+            ) : (
+              <a href={CONTACT_URL} target="_blank" rel="noreferrer">
+                GitHub issues <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
+            <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+              Source code <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
             <a
               href="https://github.com/yasinsk23/freevault/releases/tag/desktop-v1.0.3"
               target="_blank"

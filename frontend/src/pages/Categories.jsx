@@ -12,7 +12,7 @@ import { formatDate, pluralize } from "../utils";
 export default function Categories() {
   usePageMeta(
     "Browse by category",
-    "Eight focused categories of free and open-source software, from AI tools to everyday utilities.",
+    "Focused categories of free and open-source software, from AI tools to everyday utilities.",
   );
   const categoriesQuery = useApiQuery((signal) => getCategories(signal), []);
   const healthQuery = useApiQuery((signal) => getApiHealth(signal), []);
@@ -66,7 +66,7 @@ export default function Categories() {
                 </Link>
               </div>
               <div className="hero-stat-block">
-                <strong>{categories.length || "8"}</strong>
+                <strong>{categories.length || "—"}</strong>
                 <span>focused categories</span>
               </div>
             </div>

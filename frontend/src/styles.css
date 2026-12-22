@@ -1333,6 +1333,99 @@ ol {
   font-size: 0.875rem;
 }
 
+.app-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keep the whole card clickable while allowing the publisher link to sit above it. */
+.app-card-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.app-card:has(.app-card-title-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.app-card-publisher {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-card-publisher:hover {
+  color: var(--text);
+}
+
+.app-card-publisher--missing {
+  font-weight: 500;
+}
+
+.app-card-checked {
+  white-space: nowrap;
+}
+
+.release-item {
+  color: inherit;
+  text-decoration: none;
+}
+
+.release-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.release-publisher {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.switch-app a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.switch-app .switch-publisher {
+  align-self: flex-start;
+  margin-top: 4px;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch-app .switch-publisher:hover {
+  color: var(--text);
+}
+
+.category-top-apps {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
 /* Status badges */
 
 .status-badge {

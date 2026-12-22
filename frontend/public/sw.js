@@ -5,7 +5,7 @@
  * - Never caches admin, installer download, or suggestion endpoints, and never
  *   caches installer binaries.
  */
-const VERSION = "freevault-v5";
+const VERSION = "freevault-v6";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const API_CACHE = `${VERSION}-api`;

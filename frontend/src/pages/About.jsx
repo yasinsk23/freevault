@@ -14,6 +14,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import {
+  CONTACT_EMAIL,
+  CONTACT_URL,
+  OPERATOR_NAME,
+  OPERATOR_PROFILE_URL,
+  REPOSITORY_URL,
+  contactLabel,
+} from "../contact";
 import { usePageMeta } from "../hooks/useApps";
 import { PRINCIPLES } from "../utils";
 
@@ -63,7 +71,7 @@ const NOT_ALLOWED = [
 export default function About() {
   usePageMeta(
     "About FreeVault & verification standards",
-    "How FreeVault decides what enters the catalog: deterministic license checks, quarantine for uncertainty, and continuous monitoring.",
+    "Who runs FreeVault, how verification and license checks work, how often listings are rechecked, and how to report a correction.",
   );
 
   return (
@@ -114,6 +122,83 @@ export default function About() {
               <p>{principle.copy}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="shell section" aria-labelledby="operator-heading">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Who runs FreeVault</p>
+            <h2 id="operator-heading">An independent catalog with a named operator.</h2>
+            <p className="section-copy">
+              FreeVault is operated independently by {OPERATOR_NAME}, who maintains the
+              public source code and reviews correction reports. It is not a company, an
+              ad network, or a software vendor, and no project pays for a listing.
+            </p>
+          </div>
+        </div>
+        <div className="limits-grid">
+          <article>
+            <GitBranch size={19} aria-hidden="true" />
+            <h3>Operator</h3>
+            <p>
+              {OPERATOR_NAME} (
+              <a
+                href={OPERATOR_PROFILE_URL}
+                className="text-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                github.com/yasinsk23
+              </a>
+              ) builds and maintains FreeVault. The catalog code and data pipeline are
+              public at{" "}
+              <a
+                href={REPOSITORY_URL}
+                className="text-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                github.com/yasinsk23/freevault
+              </a>
+              . Read the{" "}
+              <Link to="/privacy" className="text-link">
+                privacy policy
+              </Link>{" "}
+              for what the site stores.
+            </p>
+          </article>
+          <article>
+            <FileSearch size={19} aria-hidden="true" />
+            <h3>Verification and rechecks</h3>
+            <p>
+              Discovery, license checks, release monitoring, and link checks run
+              automatically on a schedule. A full verification pass covers every published
+              app at least weekly; uncertain or changed projects are quarantined for human
+              review rather than silently published.
+            </p>
+          </article>
+          <article>
+            <ShieldCheck size={19} aria-hidden="true" />
+            <h3>Report a problem</h3>
+            <p>
+              Use the{" "}
+              <Link to="/contact" className="text-link">
+                contact page
+              </Link>{" "}
+              or the{" "}
+              <a
+                href={CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : CONTACT_URL}
+                className="text-link"
+                target={CONTACT_EMAIL ? undefined : "_blank"}
+                rel={CONTACT_EMAIL ? undefined : "noreferrer"}
+              >
+                {contactLabel()}
+              </a>{" "}
+              issue tracker. Include the app name, what looks wrong, and a link to official
+              evidence when you can.
+            </p>
+          </article>
         </div>
       </section>
 

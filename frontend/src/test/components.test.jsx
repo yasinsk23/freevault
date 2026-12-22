@@ -46,7 +46,7 @@ describe("AppCard", () => {
     expect(screen.getByText("MIT")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.getByText("Featured")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /view ollama/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ollama" })).toHaveAttribute(
       "href",
       "/apps/ollama",
     );

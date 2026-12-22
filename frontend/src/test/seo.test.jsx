@@ -65,4 +65,22 @@ describe("generated SEO files", () => {
     expect(html).toContain("FreeVault — free and open-source software, verified.");
     expect(html).toContain("__SITE_URL__/");
   });
+
+  it("gives every published snapshot listing a license, publisher link, and check date", () => {
+    const catalogue = JSON.parse(
+      readFileSync(resolve(process.cwd(), "public/data/catalogue.json"), "utf8"),
+    );
+    const published = catalogue.apps.filter(
+      (app) => app?.slug && (!app.verification_status || app.verification_status === "published"),
+    );
+    expect(published.length).toBeGreaterThan(0);
+    for (const app of published) {
+      expect(app.license?.spdx_id, `${app.slug} license`).toBeTruthy();
+      expect(app.last_checked, `${app.slug} last_checked`).toBeTruthy();
+      expect(
+        app.website_url || app.download_url || app.repository_url,
+        `${app.slug} publisher link`,
+      ).toBeTruthy();
+    }
+  });
 });

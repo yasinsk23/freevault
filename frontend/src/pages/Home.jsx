@@ -277,7 +277,7 @@ export default function Home() {
             id="categories-heading"
             eyebrow="Browse by need"
             title="Start with the thing you need to do."
-            copy="Eight focused categories, no developer knowledge required."
+            copy="Focused categories, no developer knowledge required."
             action={<TextLink to="/categories">All categories <ArrowRight size={15} /></TextLink>}
           />
           <div className="category-grid">
@@ -323,20 +323,40 @@ export default function Home() {
               </Link>
             </div>
             <div className="release-list">
-              {updated.map((app) => (
-                <Link to={`/apps/${app.slug}`} className="release-item" key={app.slug}>
-                  <AppMark app={app} size="sm" />
-                  <div className="release-name">
-                    <strong>{app.name}</strong>
-                    <span>{app.category?.name}</span>
+              {updated.map((app) => {
+                const publisherUrl =
+                  app.website_url || app.download_url || app.repository_url || "";
+                return (
+                  <div className="release-item" key={app.slug}>
+                    <AppMark app={app} size="sm" />
+                    <div className="release-name">
+                      <Link to={`/apps/${app.slug}`}>
+                        <strong>{app.name}</strong>
+                      </Link>
+                      <span>{app.category?.name}</span>
+                    </div>
+                    <div className="release-version">
+                      <strong>{app.latest_version ? `v${app.latest_version}` : "Tracked"}</strong>
+                      <span>
+                        {app.license?.spdx_id || "License review"} · Checked{" "}
+                        {formatDate(app.last_checked)}
+                      </span>
+                    </div>
+                    {publisherUrl ? (
+                      <a
+                        className="text-link release-publisher"
+                        href={publisherUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official source <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="release-publisher">Official link pending</span>
+                    )}
                   </div>
-                  <div className="release-version">
-                    <strong>{app.latest_version ? `v${app.latest_version}` : "Tracked"}</strong>
-                    <span>{formatDate(app.release_date)}</span>
-                  </div>
-                  <ArrowUpRight size={16} aria-hidden="true" className="release-arrow" />
-                </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

@@ -18,6 +18,16 @@ import { useApiQuery, usePageMeta } from "../hooks/useApps";
 import { getCompare } from "../services/api";
 import { formatCount, formatDate, pluralize, safeExternalUrl } from "../utils";
 
+function publisherLink(app) {
+  const website = safeExternalUrl(app.website_url);
+  if (website) return { url: website, label: "Official site" };
+  const download = safeExternalUrl(app.download_url);
+  if (download) return { url: download, label: "Official download" };
+  const repository = safeExternalUrl(app.repository_url);
+  if (repository) return { url: repository, label: "Official repository" };
+  return null;
+}
+
 function FactList({ items }) {
   if (!items?.length) return <span className="compare-empty">Not recorded</span>;
   return (
@@ -216,6 +226,36 @@ export default function Compare() {
                     {items.map((app) => (
                       <CompareCell key={app.slug}>
                         {app.license ? `${app.license.spdx_id}` : "Under review"}
+                      </CompareCell>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">Official publisher</th>
+                    {items.map((app) => {
+                      const publisher = publisherLink(app);
+                      return (
+                        <CompareCell key={app.slug}>
+                          {publisher ? (
+                            <a
+                              href={publisher.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-link"
+                            >
+                              {publisher.label} <ExternalLink size={12} />
+                            </a>
+                          ) : (
+                            "Not recorded"
+                          )}
+                        </CompareCell>
+                      );
+                    })}
+                  </tr>
+                  <tr>
+                    <th scope="row">Last checked</th>
+                    {items.map((app) => (
+                      <CompareCell key={app.slug}>
+                        {app.last_checked ? formatDate(app.last_checked) : "Not recorded"}
                       </CompareCell>
                     ))}
                   </tr>

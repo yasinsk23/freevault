@@ -31,6 +31,7 @@ from app.database import SessionLocal, init_db
 from app.models import Application, Category
 from app.routers.categories import filter_options, list_categories
 from app.serializers import app_card, app_detail
+from app.services.alternatives import build_alternative_groups
 from app.services.search import get_similar_applications
 
 OUTPUT_DIR = PROJECT_DIR / "frontend" / "public" / "data"
@@ -77,6 +78,7 @@ def build_snapshot() -> tuple[dict, dict]:
         )
         categories = list_categories(db)
         filters = filter_options(db)
+        alternatives = build_alternative_groups(db)
         total = int(
             db.scalar(
                 select(func.count(Application.id)).where(
@@ -103,6 +105,8 @@ def build_snapshot() -> tuple[dict, dict]:
             "featured": [app_card(app) for app in featured],
             "recent": [app_card(app) for app in recent],
             "updated": [app_card(app) for app in updated],
+            "alternatives": alternatives,
+            "releases": {"items": [], "total": 0},
         }
 
         details = []
@@ -115,6 +119,8 @@ def build_snapshot() -> tuple[dict, dict]:
             "catalog": catalog,
             "categories": categories,
             "filters": filters,
+            "alternatives": alternatives,
+            "releases": {"items": [], "total": 0},
             "apps": details,
         }
         return summary, full
@@ -141,6 +147,8 @@ def build_snapshot_from_api(api_url: str) -> tuple[dict, dict]:
     featured = _get(f"{base}/api/apps/featured?limit=6")
     recent = _get(f"{base}/api/apps/recent?limit=6")
     updated = _get(f"{base}/api/apps/updated?limit=6")
+    alternatives = _get(f"{base}/api/alternatives")
+    releases = _get(f"{base}/api/releases?page_size=15")
 
     apps = []
     page = 1
@@ -197,6 +205,8 @@ def build_snapshot_from_api(api_url: str) -> tuple[dict, dict]:
         "featured": featured,
         "recent": recent,
         "updated": updated,
+        "alternatives": alternatives,
+        "releases": releases,
     }
     full = {
         "generated_at": generated_at,
@@ -204,6 +214,8 @@ def build_snapshot_from_api(api_url: str) -> tuple[dict, dict]:
         "catalog": catalog,
         "categories": categories,
         "filters": filters,
+        "alternatives": alternatives,
+        "releases": releases,
         "apps": apps,
     }
     return summary, full

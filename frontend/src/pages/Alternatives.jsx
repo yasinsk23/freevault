@@ -94,22 +94,41 @@ export default function Alternatives() {
                       </Link>
                     </p>
                   ) : (
-                    group.apps.slice(0, 3).map((app) => (
-                      <Link to={`/apps/${app.slug}`} className="switch-app" key={app.slug}>
-                        <AppMark app={app} size="sm" />
-                        <div>
-                          <strong>{app.name}</strong>
-                          <span>
-                            {app.license?.spdx_id} · {app.platforms?.slice(0, 2).join(" · ")}
-                          </span>
-                          <TrustBadge trust={app.trust} compact />
+                    group.apps.slice(0, 3).map((app) => {
+                      const publisherUrl =
+                        app.website_url || app.download_url || app.repository_url || "";
+                      return (
+                        <div className="switch-app" key={app.slug}>
+                          <AppMark app={app} size="sm" />
+                          <div>
+                            <Link to={`/apps/${app.slug}`}>
+                              <strong>{app.name}</strong>
+                            </Link>
+                            <span>
+                              {app.license?.spdx_id} · {app.platforms?.slice(0, 2).join(" · ")} ·
+                              Checked {formatDate(app.last_checked)}
+                            </span>
+                            <TrustBadge trust={app.trust} compact />
+                            {publisherUrl ? (
+                              <a
+                                className="switch-publisher"
+                                href={publisherUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Official source <ArrowUpRight size={12} aria-hidden="true" />
+                              </a>
+                            ) : (
+                              <span>Official link pending</span>
+                            )}
+                          </div>
+                          {app.stars > 0 && (
+                            <span className="switch-stars">{formatCount(app.stars)} stars</span>
+                          )}
+                          <ArrowUpRight size={15} aria-hidden="true" />
                         </div>
-                        {app.stars > 0 && (
-                          <span className="switch-stars">{formatCount(app.stars)} stars</span>
-                        )}
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </Link>
-                    ))
+                      );
+                    })
                   )}
                 </div>
               </article>

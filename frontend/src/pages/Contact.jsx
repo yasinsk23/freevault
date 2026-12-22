@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { ArrowRight, Mail, MessageSquare, ShieldAlert } from "lucide-react";
 
-import { CONTACT_EMAIL } from "../components/Footer";
+import {
+  CONTACT_EMAIL,
+  CONTACT_NEW_ISSUE_URL,
+  CONTACT_URL,
+  contactLabel,
+} from "../contact";
 import { usePageMeta } from "../hooks/useApps";
 
 const TOPICS = [
@@ -26,7 +31,12 @@ export default function Contact() {
     const topic = TOPICS.find((item) => item.value === form.topic)?.label || "FreeVault";
     const subject = `[FreeVault] ${topic}${form.app ? `: ${form.app}` : ""}`;
     const body = `${form.message}\n\n---\nApplication: ${form.app || "n/a"}\nTopic: ${topic}\nSent from the FreeVault contact page.`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (CONTACT_EMAIL) {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const issueBody = `${body}\n\nPlease replace this text with the details above if your browser did not prefill it.`;
+    window.location.href = `${CONTACT_NEW_ISSUE_URL}?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(issueBody)}`;
   };
 
   return (
@@ -52,8 +62,11 @@ export default function Contact() {
           <form className="contact-form" onSubmit={handleSubmit}>
             <h2>Send a report</h2>
             <p className="form-note">
-              This form opens your email app with the details filled in. FreeVault does not
-              run a public comment system, so nothing is posted publicly.
+              {CONTACT_EMAIL
+                ? "This form opens your email app with the details filled in."
+                : "This form opens a pre-filled public GitHub issue in a new page so you can submit the report."}{" "}
+              FreeVault only asks for the details you choose to send. Reports are reviewed
+              before any listing is edited.
             </p>
 
             <div className="field">
@@ -93,7 +106,7 @@ export default function Contact() {
 
             <button type="submit" className="button">
               <Mail size={16} aria-hidden="true" />
-              Open email draft
+              {CONTACT_EMAIL ? "Open email draft" : "Open pre-filled issue"}
             </button>
           </form>
 
@@ -117,13 +130,18 @@ export default function Contact() {
               </p>
             </div>
             <div className="contact-card contact-card--quiet">
-              <h2>Direct email</h2>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
-                {CONTACT_EMAIL} <ArrowRight size={14} />
+              <h2>{CONTACT_EMAIL ? "Direct email" : "Project issue tracker"}</h2>
+              <a
+                href={CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : CONTACT_URL}
+                className="text-link"
+                target={CONTACT_EMAIL ? undefined : "_blank"}
+                rel={CONTACT_EMAIL ? undefined : "noreferrer"}
+              >
+                {contactLabel()} <ArrowRight size={14} />
               </a>
               <p className="side-fine-print">
-                Replace this placeholder address with the real operator contact before
-                deploying.
+                FreeVault is operated by Yasin. Reports are handled through the public
+                project tracker so corrections stay transparent.
               </p>
             </div>
           </aside>

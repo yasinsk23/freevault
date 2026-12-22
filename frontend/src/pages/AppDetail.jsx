@@ -47,7 +47,6 @@ import { recordDownload } from "../services/ratings";
 import {
   formatCount,
   formatDate,
-  formatRelativeDate,
   licenseExplanation,
   pluralize,
   safeExternalUrl,
@@ -285,6 +284,13 @@ export default function AppDetail() {
   const latestRelease = app.releases?.[0];
   const website = safeExternalUrl(app.website_url);
   const repository = safeExternalUrl(app.repository_url);
+  const publisher = website
+    ? { url: website, label: "Official site" }
+    : safeExternalUrl(app.download_url)
+      ? { url: safeExternalUrl(app.download_url), label: "Official download" }
+      : repository
+        ? { url: repository, label: "Official repository" }
+        : null;
   const isGitHub = repository?.includes("github.com");
   const hasAlternatives = (app.similar_apps || []).length > 0;
   const installers = app.installers || [];
@@ -343,7 +349,7 @@ export default function AppDetail() {
                 </span>
                 <span>
                   <Clock3 size={14} aria-hidden="true" />
-                  Checked {formatRelativeDate(app.last_checked)}
+                  Last checked {formatDate(app.last_checked)}
                 </span>
               </div>
             </div>
@@ -577,7 +583,18 @@ export default function AppDetail() {
               <FactRow icon={Activity} label="Project health">
                 {app.health_status === "low_activity" ? "Low activity — releases slowed" : app.health_status.replace("_", " ")}
               </FactRow>
-              <FactRow icon={Clock3} label="Last checked">{formatRelativeDate(app.last_checked)}</FactRow>
+              <FactRow icon={Globe} label="Official publisher">
+                {publisher ? (
+                  <a href={publisher.url} target="_blank" rel="noreferrer" className="side-link">
+                    {publisher.label} <ArrowUpRight size={12} />
+                  </a>
+                ) : (
+                  "Not recorded"
+                )}
+              </FactRow>
+              <FactRow icon={Clock3} label="Last checked">
+                {app.last_checked ? formatDate(app.last_checked) : "Not recorded"}
+              </FactRow>
               <FactRow icon={BookOpen} label="Official docs">
                 {app.docs_url ? (
                   <a href={safeExternalUrl(app.docs_url) || "#"} target="_blank" rel="noreferrer" className="side-link">

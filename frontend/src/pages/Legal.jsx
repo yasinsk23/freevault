@@ -11,44 +11,58 @@ export function Privacy() {
         <div className="shell">
           <div className="page-kicker"><span className="kicker-line" />Legal</div>
           <h1>Privacy</h1>
-          <p>Last updated: 10 December 2026</p>
+          <p>Last updated: 22 December 2026</p>
         </div>
       </section>
       <article className="shell legal-content">
         <h2>The short version</h2>
         <p>
-          FreeVault is a read-only public catalog. Browsing does not require an account, and
-          the public site does not use advertising cookies, third-party analytics, or
-          cross-site trackers.
+          FreeVault is a public catalog. Browsing does not require an account, and the site
+          does not use advertising cookies, third-party analytics, or cross-site trackers.
         </p>
 
         <h2>What the server sees</h2>
         <p>
-          Like most web servers, the FreeVault API records basic request information such as
-          the path, timestamp, response status, and IP address for operational logging and
-          rate limiting. These logs are used to keep the service available and are not sold
-          or used for advertising.
+          Requests to the FreeVault API pass through Cloudflare, which processes standard
+          connection metadata such as your IP address, browser user agent, requested path,
+          and timestamp to deliver and protect the service. The application uses the IP
+          address for short-lived rate-limit counters so abusive traffic does not take the
+          catalog offline. When you submit a rating or comment, the server stores a one-way
+          hash of your IP address (combined with a server secret) rather than the raw
+          address. FreeVault does not sell this information or use it for advertising.
+        </p>
+
+        <h2>Ratings, comments, and suggestions</h2>
+        <p>
+          Ratings and comments you submit are stored on the server. Comments show the
+          display name you enter (or &quot;Anonymous&quot;) and your message publicly. Ratings
+          store the score, optional feedback, and a random client identifier generated in
+          your browser. Suggestions store the repository link and optional note you provide
+          and are reviewed by the administrator. Do not include sensitive personal
+          information in public comments or suggestions.
         </p>
 
         <h2>Local browser storage</h2>
         <p>
-          The public site does not create an account or store a profile. The administrative
-          console keeps its bearer token in the browser&apos;s session storage so a reload does
-          not require retyping it; the token disappears when the tab or browser session
-          ends. No secret is bundled into the frontend source.
+          The public site stores a few small preferences in your browser&apos;s local storage:
+          your light/dark theme choice, a random client identifier used to recognise your
+          own rating, and a short list of apps you downloaded so FreeVault can offer a
+          rating prompt. These stay in your browser and can be cleared at any time. The
+          service worker caches public pages and catalog metadata so the site can work
+          offline; it never caches installer binaries or administrative responses. The
+          administrative console keeps its bearer token in session storage, which disappears
+          when the tab or browser session ends. No secret is bundled into the frontend
+          source.
         </p>
 
-        <h2>External links</h2>
+        <h2>External links and contact</h2>
         <p>
-          Application pages link to official project sites and repositories. Once you follow
-          an external link, that site&apos;s privacy policy applies. FreeVault does not control
-          those sites and does not receive their analytics.
-        </p>
-
-        <h2>Contact</h2>
-        <p>
-          Correction reports are sent by email through your own mail application. Messages
-          are used only to investigate and respond to the report.
+          Application pages link to official project sites, repositories, and downloads.
+          Once you follow an external link, that site&apos;s privacy policy applies.
+          FreeVault does not control those sites and does not receive their analytics.
+          Contact reports sent through the contact page are handled through your own email
+          application or the public GitHub issue tracker, depending on the configured
+          contact channel. Messages are used only to investigate and respond to the report.
         </p>
       </article>
     </main>
@@ -66,7 +80,7 @@ export function Terms() {
         <div className="shell">
           <div className="page-kicker"><span className="kicker-line" />Legal</div>
           <h1>Terms of use</h1>
-          <p>Last updated: 10 December 2026</p>
+          <p>Last updated: 22 December 2026</p>
         </div>
       </section>
       <article className="shell legal-content">
