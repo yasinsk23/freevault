@@ -17,7 +17,7 @@
       "architecture": "x64",
       "version": "8.38.0",
       "file_name": "signal-desktop.AppImage",
-      "size_bytes": 143514482,
+      "size_bytes": 143816127,
       "sha256": null,
       "url": "https://updates.signal.org/desktop/signal-desktop.AppImage",
       "release_url": "https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0",
@@ -53,32 +53,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v20.3.2",
+      "version": "v20.4.0",
       "file_name": "Super-Productivity-Setup-x64.exe",
-      "size_bytes": 262305432,
-      "sha256": "e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9",
-      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/Super-Productivity-Setup-x64.exe",
-      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2"
+      "size_bytes": 261322672,
+      "sha256": "4529ebca3da3c184c0ac2d5154a10c0bf81dee017b75ccb53817694c5712ba9e",
+      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/Super-Productivity-Setup-x64.exe",
+      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v20.3.2",
+      "version": "v20.4.0",
       "file_name": "superProductivity-x64.dmg",
-      "size_bytes": 154596925,
-      "sha256": "e940309c55d3a9ccbfcc1821249862aff2142d20fe4882229bfd12a360c8f884",
-      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/superProductivity-x64.dmg",
-      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2"
+      "size_bytes": 153894225,
+      "sha256": "c60834fb206c69b7b3dee851cdd865a73faa0c4b6cd2e3dd40144cf3a1d51a88",
+      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x64.dmg",
+      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v20.3.2",
+      "version": "v20.4.0",
       "file_name": "superProductivity-x86_64.AppImage",
-      "size_bytes": 143329399,
-      "sha256": "22d4ff4cbf3e82d1e859f5adb938c952c251870ad08625105bed2f7d83aba0b4",
-      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/superProductivity-x86_64.AppImage",
-      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2"
+      "size_bytes": 142575030,
+      "sha256": "e88aaffdbb12cfff6bcb7aec3ce01c1918422b5cf601aded636c701fda239025",
+      "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x86_64.AppImage",
+      "release_url": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0"
     },
     {
       "platform": "android",
@@ -124,12 +124,12 @@
     },
     {
       "platform": "android",
-      "architecture": "arm64",
+      "architecture": "universal",
       "version": "v1.19.1",
-      "file_name": "LocalSend-1.19.1-android-arm64v8.apk",
-      "size_bytes": 46890169,
-      "sha256": "9e392521bab55d38a893b506da66700a5712b874fea63182932ed0b8aa8ccf2d",
-      "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm64v8.apk",
+      "file_name": "LocalSend-1.19.1-android-arm32v7.apk",
+      "size_bytes": 39654267,
+      "sha256": "a58b36731b6a93b33c25519dfc3843b30a6c84ea49c0867f4fbfde759e122354",
+      "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm32v7.apk",
       "release_url": "https://github.com/localsend/localsend/releases/tag/v1.19.1"
     }
   ],
@@ -345,22 +345,22 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v0.40.23",
+      "version": "v0.40.25",
       "file_name": "OllamaSetup.exe",
-      "size_bytes": 2111474664,
-      "sha256": "ab11abbbec528719564035320b059156dce1b5b7812c36c0c5ca7c581ca35e99",
-      "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/OllamaSetup.exe",
-      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
+      "size_bytes": 2108669680,
+      "sha256": "60604424688d1f4faf091db6fc83b7c995124f2f5880ef49385108cd8fad2489",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/OllamaSetup.exe",
+      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v0.40.23",
+      "version": "v0.40.25",
       "file_name": "Ollama.dmg",
-      "size_bytes": 238368416,
-      "sha256": "14f2130f50067e4789205522d2d11eca02855d9438b2dc1fa1aa099cbb6cde06",
-      "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/Ollama.dmg",
-      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
+      "size_bytes": 239326175,
+      "sha256": "7c21d02ccd19b472df08842f5d16995244352ba9a6b7d0d4c8c815e82acbdc9d",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/Ollama.dmg",
+      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
     }
   ],
   "gimp": [
@@ -378,12 +378,12 @@
     },
     {
       "platform": "macos",
-      "architecture": "arm64",
+      "architecture": "x64",
       "version": "3.2.8",
-      "file_name": "gimp-3.2.8-arm64.dmg",
-      "size_bytes": 185827254,
+      "file_name": "gimp-3.2.8-x86_64.dmg",
+      "size_bytes": 196944651,
       "sha256": null,
-      "url": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+      "url": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg",
       "release_url": "https://www.gimp.org/downloads/",
       "source": null,
       "artifact": null
@@ -629,32 +629,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "1.19.7",
-      "file_name": "Cryptomator-1.19.7-x64.msi",
-      "size_bytes": 53231616,
-      "sha256": "e8079987c521549ed32ca37db2480417f31824ef847771428590f01c9e2442f5",
-      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.msi",
-      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.19.7"
+      "version": "1.20.0",
+      "file_name": "Cryptomator-1.20.0-x64.msi",
+      "size_bytes": 53571584,
+      "sha256": "ba16356a130b16308febcb1cc359a9715bd75259dd9d6d1555f30ab1b0c6686b",
+      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.msi",
+      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.20.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "1.19.7",
-      "file_name": "Cryptomator-1.19.7-x64.dmg",
-      "size_bytes": 60164737,
-      "sha256": "5c575fcebf7e092e4bd7b9bdda99d4d9721128db8ab9bdbeeb21c89db1faa91b",
-      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.dmg",
-      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.19.7"
+      "version": "1.20.0",
+      "file_name": "Cryptomator-1.20.0-x64.dmg",
+      "size_bytes": 60534729,
+      "sha256": "917267e011e951cb3d546e14aa2aa605ec5150fde4f77c4fbc4a2dd5cbb29e5c",
+      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.dmg",
+      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.20.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "1.19.7",
-      "file_name": "cryptomator-1.19.7-x86_64.AppImage",
-      "size_bytes": 59075064,
-      "sha256": "7f0367d8b83fcda665016e1a907683a9037e61589f2493c4206ea850d55fef4e",
-      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7-x86_64.AppImage",
-      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.19.7"
+      "version": "1.20.0",
+      "file_name": "cryptomator-1.20.0-x86_64.AppImage",
+      "size_bytes": 59128312,
+      "sha256": "a36995f81234a2748b0636285cf726ae0fa2d8c07f34fe06ad4fb89d0b25db86",
+      "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0-x86_64.AppImage",
+      "release_url": "https://github.com/cryptomator/cryptomator/releases/tag/1.20.0"
     },
     {
       "platform": "android",
@@ -701,36 +701,6 @@
       "sha256": "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0",
       "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
       "release_url": "https://github.com/ankitects/anki/releases/tag/26.11"
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "v2.25.3",
-      "file_name": "AnkiDroid-2.25.3-arm64-v8a.apk",
-      "size_bytes": 41173951,
-      "sha256": "68de13faf1819008946850aa7c7873f8d60f057ffa96dc2bb5b1ad1bade4df80",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "v2.25.3",
-      "file_name": "variant-abi-AnkiDroid-2.25.3-armeabi-v7a.apk",
-      "size_bytes": 36874895,
-      "sha256": "081f940d50de49d1cde03082d69101b6ce773e983f5648cabf2f98ed2768c015",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/variant-abi-AnkiDroid-2.25.3-armeabi-v7a.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "v2.25.3",
-      "file_name": "variant-abi-AnkiDroid-2.25.3-x86_64.apk",
-      "size_bytes": 43797921,
-      "sha256": "154101f06f4ba286248fa4a26863f759d3a1631bd4b1d6790503ec35a85edac7",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/variant-abi-AnkiDroid-2.25.3-x86_64.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
     },
     {
       "platform": "android",
@@ -986,36 +956,6 @@
     },
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_arm64-v8a.apk",
-      "size_bytes": 50569645,
-      "sha256": "04b8d95ed2ae46b6b3e55da2871b2dd8f397903a60e2d9772a74bebd5cb3b3a7",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_arm64-v8a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_armeabi-v7a.apk",
-      "size_bytes": 43836543,
-      "sha256": "5f59c7e7eda5f79e7e5465ef4cde12a343899bede1a5cad197c054374c8df80a",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_armeabi-v7a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_x86_64.apk",
-      "size_bytes": 53050526,
-      "sha256": "420e46bd8c1347264caa02b9a243cdd09283b51eaaab73e19e1300a6152e9b8a",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_x86_64.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
       "architecture": "universal",
       "variant": "Android TV",
       "version": "v1.11.1",
@@ -1024,81 +964,48 @@
       "sha256": "b4ca6f6593539aec3b93c2f2c7febd683dc93c7abfdd254b8677aee3021ad13f",
       "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1.apk",
       "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_arm64-v8a.apk",
-      "size_bytes": 39936307,
-      "sha256": "5f7f24e03199834a2fcb11b507c18f6362320c52aebd4eb1bd8bad4deba76fa5",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_arm64-v8a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_armeabi-v7a.apk",
-      "size_bytes": 34025617,
-      "sha256": "5713be4773c16483d3615878fb33f8e805af4766c607b1d84d432c1767109dd3",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_armeabi-v7a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_x86_64.apk",
-      "size_bytes": 42026138,
-      "sha256": "baa39eb55041c15246feb734335871cb2a7c2b8f7763532b8aa8c4b01e7edcb5",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_x86_64.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
     }
   ],
   "simpmusic": [
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v2.8.0",
+      "version": "v2.9.0",
       "file_name": "SimpMusic-Windows-installer.zip",
-      "size_bytes": 273010037,
+      "size_bytes": 274306721,
       "sha256": null,
-      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.8.0/SimpMusic-Windows-installer.zip",
-      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.8.0"
+      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-Windows-installer.zip",
+      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.9.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v2.8.0",
-      "file_name": "SimpMusic-2.8.0-mac-amd64.dmg",
-      "size_bytes": 282707692,
-      "sha256": "a9620ba0895224391ad85d6a27a9ab675a49aae56d2753ffadce78e37f683e50",
-      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.8.0/SimpMusic-2.8.0-mac-amd64.dmg",
-      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.8.0"
+      "version": "v2.9.0",
+      "file_name": "SimpMusic-2.9.0-mac-amd64.dmg",
+      "size_bytes": 283917879,
+      "sha256": "c879e28555f890fba3b84e727059a4e7ad32e896b1c279233b9e09a204ee8e8b",
+      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-2.9.0-mac-amd64.dmg",
+      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.9.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v2.8.0",
+      "version": "v2.9.0",
       "file_name": "SimpMusic-x86_64.AppImage",
-      "size_bytes": 198763712,
-      "sha256": "e267abb50c13e5f04c17f6012013aebeb5506b2f9166a92c4069875aec2b05c2",
-      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.8.0/SimpMusic-x86_64.AppImage",
-      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.8.0"
+      "size_bytes": 200058048,
+      "sha256": "491f1fedbf035e32ca11507a39a4c27bc8eb956127957a86f91b56417ebab104",
+      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-x86_64.AppImage",
+      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.9.0"
     },
     {
       "platform": "android",
       "architecture": "universal",
-      "version": "v2.8.0",
+      "version": "v2.9.0",
       "file_name": "SimpMusic-foss-universal-release.apk",
-      "size_bytes": 57133042,
-      "sha256": "8fc13149907ee2e723e61abb07c366b07e796cd8e56e06ceb83b99273144927c",
-      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.8.0/SimpMusic-foss-universal-release.apk",
-      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.8.0"
+      "size_bytes": 57436146,
+      "sha256": "d804c828fe77e7cb14ede1cb63767b2b134cd7441eab278c4388cebcc2f953a4",
+      "url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-foss-universal-release.apk",
+      "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.9.0"
     }
   ],
   "blazify": [
@@ -1117,42 +1024,42 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v14.1.0",
-      "file_name": "metrolist-installer-windows-x64-14.1.0.exe",
-      "size_bytes": 10581504,
-      "sha256": "ae08990ab18a897a275c81728c8fed63b736108237ea35efd2b0c862d766b56b",
-      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-installer-windows-x64-14.1.0.exe",
-      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0"
+      "version": "v14.2.0",
+      "file_name": "metrolist-installer-windows-x64-14.2.0.exe",
+      "size_bytes": 36363556,
+      "sha256": "c4d630dd5454cb9865e74169aa4951763d1cf4bd3cdce97f8da7654dab1cbf3d",
+      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-installer-windows-x64-14.2.0.exe",
+      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v14.1.0",
-      "file_name": "metrolist-desktop-macos-x64-14.1.0.dmg",
-      "size_bytes": 115731758,
-      "sha256": "3223fc39446538b9e481487edc646f5cf177482c42cdf19d34db97429fce7f7e",
-      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-desktop-macos-x64-14.1.0.dmg",
-      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0"
+      "version": "v14.2.0",
+      "file_name": "metrolist-desktop-macos-x64-14.2.0.dmg",
+      "size_bytes": 115258753,
+      "sha256": "b2cecf5de856604d70c8d563570058955a8918b90730424d7bf9125cda13ef26",
+      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-macos-x64-14.2.0.dmg",
+      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v14.1.0",
-      "file_name": "metrolist-desktop-linux-x64-14.1.0.AppImage",
-      "size_bytes": 105466360,
-      "sha256": "30c86547d7f1ae4aa168455ac9bb51a7d6aecab68ccd702b07a3725ec09af03d",
-      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-desktop-linux-x64-14.1.0.AppImage",
-      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0"
+      "version": "v14.2.0",
+      "file_name": "metrolist-desktop-linux-x64-14.2.0.AppImage",
+      "size_bytes": 100284920,
+      "sha256": "3287edf373718abcc14c3bbe97b5a8cdfc10a7a0281971508b486f0dbbf1b2ff",
+      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-linux-x64-14.2.0.AppImage",
+      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0"
     },
     {
       "platform": "android",
       "architecture": "universal",
-      "version": "v14.1.0",
-      "file_name": "Metrolist-izzy.apk",
-      "size_bytes": 14013471,
-      "sha256": "9887e8ec4f02d26ed65a4ee72ce205bb3558862d657f49152e44140b9704e7b3",
-      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/Metrolist-izzy.apk",
-      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0"
+      "version": "v14.2.0",
+      "file_name": "Metrolist-foss.apk",
+      "size_bytes": 17420527,
+      "sha256": "a6441aa41b2be4b6b3aa55eb396533006c6d10a094abf971a0046ab1160d7a30",
+      "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist-foss.apk",
+      "release_url": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0"
     }
   ],
   "nuclear": [
@@ -1202,12 +1109,12 @@
   "innertune": [
     {
       "platform": "android",
-      "architecture": "arm64",
+      "architecture": "universal",
       "version": "v0.5.10",
-      "file_name": "InnerTune_v0.5.10_full_arm64-v8a.apk",
-      "size_bytes": 25801587,
+      "file_name": "InnerTune_v0.5.10_foss.apk",
+      "size_bytes": 6853334,
       "sha256": null,
-      "url": "https://github.com/z-huang/InnerTune/releases/download/v0.5.10/InnerTune_v0.5.10_full_arm64-v8a.apk",
+      "url": "https://github.com/z-huang/InnerTune/releases/download/v0.5.10/InnerTune_v0.5.10_foss.apk",
       "release_url": "https://github.com/z-huang/InnerTune/releases/tag/v0.5.10"
     }
   ],
@@ -1292,12 +1199,12 @@
     },
     {
       "platform": "macos",
-      "architecture": "arm64",
+      "architecture": "x64",
       "version": "12.4",
-      "file_name": "jellyfin_12.4-arm64.dmg",
-      "size_bytes": 164688052,
+      "file_name": "jellyfin_12.4-amd64.dmg",
+      "size_bytes": 172651973,
       "sha256": null,
-      "url": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg",
+      "url": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/amd64/jellyfin_12.4-amd64.dmg",
       "release_url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
       "source": null,
       "artifact": null
@@ -1341,12 +1248,12 @@
     {
       "platform": "android",
       "architecture": "universal",
-      "version": "v0.11.18",
-      "file_name": "jellyplay-v0.11.18-phone-store-universal.apk",
-      "size_bytes": 433460593,
-      "sha256": "c7e8567f83587ef57753c07a425d15502f8e1a122b381dc0c446c7df7fb482eb",
-      "url": "https://github.com/raulshma/jellyplay/releases/download/v0.11.18/jellyplay-v0.11.18-phone-store-universal.apk",
-      "release_url": "https://github.com/raulshma/jellyplay/releases/tag/v0.11.18"
+      "version": "v0.12.0",
+      "file_name": "jellyplay-v0.12.0-phone-store-universal.apk",
+      "size_bytes": 435848477,
+      "sha256": "1c13554516934ed8bf8bb7892c30ab45cb06b7312fc6e5afc86703caa937e633",
+      "url": "https://github.com/raulshma/jellyplay/releases/download/v0.12.0/jellyplay-v0.12.0-phone-store-universal.apk",
+      "release_url": "https://github.com/raulshma/jellyplay/releases/tag/v0.12.0"
     }
   ],
   "shotcut": [
@@ -1486,7 +1393,7 @@
     },
     {
       "platform": "macos",
-      "architecture": "x64",
+      "architecture": "universal",
       "version": "v2.5.0",
       "file_name": "Natron-2.5.0-MacOSX106-Universal-i386-x86_64.dmg",
       "size_bytes": 275160216,
@@ -1565,36 +1472,44 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "1.11.2",
-      "file_name": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
-      "size_bytes": 25331264,
-      "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
-      "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe",
-      "release_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2"
+      "version": "1.12.0",
+      "file_name": "HandBrake-1.12.0-x86_64-Win_GUI.exe",
+      "size_bytes": 26790128,
+      "sha256": "11935f48c0b8414c8ff944e3e24e19783980493522a0853f70e44f2e8bfdca67",
+      "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.exe",
+      "release_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "1.11.2",
-      "file_name": "HandBrake-1.11.2.dmg",
-      "size_bytes": 47978117,
-      "sha256": "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7",
-      "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2.dmg",
-      "release_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2"
+      "version": "1.12.0",
+      "file_name": "HandBrake-1.12.0.dmg",
+      "size_bytes": 51164193,
+      "sha256": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
+      "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0.dmg",
+      "release_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0"
     }
   ],
   "subtitle-edit": [
     {
-      "platform": "source",
-      "architecture": "universal",
-      "version": "v5.5.0-rc7",
-      "file_name": "subtitleedit-v5.5.0-rc7.zip",
-      "size_bytes": null,
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "v5.5.0",
+      "file_name": "SubtitleEdit-Windows-x64-Setup.exe",
+      "size_bytes": 62678607,
+      "sha256": "1f99f2807df3fa463d458dc937bb92d80740671316bcd08d5c910d319aa7807b",
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0/SubtitleEdit-Windows-x64-Setup.exe",
+      "release_url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0"
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "v5.5.0",
+      "file_name": "SeConv-Linux-x64.tar.gz",
+      "size_bytes": 41989204,
       "sha256": null,
-      "url": "https://github.com/subtitleedit/subtitleedit/archive/refs/tags/v5.5.0-rc7.zip",
-      "release_url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-rc7",
-      "source": "GitHub source archive",
-      "artifact": "source"
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0/SeConv-Linux-x64.tar.gz",
+      "release_url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0"
     }
   ],
   "vapoursynth": [
@@ -1642,12 +1557,12 @@
     },
     {
       "platform": "android",
-      "architecture": "arm64",
+      "architecture": "universal",
       "version": "v0.12.26",
-      "file_name": "Readest_0.12.26_arm64.apk",
-      "size_bytes": 58217484,
-      "sha256": "0f96183468d4704b4598e71e1d51944c6baf027b822669da89b38f7f788dc458",
-      "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64.apk",
+      "file_name": "Readest_0.12.26_legacy.apk",
+      "size_bytes": 124475245,
+      "sha256": "501da136b8ce274d8a10c929f591e57f7f9a4f319e19d22dd0554b37b2f39587",
+      "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_legacy.apk",
       "release_url": "https://github.com/readest/readest/releases/tag/v0.12.26"
     }
   ],
@@ -1706,12 +1621,12 @@
     },
     {
       "platform": "android",
-      "architecture": "arm64",
+      "architecture": "universal",
       "version": "v2026.07.1",
-      "file_name": "koreader-android-arm64-v2026.07.1.apk",
-      "size_bytes": 30084751,
-      "sha256": "89cecbe06eacd2ff7d91e37152d6beeb52809f2ca38060b6515ed8b00d152412",
-      "url": "https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-android-arm64-v2026.07.1.apk",
+      "file_name": "koreader-android-arm-v2026.07.1.apk",
+      "size_bytes": 29085335,
+      "sha256": "37c5b72202241ee8e85d186b9147534ffde28d39a98981e3e8f794274ee7df93",
+      "url": "https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-android-arm-v2026.07.1.apk",
       "release_url": "https://github.com/koreader/koreader/releases/tag/v2026.07.1"
     }
   ],
@@ -1719,22 +1634,22 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v9.20.0",
-      "file_name": "calibre-64bit-9.20.0.msi",
-      "size_bytes": 296718336,
-      "sha256": "bfc1e32611813f39241e297ad90c174cf80b27cda0003cbde904dbd19e20ca3b",
-      "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.20.0/calibre-64bit-9.20.0.msi",
-      "release_url": "https://github.com/kovidgoyal/calibre/releases/tag/v9.20.0"
+      "version": "v9.21.0",
+      "file_name": "calibre-64bit-9.21.0.msi",
+      "size_bytes": 296878080,
+      "sha256": "7cf0b104dc427adebd89284b6d3324da687be29a14a956ec734c14557d9d682c",
+      "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.21.0/calibre-64bit-9.21.0.msi",
+      "release_url": "https://github.com/kovidgoyal/calibre/releases/tag/v9.21.0"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v9.20.0",
-      "file_name": "calibre-9.20.0.dmg",
-      "size_bytes": 414933747,
-      "sha256": "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf",
-      "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.20.0/calibre-9.20.0.dmg",
-      "release_url": "https://github.com/kovidgoyal/calibre/releases/tag/v9.20.0"
+      "version": "v9.21.0",
+      "file_name": "calibre-9.21.0.dmg",
+      "size_bytes": 419078666,
+      "sha256": "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e",
+      "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.21.0/calibre-9.21.0.dmg",
+      "release_url": "https://github.com/kovidgoyal/calibre/releases/tag/v9.21.0"
     }
   ],
   "thorium-reader": [
@@ -1798,12 +1713,12 @@
   "theorem": [
     {
       "platform": "android",
-      "architecture": "arm64",
+      "architecture": "universal",
       "version": "v1.6.0",
-      "file_name": "app-arm64-release.apk",
-      "size_bytes": 37137091,
-      "sha256": "309797d8509677fffd7fa0194716fb0d5450f2c501892f730d6cfb9c028a013a",
-      "url": "https://github.com/Fundaments-Work/Theorem/releases/download/v1.6.0/app-arm64-release.apk",
+      "file_name": "app-arm-release.apk",
+      "size_bytes": 26886957,
+      "sha256": "94e3afec2f974f17db43ac45782f5b162848e2bb9ab8a7a5a0555d8d8ae93d60",
+      "url": "https://github.com/Fundaments-Work/Theorem/releases/download/v1.6.0/app-arm-release.apk",
       "release_url": "https://github.com/Fundaments-Work/Theorem/releases/tag/v1.6.0"
     }
   ],
@@ -1837,32 +1752,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v2.6.0",
+      "version": "v2.6.7",
       "file_name": "opencode-desktop-win-x64.exe",
-      "size_bytes": 167007624,
-      "sha256": "536cc8a27febd948a7c665020fbffc5d8df23250379d136c02245d81b0e683ea",
-      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.0/opencode-desktop-win-x64.exe",
-      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      "size_bytes": 166459784,
+      "sha256": "a1c01f9824289eab1dbf34abcf0baf4c96d2bfcca121eb4f81ae53109b0c120c",
+      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v2.6.0",
+      "version": "v2.6.7",
       "file_name": "opencode-desktop-mac-x64.dmg",
-      "size_bytes": 187530973,
-      "sha256": "7213f4d3c2395cccb287ed0a03b772770d8459b8a1051055643f693881bc23be",
-      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.0/opencode-desktop-mac-x64.dmg",
-      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      "size_bytes": 184138300,
+      "sha256": "e0cbd668d3f36ae31fb0d74107ea8edbb35def100cf58041bb19ae0a55ac0541",
+      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg",
+      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v2.6.0",
+      "version": "v2.6.7",
       "file_name": "opencode-desktop-linux-x86_64.AppImage",
-      "size_bytes": 192444920,
-      "sha256": "b188ff5f97e452d389bbb9edfd5d7e4420b54a831a50cc04a056a20d124b2e2d",
-      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.0/opencode-desktop-linux-x86_64.AppImage",
-      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      "size_bytes": 196860408,
+      "sha256": "fb4107af00a74399028f8f3c12e747001c5897c6a40dba08a877c0fd96a276c2",
+      "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-x86_64.AppImage",
+      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
     }
   ],
   "cline": [
@@ -1929,64 +1844,64 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v1.54.0",
-      "file_name": "OpenHands-Agent-Canvas-Setup-1.54.0.exe",
-      "size_bytes": 169691029,
-      "sha256": "bbb5cbaa851bcd6008c0cb78a72eb85f7c30fbb6632aa6829802c754455fa860",
-      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.54.0/OpenHands-Agent-Canvas-Setup-1.54.0.exe",
-      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+      "version": "v1.58.0",
+      "file_name": "OpenHands-Agent-Canvas-Setup-1.58.0.exe",
+      "size_bytes": 169439143,
+      "sha256": "c616daa0ac8cbabc2d9cd085564e1351d7fe62c9acd7f59a628ea3ec5be492cc",
+      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.58.0/OpenHands-Agent-Canvas-Setup-1.58.0.exe",
+      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v1.54.0",
-      "file_name": "OpenHands-Agent-Canvas-1.54.0-universal.dmg",
-      "size_bytes": 351370169,
-      "sha256": "6bb3fcbc258f0422b63ca1de5852fe439445115946046a54f892b31ee211e8ff",
-      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.54.0/OpenHands-Agent-Canvas-1.54.0-universal.dmg",
-      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+      "version": "v1.58.0",
+      "file_name": "OpenHands-Agent-Canvas-1.58.0-universal.dmg",
+      "size_bytes": 351158172,
+      "sha256": "1ddf26741a544a78b7ee8aacd166150868645fa7c85fb8874df7702c2cdeaacf",
+      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.58.0/OpenHands-Agent-Canvas-1.58.0-universal.dmg",
+      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v1.54.0",
-      "file_name": "agent-canvas_1.54.0_amd64.deb",
-      "size_bytes": 158576716,
-      "sha256": "817775fa57760185cfb7472443bcbac2b47b335b035df1a7c2a3ae93b39d07b9",
-      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.54.0/agent-canvas_1.54.0_amd64.deb",
-      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+      "version": "v1.58.0",
+      "file_name": "agent-canvas_1.58.0_amd64.deb",
+      "size_bytes": 158773240,
+      "sha256": "304a3c263ae6520fe5687932fba607c861862c673a70df04dff9b82b83f54566",
+      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.58.0/agent-canvas_1.58.0_amd64.deb",
+      "release_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
     }
   ],
   "goose": [
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v1.63.0",
+      "version": "v1.64.0",
       "file_name": "Goose-win32-x64-setup.exe",
-      "size_bytes": 163401912,
-      "sha256": "923d02695a547301dfc2407d15bb672b5509e4211ba3f6b31ada74a19ee91bb2",
-      "url": "https://github.com/aaif-goose/goose/releases/download/v1.63.0/Goose-win32-x64-setup.exe",
-      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.63.0"
+      "size_bytes": 163337512,
+      "sha256": "0bda3a2351f9043c9e8799396290cfa4d5e2b19b978b1845ff2881ec91acaf96",
+      "url": "https://github.com/aaif-goose/goose/releases/download/v1.64.0/Goose-win32-x64-setup.exe",
+      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.64.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v1.63.0",
+      "version": "v1.64.0",
       "file_name": "goose-acp-x86_64-apple-darwin.tar.gz",
-      "size_bytes": 9783338,
+      "size_bytes": 9808044,
       "sha256": null,
-      "url": "https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose-acp-x86_64-apple-darwin.tar.gz",
-      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.63.0"
+      "url": "https://github.com/aaif-goose/goose/releases/download/v1.64.0/goose-acp-x86_64-apple-darwin.tar.gz",
+      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.64.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v1.63.0",
-      "file_name": "goose_1.63.0_amd64-vulkan.deb",
-      "size_bytes": 143790756,
-      "sha256": "d0fcacd8bcf71e7d26603b8d05f7829b57c266443d0a09de4ef18dd9df19ba5e",
-      "url": "https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose_1.63.0_amd64-vulkan.deb",
-      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.63.0"
+      "version": "v1.64.0",
+      "file_name": "goose_1.64.0_amd64-vulkan.deb",
+      "size_bytes": 143787772,
+      "sha256": "5b059e4dbc8b8743d7749c7720b35d1b77a64c5103c70a6cd9998647412922bb",
+      "url": "https://github.com/aaif-goose/goose/releases/download/v1.64.0/goose_1.64.0_amd64-vulkan.deb",
+      "release_url": "https://github.com/aaif-goose/goose/releases/tag/v1.64.0"
     }
   ],
   "swe-agent": [
@@ -2093,12 +2008,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v1.2.0",
-      "file_name": "llama.cpp-v1.2.0.zip",
+      "version": "b13604",
+      "file_name": "llama.cpp-b13604.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/ggml-org/llama.cpp/archive/refs/tags/v1.2.0.zip",
-      "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "url": "https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13604.zip",
+      "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13604",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2107,32 +2022,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v5.2.0",
+      "version": "v5.3.0",
       "file_name": "LocalAI-Launcher-Setup-x64.exe",
-      "size_bytes": 121980556,
-      "sha256": "37228c948ff42c1dd9957c7e2c3a9ea791183056f6089137f14d604601f6c22b",
-      "url": "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-Launcher-Setup-x64.exe",
-      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
+      "size_bytes": 121985115,
+      "sha256": "448187d1795c47a31ad32c3d1d71b359b535fa0ed444f9f6fc89e9c869d9a74e",
+      "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-Launcher-Setup-x64.exe",
+      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.3.0"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v5.2.0",
+      "version": "v5.3.0",
       "file_name": "LocalAI.dmg",
-      "size_bytes": 120888694,
-      "sha256": "7457594b463c8f6cef8ca7a922eee25011704f58a63de048507b8d6267c73a81",
-      "url": "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI.dmg",
-      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
+      "size_bytes": 120863221,
+      "sha256": "d95200fe06ca400499e5c4f13214561f103d0ca4d2c20e89e5553ced2ee3f414",
+      "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI.dmg",
+      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.3.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v5.2.0",
+      "version": "v5.3.0",
       "file_name": "LocalAI-Launcher-x86_64.AppImage",
-      "size_bytes": 137622992,
-      "sha256": "8259c1af197c11251960df739e158269c369557faded0d0539e56bfdc195c939",
-      "url": "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-Launcher-x86_64.AppImage",
-      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
+      "size_bytes": 137627131,
+      "sha256": "21fa26cdfb145224a119403d6ff07be0a1cfe0cbabcebfe67e48442a8d9a2c88",
+      "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-Launcher-x86_64.AppImage",
+      "release_url": "https://github.com/mudler/LocalAI/releases/tag/v5.3.0"
     }
   ],
   "llama-coder": [
@@ -2153,12 +2068,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v7.0.0",
-      "file_name": "invokeai-v7.0.0.zip",
+      "version": "v7.0.1",
+      "file_name": "invokeai-v7.0.1.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/invoke-ai/invokeai/archive/refs/tags/v7.0.0.zip",
-      "release_url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0",
+      "url": "https://github.com/invoke-ai/invokeai/archive/refs/tags/v7.0.1.zip",
+      "release_url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2411,22 +2326,22 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v6.0.2",
-      "file_name": "UVR_v6.0.2_AMD_setup.exe",
-      "size_bytes": 2559253,
-      "sha256": "d996e7a3fa4b7e257529047930693b7b8b16f384712f5d8a49b149eb7fc94a60",
-      "url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/download/v6.0.2/UVR_v6.0.2_AMD_setup.exe",
-      "release_url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.2"
+      "version": "v6.0.3",
+      "file_name": "UVR_v6.0.3_AMD_setup.exe",
+      "size_bytes": 2568864,
+      "sha256": "21c0d8e3c8b50a16129bfcf3ffba7b5485fb1021f44a93058faa11edb67dd0d6",
+      "url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/download/v6.0.3/UVR_v6.0.3_AMD_setup.exe",
+      "release_url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.3"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v5.6",
-      "file_name": "Ultimate_Vocal_Remover_v5_6_MacOS_x86_64.dmg",
-      "size_bytes": 588327256,
-      "sha256": null,
-      "url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/download/v5.6/Ultimate_Vocal_Remover_v5_6_MacOS_x86_64.dmg",
-      "release_url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v5.6"
+      "version": "v6.0.3",
+      "file_name": "Ultimate_Vocal_Remover_v6_0_3_MacOS_x86_64.dmg",
+      "size_bytes": 502069354,
+      "sha256": "890f9a35e9124baeef16e690f8d5892a85291354409032ad864e72225d82b3a5",
+      "url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/download/v6.0.3/Ultimate_Vocal_Remover_v6_0_3_MacOS_x86_64.dmg",
+      "release_url": "https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.3"
     }
   ],
   "llamaindex": [
@@ -2447,12 +2362,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "langchain==1.7.0",
-      "file_name": "langchain-langchain-1.7.0.zip",
+      "version": "langchain-openrouter==0.3.1",
+      "file_name": "langchain-langchain-openrouter-0.3.1.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/langchain-ai/langchain/archive/refs/tags/langchain%3D%3D1.7.0.zip",
-      "release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0",
+      "url": "https://github.com/langchain-ai/langchain/archive/refs/tags/langchain-openrouter%3D%3D0.3.1.zip",
+      "release_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openrouter%3D%3D0.3.1",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2515,12 +2430,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "1.15.52",
-      "file_name": "crewai-1.15.52.zip",
+      "version": "1.15.54",
+      "file_name": "crewai-1.15.54.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/crewaiinc/crewai/archive/refs/tags/1.15.52.zip",
-      "release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+      "url": "https://github.com/crewaiinc/crewai/archive/refs/tags/1.15.54.zip",
+      "release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.54",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2529,12 +2444,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "1.3.4",
-      "file_name": "langgraph-1.3.4.zip",
+      "version": "1.3.5",
+      "file_name": "langgraph-1.3.5.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/langchain-ai/langgraph/archive/refs/tags/1.3.4.zip",
-      "release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+      "url": "https://github.com/langchain-ai/langgraph/archive/refs/tags/1.3.5.zip",
+      "release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.5",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2557,12 +2472,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v1.0.58",
-      "file_name": "skyvern-v1.0.58.zip",
+      "version": "v1.0.59",
+      "file_name": "skyvern-v1.0.59.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/skyvern-ai/skyvern/archive/refs/tags/v1.0.58.zip",
-      "release_url": "https://github.com/Skyvern-AI/skyvern/releases/tag/v1.0.58",
+      "url": "https://github.com/skyvern-ai/skyvern/archive/refs/tags/v1.0.59.zip",
+      "release_url": "https://github.com/Skyvern-AI/skyvern/releases/tag/v1.0.59",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2585,44 +2500,44 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v0.1.935-beta",
+      "version": "v0.1.940-beta",
       "file_name": "Unsloth-Desktop-Windows-x64.exe",
-      "size_bytes": 23904840,
-      "sha256": "d3f23ee07ac672a3beaf6a75861369c12e4625f7c3b782543b4bcc0c4a20d595",
-      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.935-beta/Unsloth-Desktop-Windows-x64.exe",
-      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta"
+      "size_bytes": 24559472,
+      "sha256": "d7c9009192e66ca7c17283dca76de3e955d017ae6beef4c44410ad45998fe562",
+      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.940-beta/Unsloth-Desktop-Windows-x64.exe",
+      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v0.1.935-beta",
+      "version": "v0.1.940-beta",
       "file_name": "Unsloth-Desktop-MacOS.dmg",
-      "size_bytes": 24201717,
-      "sha256": "f459f7c4cbdc0d019e45da237cdf2411fb6209208b451bebc6b8837e0174c3f6",
-      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.935-beta/Unsloth-Desktop-MacOS.dmg",
-      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta"
+      "size_bytes": 24828167,
+      "sha256": "c4f3a0e90fcd561476c1aabbf0c080a6204c56e5e144c6774d6fb6e3347f53a3",
+      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.940-beta/Unsloth-Desktop-MacOS.dmg",
+      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta"
     },
     {
       "platform": "linux",
       "architecture": "universal",
-      "version": "v0.1.935-beta",
+      "version": "v0.1.940-beta",
       "file_name": "Unsloth-Desktop-Linux.AppImage",
-      "size_bytes": 180001272,
-      "sha256": "8d14d0429f312a5118480e008011b5a169760c4428f4ab19d2523dbc49b54401",
-      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.935-beta/Unsloth-Desktop-Linux.AppImage",
-      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta"
+      "size_bytes": 180648440,
+      "sha256": "fce336ec87101fd7ac047d43838eb95129d45c884362e461bdd94c1f7b6c9ee9",
+      "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.940-beta/Unsloth-Desktop-Linux.AppImage",
+      "release_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta"
     }
   ],
   "litellm": [
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v1.113.6",
-      "file_name": "litellm-v1.113.6.zip",
+      "version": "v1.114.2",
+      "file_name": "litellm-v1.114.2.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/berriai/litellm/archive/refs/tags/v1.113.6.zip",
-      "release_url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.6",
+      "url": "https://github.com/berriai/litellm/archive/refs/tags/v1.114.2.zip",
+      "release_url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.2",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2631,12 +2546,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "3.5.0",
-      "file_name": "dspy-3.5.0.zip",
+      "version": "3.5.1",
+      "file_name": "dspy-3.5.1.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/stanfordnlp/dspy/archive/refs/tags/3.5.0.zip",
-      "release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
+      "url": "https://github.com/stanfordnlp/dspy/archive/refs/tags/3.5.1.zip",
+      "release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.1",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2657,32 +2572,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v1.20.4",
+      "version": "v1.21.0",
       "file_name": "qdrant-x86_64-pc-windows-msvc.zip",
-      "size_bytes": 32521935,
+      "size_bytes": 32905601,
       "sha256": null,
-      "url": "https://github.com/qdrant/qdrant/releases/download/v1.20.4/qdrant-x86_64-pc-windows-msvc.zip",
-      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.20.4"
+      "url": "https://github.com/qdrant/qdrant/releases/download/v1.21.0/qdrant-x86_64-pc-windows-msvc.zip",
+      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v1.20.4",
+      "version": "v1.21.0",
       "file_name": "qdrant-x86_64-apple-darwin.tar.gz",
-      "size_bytes": 33547211,
+      "size_bytes": 34057266,
       "sha256": null,
-      "url": "https://github.com/qdrant/qdrant/releases/download/v1.20.4/qdrant-x86_64-apple-darwin.tar.gz",
-      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.20.4"
+      "url": "https://github.com/qdrant/qdrant/releases/download/v1.21.0/qdrant-x86_64-apple-darwin.tar.gz",
+      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v1.20.4",
+      "version": "v1.21.0",
       "file_name": "qdrant-x86_64.AppImage",
-      "size_bytes": 37513720,
-      "sha256": "4e8eb9861effee6d1ba882ebd54769294f1f63682a4f75ebb660df1e82af94ef",
-      "url": "https://github.com/qdrant/qdrant/releases/download/v1.20.4/qdrant-x86_64.AppImage",
-      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.20.4"
+      "size_bytes": 37968376,
+      "sha256": "e5ffa61c6b259625a37e7662df1adf1f0cc5d8837f27bb81b35952bf976a914f",
+      "url": "https://github.com/qdrant/qdrant/releases/download/v1.21.0/qdrant-x86_64.AppImage",
+      "release_url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0"
     }
   ],
   "faiss": [
@@ -2731,12 +2646,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "2.0.0-beta.28",
-      "file_name": "khoj-2.0.0-beta.28.zip",
+      "version": "2.0.0",
+      "file_name": "khoj-2.0.0.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/khoj-ai/khoj/archive/refs/tags/2.0.0-beta.28.zip",
-      "release_url": "https://github.com/khoj-ai/khoj/releases/tag/2.0.0-beta.28",
+      "url": "https://github.com/khoj-ai/khoj/archive/refs/tags/2.0.0.zip",
+      "release_url": "https://github.com/khoj-ai/khoj/releases/tag/2.0.0",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -2757,32 +2672,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "release-5.6.2",
-      "file_name": "darktable-5.6.2-win64.exe",
-      "size_bytes": 138844821,
-      "sha256": "7f7a1eabcd0a1b548dcfacac842c8203fc85a4175697fb09f90bb891c8931edd",
-      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-win64.exe",
-      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2"
+      "version": "release-5.8.0",
+      "file_name": "darktable-5.8.0-win64.exe",
+      "size_bytes": 150672808,
+      "sha256": "0ae2931bd4b073a044d310b8d3e4b9499f772ab93b0c9b40fa7275ea6d0a5b89",
+      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-win64.exe",
+      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.8.0"
     },
     {
       "platform": "macos",
       "architecture": "arm64",
-      "version": "release-5.6.2",
-      "file_name": "darktable-5.6.2-arm64.dmg",
-      "size_bytes": 88884896,
-      "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
-      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
-      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2"
+      "version": "release-5.8.0",
+      "file_name": "darktable-5.8.0-arm64.dmg",
+      "size_bytes": 114583854,
+      "sha256": "2f00950dfbd24a56048d642c4b1fa1c7a97c0209d28d9483f2a4c40332dd1cf6",
+      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-arm64.dmg",
+      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.8.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "release-5.6.2",
-      "file_name": "Darktable-5.6.2-x86_64.AppImage",
-      "size_bytes": 178346488,
-      "sha256": "4b0d1c737a2a18c7d8afb81aa3daaf25930bbe541dda98e6354dabd5c2e4dc36",
-      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/Darktable-5.6.2-x86_64.AppImage",
-      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2"
+      "version": "release-5.8.0",
+      "file_name": "Darktable-5.8.0-x86_64.AppImage",
+      "size_bytes": 185870840,
+      "sha256": "62dd003880061ca3840ec5087bfbf0a3873afffde55fedbd992a3a91d9607346",
+      "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/Darktable-5.8.0-x86_64.AppImage",
+      "release_url": "https://github.com/darktable-org/darktable/releases/tag/release-5.8.0"
     }
   ],
   "rawtherapee": [
@@ -2899,12 +2814,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v11.7",
-      "file_name": "ilias-v11.7.zip",
+      "version": "v11.8",
+      "file_name": "ilias-v11.8.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/ilias-elearning/ilias/archive/refs/tags/v11.7.zip",
-      "release_url": "https://github.com/ILIAS-eLearning/ILIAS/releases/tag/v11.7",
+      "url": "https://github.com/ilias-elearning/ilias/archive/refs/tags/v11.8.zip",
+      "release_url": "https://github.com/ILIAS-eLearning/ILIAS/releases/tag/v11.8",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3061,32 +2976,32 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v3.7.24",
-      "file_name": "Joplin-Setup-3.7.24.exe",
-      "size_bytes": 368947560,
-      "sha256": "9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9",
-      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-Setup-3.7.24.exe",
-      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.24"
+      "version": "v3.7.27",
+      "file_name": "Joplin-Setup-3.7.27.exe",
+      "size_bytes": 368936880,
+      "sha256": "b05fc4b5655ff0710163901b6753ab2dff85afbbfa95462b447afe0ac995f947",
+      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-Setup-3.7.27.exe",
+      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.27"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v3.7.24",
-      "file_name": "Joplin-3.7.24.dmg",
-      "size_bytes": 209105237,
-      "sha256": "62a567c1101d0dc9db64625987265026f36217ae163e851bfe7b687dca314d02",
-      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.dmg",
-      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.24"
+      "version": "v3.7.27",
+      "file_name": "Joplin-3.7.27.dmg",
+      "size_bytes": 209112357,
+      "sha256": "fe03293923fbb1bac883e5977ce5103cf55af549fa33b1acdb6de0e4dc59f8d0",
+      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.dmg",
+      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.27"
     },
     {
       "platform": "linux",
       "architecture": "universal",
-      "version": "v3.7.24",
-      "file_name": "Joplin-3.7.24.AppImage",
-      "size_bytes": 207407075,
-      "sha256": "64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584",
-      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.AppImage",
-      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.24"
+      "version": "v3.7.27",
+      "file_name": "Joplin-3.7.27.AppImage",
+      "size_bytes": 207403448,
+      "sha256": "c015ff90600864ce4498b2a56166a86fbfef1afc5b4e7f0e294f1c9cefc89b57",
+      "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.AppImage",
+      "release_url": "https://github.com/laurent22/joplin/releases/tag/v3.7.27"
     },
     {
       "platform": "android",
@@ -3103,12 +3018,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v3.9.1-beta.2",
-      "file_name": "siyuan-v3.9.1-beta.2.zip",
+      "version": "v3.9.1-rc.1",
+      "file_name": "siyuan-v3.9.1-rc.1.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/siyuan-note/siyuan/archive/refs/tags/v3.9.1-beta.2.zip",
-      "release_url": "https://github.com/siyuan-note/siyuan/releases/tag/v3.9.1-beta.2",
+      "url": "https://github.com/siyuan-note/siyuan/archive/refs/tags/v3.9.1-rc.1.zip",
+      "release_url": "https://github.com/siyuan-note/siyuan/releases/tag/v3.9.1-rc.1",
       "source": "GitHub source archive",
       "artifact": "source"
     },
@@ -3127,12 +3042,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v2026.12.17-canary.904",
-      "file_name": "affine-v2026.12.17-canary.904.zip",
+      "version": "v2026.12.22-canary.905",
+      "file_name": "affine-v2026.12.22-canary.905.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/toeverything/affine/archive/refs/tags/v2026.12.17-canary.904.zip",
-      "release_url": "https://github.com/toeverything/AFFiNE/releases/tag/v2026.12.17-canary.904",
+      "url": "https://github.com/toeverything/affine/archive/refs/tags/v2026.12.22-canary.905.zip",
+      "release_url": "https://github.com/toeverything/AFFiNE/releases/tag/v2026.12.22-canary.905",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3247,42 +3162,42 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v2.8.0",
-      "file_name": "Vikunja.Desktop-v2.8.0.msi",
-      "size_bytes": 129032192,
-      "sha256": "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6",
-      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/Vikunja.Desktop-v2.8.0.msi",
-      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0"
+      "version": "v2.9.1",
+      "file_name": "Vikunja.Desktop-v2.9.1.msi",
+      "size_bytes": 130768896,
+      "sha256": "829d76f7302fe8360839dabd36fdf5981616dc268cd8fbfa68ec3001cb1518e5",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.9.1/Vikunja.Desktop-v2.9.1.msi",
+      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.9.1"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v2.8.0",
-      "file_name": "Vikunja.Desktop-v2.8.0.dmg",
-      "size_bytes": 121798897,
-      "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
-      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/Vikunja.Desktop-v2.8.0.dmg",
-      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0"
+      "version": "v2.9.1",
+      "file_name": "Vikunja.Desktop-v2.9.1.dmg",
+      "size_bytes": 124647512,
+      "sha256": "cd9e1a7b59a49063d3c9724135ce3b931bdccb479a293efe6924056f3547d836",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.9.1/Vikunja.Desktop-v2.9.1.dmg",
+      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.9.1"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v2.8.0",
-      "file_name": "veans-v2.8.0-x86_64.deb",
-      "size_bytes": 9263726,
-      "sha256": "39bcbfa318623dcf9d7991bd0b242dd4821cb9e99a768336c56b8e9822ab420f",
-      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-x86_64.deb",
-      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0"
+      "version": "v2.9.1",
+      "file_name": "vikunja-v2.9.1-x86_64.deb",
+      "size_bytes": 54953194,
+      "sha256": "df7a57a374cf5b9cc9fd5da422ede4f5bdfe80ecf4bfcbe72b6a0f796fb46c57",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.9.1/vikunja-v2.9.1-x86_64.deb",
+      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.9.1"
     },
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v2.8.0",
-      "file_name": "veans-v2.8.0-aarch64.apk",
-      "size_bytes": 8310301,
-      "sha256": "e5dd8fb927f9479804921f7f14e502b777f506d14a05c2c2ebd51f58529a81d2",
-      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-aarch64.apk",
-      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0"
+      "architecture": "universal",
+      "version": "v2.9.1",
+      "file_name": "Vikunja.Desktop-v2.9.1.apk",
+      "size_bytes": 128675313,
+      "sha256": "e924cfbc5898ff33043479421a4dc9034f36c140588924c51c5a975b6aa7b34c",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.9.1/Vikunja.Desktop-v2.9.1.apk",
+      "release_url": "https://github.com/go-vikunja/vikunja/releases/tag/v2.9.1"
     }
   ],
   "focalboard": [
@@ -3311,12 +3226,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v1.5.2",
-      "file_name": "plane-v1.5.2.zip",
+      "version": "v1.5.3",
+      "file_name": "plane-v1.5.3.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/makeplane/plane/archive/refs/tags/v1.5.2.zip",
-      "release_url": "https://github.com/makeplane/plane/releases/tag/v1.5.2",
+      "url": "https://github.com/makeplane/plane/archive/refs/tags/v1.5.3.zip",
+      "release_url": "https://github.com/makeplane/plane/releases/tag/v1.5.3",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3381,12 +3296,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v3.9.3",
-      "file_name": "radicale-v3.9.3.zip",
+      "version": "v3.9.4",
+      "file_name": "radicale-v3.9.4.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/kozea/radicale/archive/refs/tags/v3.9.3.zip",
-      "release_url": "https://github.com/Kozea/Radicale/releases/tag/v3.9.3",
+      "url": "https://github.com/kozea/radicale/archive/refs/tags/v3.9.4.zip",
+      "release_url": "https://github.com/Kozea/Radicale/releases/tag/v3.9.4",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3418,13 +3333,13 @@
   "immich": [
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v3.4.3",
-      "file_name": "app-arm64-v8a-release.apk",
-      "size_bytes": 71851869,
-      "sha256": "41c8666be7f9f2afdfa21d834b443ad0b1081d9af0bf3987c7118d9ad44cfc01",
-      "url": "https://github.com/immich-app/immich/releases/download/v3.4.3/app-arm64-v8a-release.apk",
-      "release_url": "https://github.com/immich-app/immich/releases/tag/v3.4.3"
+      "architecture": "universal",
+      "version": "v4.0.1",
+      "file_name": "app-release.apk",
+      "size_bytes": 194118975,
+      "sha256": "6fbdbcb7f18fa8678c83b7ab06cd12e84e9c341cd2b6f1d002d3cbf21f390a0a",
+      "url": "https://github.com/immich-app/immich/releases/download/v4.0.1/app-release.apk",
+      "release_url": "https://github.com/immich-app/immich/releases/tag/v4.0.1"
     }
   ],
   "filestash": [
@@ -3445,12 +3360,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "4.1.19",
-      "file_name": "node-red-4.1.19.zip",
+      "version": "4.1.20",
+      "file_name": "node-red-4.1.20.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/node-red/node-red/archive/refs/tags/4.1.19.zip",
-      "release_url": "https://github.com/node-red/node-red/releases/tag/4.1.19",
+      "url": "https://github.com/node-red/node-red/archive/refs/tags/4.1.20.zip",
+      "release_url": "https://github.com/node-red/node-red/releases/tag/4.1.20",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3459,12 +3374,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v2026.11.30",
-      "file_name": "huginn-v2026.11.30.zip",
+      "version": "v2026.12.21",
+      "file_name": "huginn-v2026.12.21.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/huginn/huginn/archive/refs/tags/v2026.11.30.zip",
-      "release_url": "https://github.com/huginn/huginn/releases/tag/v2026.11.30",
+      "url": "https://github.com/huginn/huginn/archive/refs/tags/v2026.12.21.zip",
+      "release_url": "https://github.com/huginn/huginn/releases/tag/v2026.12.21",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3487,12 +3402,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "helm-v4.9.9",
-      "file_name": "trigger.dev-helm-v4.9.9.zip",
+      "version": "helm-v4.9.10",
+      "file_name": "trigger.dev-helm-v4.9.10.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/triggerdotdev/trigger.dev/archive/refs/tags/helm-v4.9.9.zip",
-      "release_url": "https://github.com/triggerdotdev/trigger.dev/releases/tag/helm-v4.9.9",
+      "url": "https://github.com/triggerdotdev/trigger.dev/archive/refs/tags/helm-v4.9.10.zip",
+      "release_url": "https://github.com/triggerdotdev/trigger.dev/releases/tag/helm-v4.9.10",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3501,44 +3416,44 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v0.14.3",
-      "file_name": "activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
-      "size_bytes": 44261204,
-      "sha256": "8b805abf933f1a57b8944f8af8515667cee61ffb82daac8f19e1740a363a5e88",
-      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
-      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3"
+      "version": "v0.14.5",
+      "file_name": "activitywatch-tauri-v0.14.5-windows-x86_64-setup.exe",
+      "size_bytes": 44449309,
+      "sha256": "597fd538134bf8e2c4fd53ca115b544e7ea194f1d1c3720672cb670312c9bf12",
+      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-windows-x86_64-setup.exe",
+      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v0.14.3",
-      "file_name": "activitywatch-tauri-v0.14.3-macos-x86_64.dmg",
-      "size_bytes": 57384881,
-      "sha256": "ea30a60f30391d7bcb78af2ab76f660b0270e1816c3d0f1bdd7a1288439e909d",
-      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-macos-x86_64.dmg",
-      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3"
+      "version": "v0.14.5",
+      "file_name": "activitywatch-tauri-v0.14.5-macos-x86_64.dmg",
+      "size_bytes": 57690343,
+      "sha256": "d08c23a3ab4f3a6b97c1099be597cbf57049b13f70e2df22528cc773aca685cd",
+      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-macos-x86_64.dmg",
+      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v0.14.3",
+      "version": "v0.14.5",
       "file_name": "activitywatch-linux-x86_64-manylinux_2_28.AppImage",
-      "size_bytes": 97540600,
-      "sha256": "53462354522cb4c718a5cbbe561fd41bf5e110d83c85e59a2565e89f7820d2b4",
-      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-linux-x86_64-manylinux_2_28.AppImage",
-      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3"
+      "size_bytes": 98023928,
+      "sha256": "11865b37271faa6d76bc7891fd43cbb6a0c61111aa0da596718f23fe091d9642",
+      "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-linux-x86_64-manylinux_2_28.AppImage",
+      "release_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5"
     }
   ],
   "kimai": [
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "2.75.0",
-      "file_name": "kimai-2.75.0.zip",
+      "version": "2.77.0",
+      "file_name": "kimai-2.77.0.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/kimai/kimai/archive/refs/tags/2.75.0.zip",
-      "release_url": "https://github.com/kimai/kimai/releases/tag/2.75.0",
+      "url": "https://github.com/kimai/kimai/archive/refs/tags/2.77.0.zip",
+      "release_url": "https://github.com/kimai/kimai/releases/tag/2.77.0",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3547,12 +3462,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v5.55.2",
-      "file_name": "habitica-v5.55.2.zip",
+      "version": "v5.55.4",
+      "file_name": "habitica-v5.55.4.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/habitrpg/habitica/archive/refs/tags/v5.55.2.zip",
-      "release_url": "https://github.com/HabitRPG/habitica/releases/tag/v5.55.2",
+      "url": "https://github.com/habitrpg/habitica/archive/refs/tags/v5.55.4.zip",
+      "release_url": "https://github.com/HabitRPG/habitica/releases/tag/v5.55.4",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -3609,7 +3524,7 @@
       "architecture": "x64",
       "version": "1.12.37",
       "file_name": "Element Setup.exe",
-      "size_bytes": 211617456,
+      "size_bytes": 211650736,
       "sha256": null,
       "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup.exe",
       "release_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.37",
@@ -3621,7 +3536,7 @@
       "architecture": "universal",
       "version": "1.12.37",
       "file_name": "Element.dmg",
-      "size_bytes": 287741035,
+      "size_bytes": 287809196,
       "sha256": null,
       "url": "https://packages.element.io/desktop/install/macos/Element.dmg",
       "release_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.37",
@@ -3827,12 +3742,12 @@
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v3.3.27",
-      "file_name": "etherpad_3.3.27-1_amd64.deb",
-      "size_bytes": 44164314,
-      "sha256": "2eacd461f9002b8f98b64c037cef0b6be326112448e0261a9c20d6078794c9e9",
-      "url": "https://github.com/ether/etherpad/releases/download/v3.3.27/etherpad_3.3.27-1_amd64.deb",
-      "release_url": "https://github.com/ether/etherpad/releases/tag/v3.3.27"
+      "version": "v3.3.30",
+      "file_name": "etherpad_3.3.30-1_amd64.deb",
+      "size_bytes": 44318352,
+      "sha256": "8f1de0266e16a4a3ab7d2a0a1d75fb040abdf2ebc5b5126f2a8aae46949b2c69",
+      "url": "https://github.com/ether/etherpad/releases/download/v3.3.30/etherpad_3.3.30-1_amd64.deb",
+      "release_url": "https://github.com/ether/etherpad/releases/tag/v3.3.30"
     }
   ],
   "hedgedoc": [
@@ -3867,32 +3782,32 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v32.8.8",
-      "file_name": "draw.io-32.8.8-windows-installer.exe",
-      "size_bytes": 146921584,
-      "sha256": "e9406e20236830d4b5b25599203bc169c7ba661a5d3b31b5d4cb42e35b4af506",
-      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-32.8.8-windows-installer.exe",
-      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
+      "version": "v33.0.6",
+      "file_name": "draw.io-33.0.6-windows-installer.exe",
+      "size_bytes": 147110184,
+      "sha256": "49bd1b98f9f0770863799569aa981e9f20e7905b697c68e21f21732b126293d7",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6-windows-installer.exe",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v32.8.8",
-      "file_name": "draw.io-x64-32.8.8.dmg",
-      "size_bytes": 162852716,
-      "sha256": "05269713bed9ab2c813e235a81e6dd5f1355fa537b44bf59f9f29f4493d43d7a",
-      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-x64-32.8.8.dmg",
-      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
+      "version": "v33.0.6",
+      "file_name": "draw.io-x64-33.0.6.dmg",
+      "size_bytes": 163183064,
+      "sha256": "e4a53aa86fc1aa8b8dbfd16f47a69b8012cb8b0703affa45903bac6633d8f406",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-x64-33.0.6.dmg",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v32.8.8",
-      "file_name": "drawio-x86_64-32.8.8.AppImage",
-      "size_bytes": 157219750,
-      "sha256": "a67314709218cbafe2e78d9afe778e3f55f66b1f88914ea18f9033d8cc24985b",
-      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-x86_64-32.8.8.AppImage",
-      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8"
+      "version": "v33.0.6",
+      "file_name": "drawio-x86_64-33.0.6.AppImage",
+      "size_bytes": 157638694,
+      "sha256": "5c138863bc25f03a7e98b3b80e581ed6fcc8e7521c87e62846204cd6607b44d6",
+      "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-x86_64-33.0.6.AppImage",
+      "release_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6"
     }
   ],
   "homepage": [
@@ -3913,12 +3828,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v2.16.0",
-      "file_name": "homarr-v2.16.0.zip",
+      "version": "v2.17.1",
+      "file_name": "homarr-v2.17.1.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/homarr-labs/homarr/archive/refs/tags/v2.16.0.zip",
-      "release_url": "https://github.com/homarr-labs/homarr/releases/tag/v2.16.0",
+      "url": "https://github.com/homarr-labs/homarr/archive/refs/tags/v2.17.1.zip",
+      "release_url": "https://github.com/homarr-labs/homarr/releases/tag/v2.17.1",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4001,32 +3916,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v3.6.1",
+      "version": "v3.6.2",
       "file_name": "Stirling-PDF-windows-x86_64.msi",
-      "size_bytes": 234655744,
-      "sha256": "3ca37ee5fcb5d5de17ee31de1d91eac3913837298303801109d5041c0e752d52",
-      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.1/Stirling-PDF-windows-x86_64.msi",
-      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1"
+      "size_bytes": 233762816,
+      "sha256": "592fec47e753e60c72260e40cf8dc41339649461b4548fb0c10fb1a9f6068419",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.2/Stirling-PDF-windows-x86_64.msi",
+      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.2"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v3.6.1",
+      "version": "v3.6.2",
       "file_name": "Stirling-PDF-macos-universal.dmg",
-      "size_bytes": 295192845,
-      "sha256": "24c9f2f2212540179b4fb3d819dfc8fa346f8c2212f08b4077e91858469761ef",
-      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.1/Stirling-PDF-macos-universal.dmg",
-      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1"
+      "size_bytes": 294810422,
+      "sha256": "85934b9c98b0197eadc49f2780e4249b6223b23f4e1ad6c3fcea0668495a1e9c",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.2/Stirling-PDF-macos-universal.dmg",
+      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.2"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v3.6.1",
+      "version": "v3.6.2",
       "file_name": "Stirling-PDF-linux-x86_64.AppImage",
-      "size_bytes": 321165816,
-      "sha256": "0f84bfdc36ab05785a38e1e089425336e44772e0384d19f834705f44faf1692b",
-      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.1/Stirling-PDF-linux-x86_64.AppImage",
-      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1"
+      "size_bytes": 320285176,
+      "sha256": "12282921a2373aed2c8c3cf334d79dc05e5f0370f6b57be8128e8b402d3fe0b4",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.2/Stirling-PDF-linux-x86_64.AppImage",
+      "release_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.2"
     }
   ],
   "marktext": [
@@ -4065,12 +3980,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v3.6.2",
-      "file_name": "paperless-ngx-v3.6.2.zip",
+      "version": "v3.6.3",
+      "file_name": "paperless-ngx-v3.6.3.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/paperless-ngx/paperless-ngx/archive/refs/tags/v3.6.2.zip",
-      "release_url": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.2",
+      "url": "https://github.com/paperless-ngx/paperless-ngx/archive/refs/tags/v3.6.3.zip",
+      "release_url": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.3",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4079,32 +3994,32 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "desktop-v2026.11.1",
-      "file_name": "bit-Bitwarden-Installer-2026.11.1.exe",
-      "size_bytes": 733768,
-      "sha256": "371b83d99a8351b1ff3ab017b464c822947b39f2d49e6518734cd37d2c85953b",
-      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-Installer-2026.11.1.exe",
-      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1"
+      "version": "desktop-v2026.11.2",
+      "file_name": "bit-Bitwarden-Installer-2026.11.2.exe",
+      "size_bytes": 733776,
+      "sha256": "65157dea2e151991def58700d8ccd0728d10873c84867c9d4a54319403cb81ca",
+      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-Installer-2026.11.2.exe",
+      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "desktop-v2026.11.1",
-      "file_name": "bit-Bitwarden-2026.11.1-universal.dmg",
-      "size_bytes": 311500882,
-      "sha256": "102234b4408734c88aa42a2e9b7eb32f90ea02c3384b1a449a5c34872218b731",
-      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
-      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1"
+      "version": "desktop-v2026.11.2",
+      "file_name": "bit-Bitwarden-2026.11.2-universal.dmg",
+      "size_bytes": 311507943,
+      "sha256": "80cef91d20762d4454a90f576b3b176b92429d6b580b6f8816899689f6dea1c5",
+      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-universal.dmg",
+      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "desktop-v2026.11.1",
-      "file_name": "bit-Bitwarden-2026.11.1-x86_64.AppImage",
-      "size_bytes": 164796927,
-      "sha256": "169bd1fc8467ed5ca2a04784beca06b04d1e7b413dd36a21c56c84b6ebf51edc",
-      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-x86_64.AppImage",
-      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1"
+      "version": "desktop-v2026.11.2",
+      "file_name": "bit-Bitwarden-2026.11.2-x86_64.AppImage",
+      "size_bytes": 164800909,
+      "sha256": "55cca1ae2de34e50037fecb7baf94de43e7aaf7409fb715cc944b7850fb43e78",
+      "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-x86_64.AppImage",
+      "release_url": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2"
     },
     {
       "platform": "android",
@@ -4133,12 +4048,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "1.37.5",
-      "file_name": "vaultwarden-1.37.5.zip",
+      "version": "1.38.0",
+      "file_name": "vaultwarden-1.38.0.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.37.5.zip",
-      "release_url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5",
+      "url": "https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.38.0.zip",
+      "release_url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4158,43 +4073,23 @@
   "brave": [
     {
       "platform": "windows",
-      "architecture": "universal",
-      "version": "v1.101.66",
-      "file_name": "BraveBrowserSetup.exe",
-      "size_bytes": 1276768,
-      "sha256": "5ac5545c1a1f069e0eb2e5672a2fd31b5a3ef041f0c6f8b8396341eea63522c2",
-      "url": "https://github.com/brave/brave-browser/releases/download/v1.101.66/BraveBrowserSetup.exe",
-      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.101.66"
-    },
-    {
-      "platform": "macos",
       "architecture": "x64",
-      "version": "v1.101.66",
-      "file_name": "Brave-Browser-x64.dmg",
-      "size_bytes": 277825727,
-      "sha256": "0db52a7fd633880d80923e8ebe0ca0cf6d3baa8ba3bbf309bbd3902f52db5626",
-      "url": "https://github.com/brave/brave-browser/releases/download/v1.101.66/Brave-Browser-x64.dmg",
-      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.101.66"
-    },
-    {
-      "platform": "linux",
-      "architecture": "x64",
-      "version": "v1.101.66",
-      "file_name": "brave-browser_1.101.66_amd64.deb",
-      "size_bytes": 160016752,
-      "sha256": "3b0c6aceb730f6dc9345a5b26d13fb68759dc687ca42dda3af52fe27f7675b04",
-      "url": "https://github.com/brave/brave-browser/releases/download/v1.101.66/brave-browser_1.101.66_amd64.deb",
-      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.101.66"
+      "version": "v1.103.53",
+      "file_name": "brave-origin-v1.103.53-win32-x64.zip",
+      "size_bytes": 235662440,
+      "sha256": null,
+      "url": "https://github.com/brave/brave-browser/releases/download/v1.103.53/brave-origin-v1.103.53-win32-x64.zip",
+      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.103.53"
     },
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v1.102.71",
+      "architecture": "universal",
+      "version": "v1.103.53",
       "file_name": "Bravearm64Universal.apk",
-      "size_bytes": 223697238,
-      "sha256": "7dfb75fba801245b7f08e266c0be9c1657d88e9360e1b94fd82dbbf26c3c26ea",
-      "url": "https://github.com/brave/brave-browser/releases/download/v1.102.71/Bravearm64Universal.apk",
-      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.102.71"
+      "size_bytes": 225536666,
+      "sha256": "86bb6992b389b6718a42293c50ba102af8e5c8ab373318fbdf0058ef563c7563",
+      "url": "https://github.com/brave/brave-browser/releases/download/v1.103.53/Bravearm64Universal.apk",
+      "release_url": "https://github.com/brave/brave-browser/releases/tag/v1.103.53"
     }
   ],
   "firefox": [
@@ -4202,10 +4097,10 @@
       "platform": "windows",
       "architecture": "x64",
       "version": "",
-      "file_name": "Firefox Setup 162.0.1.exe",
-      "size_bytes": 97467448,
+      "file_name": "Firefox Setup 162.0.2.exe",
+      "size_bytes": 97443160,
       "sha256": null,
-      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/win64/en-US/Firefox%20Setup%20162.0.1.exe",
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/win64/en-US/Firefox%20Setup%20162.0.2.exe",
       "release_url": "https://github.com/mozilla-firefox/firefox/releases",
       "source": null,
       "artifact": null
@@ -4214,10 +4109,10 @@
       "platform": "macos",
       "architecture": "universal",
       "version": "",
-      "file_name": "Firefox 162.0.1.dmg",
-      "size_bytes": 168809807,
+      "file_name": "Firefox 162.0.2.dmg",
+      "size_bytes": 168844096,
       "sha256": null,
-      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/mac/en-US/Firefox%20162.0.1.dmg",
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
       "release_url": "https://github.com/mozilla-firefox/firefox/releases",
       "source": null,
       "artifact": null
@@ -4226,43 +4121,13 @@
       "platform": "linux",
       "architecture": "x64",
       "version": "",
-      "file_name": "firefox-162.0.1.tar.xz",
-      "size_bytes": 93126232,
+      "file_name": "firefox-162.0.2.tar.xz",
+      "size_bytes": 93081132,
       "sha256": null,
-      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/linux-x86_64/en-US/firefox-162.0.1.tar.xz",
+      "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/linux-x86_64/en-US/firefox-162.0.2.tar.xz",
       "release_url": "https://github.com/mozilla-firefox/firefox/releases",
       "source": null,
       "artifact": null
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-arm64-v8a.apk",
-      "size_bytes": 139301019,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-arm64-v8a/fenix-162.0.2.multi.android-arm64-v8a.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-armeabi-v7a.apk",
-      "size_bytes": 135807171,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-armeabi-v7a/fenix-162.0.2.multi.android-armeabi-v7a.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-x86_64.apk",
-      "size_bytes": 144650335,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-x86_64/fenix-162.0.2.multi.android-x86_64.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
     },
     {
       "platform": "android",
@@ -4323,12 +4188,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "1.77.4",
-      "file_name": "ublock-1.77.4.zip",
+      "version": "1.78.0",
+      "file_name": "ublock-1.78.0.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/gorhill/ublock/archive/refs/tags/1.77.4.zip",
-      "release_url": "https://github.com/gorhill/uBlock/releases/tag/1.77.4",
+      "url": "https://github.com/gorhill/ublock/archive/refs/tags/1.78.0.zip",
+      "release_url": "https://github.com/gorhill/uBlock/releases/tag/1.78.0",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4473,12 +4338,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v25.12.6",
-      "file_name": "openwrt-v25.12.6.zip",
+      "version": "v25.12.7",
+      "file_name": "openwrt-v25.12.7.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/openwrt/openwrt/archive/refs/tags/v25.12.6.zip",
-      "release_url": "https://github.com/openwrt/openwrt/releases/tag/v25.12.6",
+      "url": "https://github.com/openwrt/openwrt/archive/refs/tags/v25.12.7.zip",
+      "release_url": "https://github.com/openwrt/openwrt/releases/tag/v25.12.7",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4487,32 +4352,32 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v1.0.2",
+      "version": "v1.0.3",
       "file_name": "AdGuardHome_windows_amd64.zip",
-      "size_bytes": 12039315,
+      "size_bytes": 12067217,
       "sha256": null,
-      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_windows_amd64.zip",
-      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2"
+      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_windows_amd64.zip",
+      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v1.0.2",
+      "version": "v1.0.3",
       "file_name": "AdGuardHome_darwin_amd64.zip",
-      "size_bytes": 12984117,
+      "size_bytes": 13022200,
       "sha256": null,
-      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_darwin_amd64.zip",
-      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2"
+      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_darwin_amd64.zip",
+      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v1.0.2",
+      "version": "v1.0.3",
       "file_name": "AdGuardHome_linux_amd64.tar.gz",
-      "size_bytes": 12908374,
+      "size_bytes": 12940616,
       "sha256": null,
-      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_linux_amd64.tar.gz",
-      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2"
+      "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_linux_amd64.tar.gz",
+      "release_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3"
     }
   ],
   "suricata": [
@@ -4655,12 +4520,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v1.189.0",
-      "file_name": "semgrep-v1.189.0.zip",
+      "version": "v1.190.0",
+      "file_name": "semgrep-v1.190.0.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/semgrep/semgrep/archive/refs/tags/v1.189.0.zip",
-      "release_url": "https://github.com/semgrep/semgrep/releases/tag/v1.189.0",
+      "url": "https://github.com/semgrep/semgrep/archive/refs/tags/v1.190.0.zip",
+      "release_url": "https://github.com/semgrep/semgrep/releases/tag/v1.190.0",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4701,12 +4566,12 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v2.8.0",
+      "version": "v2.8.1",
       "file_name": "osv-scanner_windows_amd64.exe",
-      "size_bytes": 63972352,
-      "sha256": "ab2fb619a98d3288f99d275e4076054abf70d0acdc79b27a88c083533d2aed47",
-      "url": "https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_windows_amd64.exe",
-      "release_url": "https://github.com/google/osv-scanner/releases/tag/v2.8.0"
+      "size_bytes": 64193024,
+      "sha256": "aa70d283726977941ff7a0f227601f763b359b68d81f24e8514e7fe7b90809af",
+      "url": "https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_windows_amd64.exe",
+      "release_url": "https://github.com/google/osv-scanner/releases/tag/v2.8.1"
     }
   ],
   "lynis": [
@@ -4727,12 +4592,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v5.0.0",
-      "file_name": "wazuh-v5.0.0.zip",
+      "version": "v4.14.12",
+      "file_name": "wazuh-v4.14.12.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/wazuh/wazuh/archive/refs/tags/v5.0.0.zip",
-      "release_url": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0",
+      "url": "https://github.com/wazuh/wazuh/archive/refs/tags/v4.14.12.zip",
+      "release_url": "https://github.com/wazuh/wazuh/releases/tag/v4.14.12",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -4767,42 +4632,42 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v7.1.7",
+      "version": "v7.1.10",
       "file_name": "simplex-desktop-windows-x86_64.msi",
-      "size_bytes": 224722944,
-      "sha256": "d5b7517120522af7d742ccab051a06cb7f1dd0b3e657f024c339ed6bd984b995",
-      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.7/simplex-desktop-windows-x86_64.msi",
-      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7"
+      "size_bytes": 224739328,
+      "sha256": "a750260de75796027b6066ec0b9ad560768797fca875f056b80dc1db7982000b",
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.10/simplex-desktop-windows-x86_64.msi",
+      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.10"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "v7.1.7",
+      "version": "v7.1.10",
       "file_name": "simplex-desktop-macos-x86_64.dmg",
-      "size_bytes": 269353048,
-      "sha256": "55cfcc7fd3494e689e46168fa75ba21f9bc4e252c78628f914a4277354966d62",
-      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.7/simplex-desktop-macos-x86_64.dmg",
-      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7"
+      "size_bytes": 269433987,
+      "sha256": "3d7c60b29275bd2705f155beb809ffa602fc1fea7bf4ef6cc21211f8974b6345",
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.10/simplex-desktop-macos-x86_64.dmg",
+      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.10"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v7.1.7",
+      "version": "v7.1.10",
       "file_name": "simplex-desktop-x86_64.AppImage",
-      "size_bytes": 294898168,
-      "sha256": "e0c3d5fb7c21f5195d0e7aec20f8c21d586fc31298d674d8262a192bde8b94c7",
-      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.7/simplex-desktop-x86_64.AppImage",
-      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7"
+      "size_bytes": 294881784,
+      "sha256": "84d1fe6eb4e29eb97c5b636e33a8452e5260c32b329c434476bdb5bd42da683c",
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.10/simplex-desktop-x86_64.AppImage",
+      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.10"
     },
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v7.1.7",
-      "file_name": "simplex-aarch64.apk",
-      "size_bytes": 93361833,
-      "sha256": "98630f27fd8736901b9c9a0c798e87ce6d27bdc00699c25f0f9731089fef761d",
-      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.7/simplex-aarch64.apk",
-      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7"
+      "architecture": "universal",
+      "version": "v7.1.10",
+      "file_name": "simplex.apk",
+      "size_bytes": 93365929,
+      "sha256": "8240ff68c2ee53fc87d198150000875d2b5167af8fa830ea3283de0fa1ccac62",
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.10/simplex.apk",
+      "release_url": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.10"
     }
   ],
   "briar": [
@@ -4849,7 +4714,7 @@
       "architecture": "x64",
       "version": "",
       "file_name": "jami-all_amd64.deb",
-      "size_bytes": 386115640,
+      "size_bytes": 386164660,
       "sha256": null,
       "url": "https://dl.jami.net/ring-manual/ubuntu_24.04/jami-all_amd64.deb",
       "release_url": "https://github.com/savoirfairelinux/jami-client-android/releases",
@@ -4951,12 +4816,12 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v0.102.3290",
-      "file_name": "PowerToysSetup-0.102.3290.0-x64.exe",
-      "size_bytes": 304273568,
-      "sha256": "7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28",
-      "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe",
-      "release_url": "https://github.com/microsoft/PowerToys/releases/tag/v0.102.3290"
+      "version": "v0.103.3551",
+      "file_name": "PowerToysSetup-0.103.3551.0-x64.exe",
+      "size_bytes": 315738496,
+      "sha256": "6ec94b191a316722beb02034fb001b7b6e1304cb77ddfceac946708e9336149e",
+      "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-x64.exe",
+      "release_url": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3551"
     }
   ],
   "sharex": [
@@ -5001,12 +4866,12 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "3.5.1",
-      "file_name": "EverythingToolbar-3.5.1-x64.exe",
-      "size_bytes": 18961536,
-      "sha256": "1723f5be91e5b48ba3efeb5eac8be894fb6f0f6f55b76b87ed86ecee6475976a",
-      "url": "https://github.com/srwi/EverythingToolbar/releases/download/3.5.1/EverythingToolbar-3.5.1-x64.exe",
-      "release_url": "https://github.com/srwi/EverythingToolbar/releases/tag/3.5.1"
+      "version": "3.6.0",
+      "file_name": "EverythingToolbar-3.6.0-x64.exe",
+      "size_bytes": 18987608,
+      "sha256": "96390357b7ab7294064c6a5c7d91227c6adef621aaf7f5ab9a8c123d536dfc97",
+      "url": "https://github.com/srwi/EverythingToolbar/releases/download/3.6.0/EverythingToolbar-3.6.0-x64.exe",
+      "release_url": "https://github.com/srwi/EverythingToolbar/releases/tag/3.6.0"
     }
   ],
   "peazip": [
@@ -5166,13 +5031,13 @@
   "obtainium": [
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v1.7.5",
-      "file_name": "app-arm64-v8a-fdroid-release.apk",
-      "size_bytes": 34089646,
-      "sha256": "908750298d14ad3a3c5b026f6a6c058ad96b28cf597b29adc983cf1e08d397f9",
-      "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-fdroid-release.apk",
-      "release_url": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5"
+      "architecture": "universal",
+      "version": "v1.7.6",
+      "file_name": "app-fdroid-release.apk",
+      "size_bytes": 93769141,
+      "sha256": "39129aa70a7f39b3256924c0e3f58aa0b0310a6ed7b36fdb567c1065da4bc4c3",
+      "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-fdroid-release.apk",
+      "release_url": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.6"
     }
   ],
   "kde-connect": [
@@ -5255,12 +5120,12 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v1.25.3131.0",
-      "file_name": "Microsoft.WindowsTerminal_1.25.3131.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip",
-      "size_bytes": 42866579,
+      "version": "v1.25.3521.0",
+      "file_name": "Microsoft.WindowsTerminal_1.25.3521.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip",
+      "size_bytes": 43048607,
       "sha256": null,
-      "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip",
-      "release_url": "https://github.com/microsoft/terminal/releases/tag/v1.25.3131.0"
+      "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3521.0/Microsoft.WindowsTerminal_1.25.3521.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip",
+      "release_url": "https://github.com/microsoft/terminal/releases/tag/v1.25.3521.0"
     }
   ],
   "unigetui": [
@@ -5301,12 +5166,12 @@
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v2.0.34",
-      "file_name": "AutoHotkey_2.0.34_setup.exe",
-      "size_bytes": 3739648,
-      "sha256": "68f4de71e14841972faa9589fd1b9666eaf1d6922a80e9ee11e2c678728351a6",
-      "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.34/AutoHotkey_2.0.34_setup.exe",
-      "release_url": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.34"
+      "version": "v2.0.35",
+      "file_name": "AutoHotkey_2.0.35_setup.exe",
+      "size_bytes": 3739136,
+      "sha256": "f2ec36daffff4b3c27985700a9abe9936e1bd09031b2f30d2758bbae7ebdc7da",
+      "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.35/AutoHotkey_2.0.35_setup.exe",
+      "release_url": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.35"
     }
   ],
   "copyq": [
@@ -5705,12 +5570,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "v6.6",
-      "file_name": "pi-hole-v6.6.zip",
+      "version": "v6.7",
+      "file_name": "pi-hole-v6.7.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/pi-hole/pi-hole/archive/refs/tags/v6.6.zip",
-      "release_url": "https://github.com/pi-hole/pi-hole/releases/tag/v6.6",
+      "url": "https://github.com/pi-hole/pi-hole/archive/refs/tags/v6.7.zip",
+      "release_url": "https://github.com/pi-hole/pi-hole/releases/tag/v6.7",
       "source": "GitHub source archive",
       "artifact": "source"
     }
@@ -5813,12 +5678,12 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "2.8.6",
-      "file_name": "MPC-HC.2.8.6.x64.exe",
-      "size_bytes": 23252631,
-      "sha256": "12163aeec51d62f8a2fa24abea08ff4fa38b4030bcf558241953d944594f25a9",
-      "url": "https://github.com/clsid2/mpc-hc/releases/download/2.8.6/MPC-HC.2.8.6.x64.exe",
-      "release_url": "https://github.com/clsid2/mpc-hc/releases/tag/2.8.6"
+      "version": "2.8.7",
+      "file_name": "MPC-HC.2.8.7.x64.exe",
+      "size_bytes": 24004341,
+      "sha256": "fd08fc63aa583472b1cd36ff9a29029570b27a246d4b06dc0dd402d622de72ef",
+      "url": "https://github.com/clsid2/mpc-hc/releases/download/2.8.7/MPC-HC.2.8.7.x64.exe",
+      "release_url": "https://github.com/clsid2/mpc-hc/releases/tag/2.8.7"
     }
   ],
   "kodi": [
@@ -5842,26 +5707,6 @@
       "size_bytes": 68167494,
       "sha256": "34e7526705a038fa12f70161d0c1cc38f10deb0fee305b46fbd46ff015d05b44",
       "url": "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk",
-      "release_url": "https://kodi.tv/download/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "21.3-Omega",
-      "file_name": "kodi-21.3-Omega-armeabi-v7a.apk",
-      "size_bytes": 67832726,
-      "sha256": "12d75e895649f68f217e42c2d881a94fd3177d7b9a7937825852aed545520cc8",
-      "url": "https://mirrors.kodi.tv/releases/android/arm/kodi-21.3-Omega-armeabi-v7a.apk",
-      "release_url": "https://kodi.tv/download/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "x86",
-      "version": "21.3-Omega",
-      "file_name": "kodi-21.3-Omega-x86.apk",
-      "size_bytes": 69837353,
-      "sha256": "cf53a43522743f937ec0644991c625da0796d5705fb2081bd005430927fe7755",
-      "url": "https://mirrors.kodi.tv/releases/android/x86/kodi-21.3-Omega-x86.apk",
       "release_url": "https://kodi.tv/download/android/"
     }
   ],
@@ -5941,6 +5786,16 @@
       "sha256": null,
       "url": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-Ubuntu20.04.AppImage",
       "release_url": "https://github.com/wezterm/wezterm/releases/tag/20240203-110809-5046fc22"
+    },
+    {
+      "platform": "android",
+      "architecture": "universal",
+      "version": "20230408-112425-69ae8472",
+      "file_name": "wezterm-alpine3.15-20230408.112425-r0.apk",
+      "size_bytes": 48643227,
+      "sha256": null,
+      "url": "https://github.com/wezterm/wezterm/releases/download/20230408-112425-69ae8472/wezterm-alpine3.15-20230408.112425-r0.apk",
+      "release_url": "https://github.com/wezterm/wezterm/releases/tag/20230408-112425-69ae8472"
     }
   ],
   "prism-launcher": [
@@ -6227,44 +6082,44 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "v33.4.2",
+      "version": "v33.4.3",
       "file_name": "posh-windows-amd64.exe",
-      "size_bytes": 15194896,
-      "sha256": "7b1b5ad40df59c2fe39eb87edb44b335f5d006634d521ad02d17886f585c4aa4",
-      "url": "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v33.4.2/posh-windows-amd64.exe",
-      "release_url": "https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.2"
+      "size_bytes": 15193360,
+      "sha256": "43e326d6ff7bfdc4c0dfd4ef4a9a42829b85569161bcec9f9ea135060c6b5552",
+      "url": "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v33.4.3/posh-windows-amd64.exe",
+      "release_url": "https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.3"
     }
   ],
   "uv": [
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "0.13.17",
+      "version": "0.14.0",
       "file_name": "uv-x86_64-pc-windows-msvc.zip",
-      "size_bytes": 16144625,
+      "size_bytes": 15809813,
       "sha256": null,
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-pc-windows-msvc.zip",
-      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+      "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip",
+      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.14.0"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "0.13.17",
+      "version": "0.14.0",
       "file_name": "uv-x86_64-apple-darwin.tar.gz",
-      "size_bytes": 17971446,
+      "size_bytes": 17705571,
       "sha256": null,
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-apple-darwin.tar.gz",
-      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+      "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-apple-darwin.tar.gz",
+      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.14.0"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "0.13.17",
+      "version": "0.14.0",
       "file_name": "uv-x86_64-unknown-linux-gnu.tar.gz",
-      "size_bytes": 17621584,
+      "size_bytes": 17300110,
       "sha256": null,
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz",
-      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+      "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.14.0"
     }
   ],
   "nerd-fonts": [
@@ -6295,64 +6150,64 @@
     {
       "platform": "windows",
       "architecture": "x64",
-      "version": "26.3.0",
-      "file_name": "dbeaver-ce-26.3.0-windows-x86_64.exe",
-      "size_bytes": 116368768,
-      "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d",
-      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-x86_64.exe",
-      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0"
+      "version": "26.3.1",
+      "file_name": "dbeaver-ce-26.3.1-windows-x86_64.exe",
+      "size_bytes": 119845168,
+      "sha256": "2a637e912596569340cacdc53d03bb1812e4b1265f4f33a5119d733fa204d4d2",
+      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-x86_64.exe",
+      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1"
     },
     {
       "platform": "macos",
       "architecture": "x64",
-      "version": "26.3.0",
-      "file_name": "dbeaver-ce-26.3.0-macos-x86_64.dmg",
-      "size_bytes": 127240822,
-      "sha256": "50482819bc13f917c248f415d63c0a9731e85bff05c5e10b48803ff9149dc5dc",
-      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-macos-x86_64.dmg",
-      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0"
+      "version": "26.3.1",
+      "file_name": "dbeaver-ce-26.3.1-macos-x86_64.dmg",
+      "size_bytes": 133468744,
+      "sha256": "8f0b31d62b63ab481957ee129463b922e45e817effad256722a4a26aec0c24eb",
+      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-macos-x86_64.dmg",
+      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "26.3.0",
-      "file_name": "dbeaver-ce-26.3.0-linux-x86_64.deb",
-      "size_bytes": 130474918,
-      "sha256": "cfc1a3b7d62ecf98c1d5e270c7d0d7c68bded7576eeb3ad11a8aad23bf242189",
-      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-x86_64.deb",
-      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0"
+      "version": "26.3.1",
+      "file_name": "dbeaver-ce-26.3.1-linux-x86_64.deb",
+      "size_bytes": 136678792,
+      "sha256": "42f27e20e6adcb8652e5177a46a2cee10e7693e7d74894b5b6043da07ffb2a88",
+      "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-x86_64.deb",
+      "release_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1"
     }
   ],
   "beekeeper-studio": [
     {
       "platform": "windows",
       "architecture": "universal",
-      "version": "v6.3.5",
-      "file_name": "Beekeeper-Studio-Setup-6.3.5.exe",
-      "size_bytes": 282391128,
-      "sha256": "56cc64d3955282284ec32d734c85565071c8500e4f53f218fd868c52cefff86e",
-      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-Setup-6.3.5.exe",
-      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5"
+      "version": "v6.3.6",
+      "file_name": "Beekeeper-Studio-Setup-6.3.6.exe",
+      "size_bytes": 282390728,
+      "sha256": "40845b410b0b5ce9c8e070a72ff98088054bd48109835101c7bc6a738c2d0f27",
+      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.6/Beekeeper-Studio-Setup-6.3.6.exe",
+      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.6"
     },
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v6.3.5",
-      "file_name": "Beekeeper-Studio-6.3.5.dmg",
-      "size_bytes": 384206104,
-      "sha256": "07d652ad3be0a0e7afdb4a35901e82eef1068d3f7b4c0bda728eceeab52713f4",
-      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5.dmg",
-      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5"
+      "version": "v6.3.6",
+      "file_name": "Beekeeper-Studio-6.3.6.dmg",
+      "size_bytes": 384198341,
+      "sha256": "7a34fc0721d047cc683780596e0f5054e0c84ab51a9be767039516d9d7d65fc4",
+      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.6/Beekeeper-Studio-6.3.6.dmg",
+      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.6"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v6.3.5",
-      "file_name": "beekeeper-studio_6.3.5_amd64.deb",
-      "size_bytes": 274664180,
-      "sha256": "0a936496c9efe57aca2360cdb2f620a6bbdfa7dd4e729ae125359ed549b8b897",
-      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/beekeeper-studio_6.3.5_amd64.deb",
-      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5"
+      "version": "v6.3.6",
+      "file_name": "beekeeper-studio_6.3.6_amd64.deb",
+      "size_bytes": 274580244,
+      "sha256": "26451c38972837b5d7fada6b050ad1f23c1ee1118952b6994dbe9f122e9e609e",
+      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.6/beekeeper-studio_6.3.6_amd64.deb",
+      "release_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.6"
     }
   ],
   "hoppscotch": [
@@ -6419,22 +6274,22 @@
     {
       "platform": "macos",
       "architecture": "universal",
-      "version": "v26.9.58.18-stable",
+      "version": "v26.8.72.6-lts",
       "file_name": "clickhouse-macos.zip",
-      "size_bytes": 246662589,
+      "size_bytes": 239938427,
       "sha256": null,
-      "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.9.58.18-stable/clickhouse-macos.zip",
-      "release_url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.58.18-stable"
+      "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.72.6-lts/clickhouse-macos.zip",
+      "release_url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.72.6-lts"
     },
     {
       "platform": "linux",
       "architecture": "x64",
-      "version": "v26.9.58.18-stable",
-      "file_name": "clickhouse-client_26.9.58.18_amd64.deb",
-      "size_bytes": 428692,
-      "sha256": "d645dae3c3fc7fc27e783bec4b6c94b44e48499eedc7f626128311875b2ecbb2",
-      "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.9.58.18-stable/clickhouse-client_26.9.58.18_amd64.deb",
-      "release_url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.58.18-stable"
+      "version": "v26.8.72.6-lts",
+      "file_name": "clickhouse-client_26.8.72.6_amd64.deb",
+      "size_bytes": 312828,
+      "sha256": "90ae202a2ac96cd9e05d097780152a4d1a9facd5fb7d382690149957c7a623e7",
+      "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.72.6-lts/clickhouse-client_26.8.72.6_amd64.deb",
+      "release_url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.72.6-lts"
     }
   ],
   "neo4j": [
@@ -6497,12 +6352,12 @@
     {
       "platform": "android",
       "architecture": "universal",
-      "version": "photos-v1.3.72",
-      "file_name": "ente-photos-v1.3.72.apk",
-      "size_bytes": 312535061,
-      "sha256": "cbf51cac788bb313249029ee9ed4bd282673cc2013c5dc83d94235ba57436696",
-      "url": "https://github.com/ente/ente/releases/download/photos-v1.3.72/ente-photos-v1.3.72.apk",
-      "release_url": "https://github.com/ente/ente/releases/tag/photos-v1.3.72"
+      "version": "locker-v1.0.15",
+      "file_name": "ente-locker-v1.0.15.apk",
+      "size_bytes": 232249965,
+      "sha256": "1eb0e73c5496d4c5a542b316040a7cc2b7ad42070a2b2f230c922d04b8012590",
+      "url": "https://github.com/ente/ente/releases/download/locker-v1.0.15/ente-locker-v1.0.15.apk",
+      "release_url": "https://github.com/ente/ente/releases/tag/locker-v1.0.15"
     }
   ],
   "orbot": [
@@ -6843,12 +6698,12 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "2026.12.2",
-      "file_name": "core-2026.12.2.zip",
+      "version": "2026.12.3",
+      "file_name": "core-2026.12.3.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/home-assistant/core/archive/refs/tags/2026.12.2.zip",
-      "release_url": "https://github.com/home-assistant/core/releases/tag/2026.12.2",
+      "url": "https://github.com/home-assistant/core/archive/refs/tags/2026.12.3.zip",
+      "release_url": "https://github.com/home-assistant/core/releases/tag/2026.12.3",
       "source": "GitHub source archive",
       "artifact": "source"
     },
@@ -6867,50 +6722,17 @@
     {
       "platform": "source",
       "architecture": "universal",
-      "version": "2026.12.1",
-      "file_name": "esphome-2026.12.1.zip",
+      "version": "2026.12.2",
+      "file_name": "esphome-2026.12.2.zip",
       "size_bytes": null,
       "sha256": null,
-      "url": "https://github.com/esphome/esphome/archive/refs/tags/2026.12.1.zip",
-      "release_url": "https://github.com/esphome/esphome/releases/tag/2026.12.1",
+      "url": "https://github.com/esphome/esphome/archive/refs/tags/2026.12.2.zip",
+      "release_url": "https://github.com/esphome/esphome/releases/tag/2026.12.2",
       "source": "GitHub source archive",
       "artifact": "source"
     }
   ],
   "t8rin-imagetoolbox": [
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-arm64-v8a.apk",
-      "size_bytes": 117873788,
-      "sha256": "6e3a7376ccf022314a1d665d66c8f6c96f29f930c90f2142aaf2cac528797aa5",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-arm64-v8a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-armeabi-v7a.apk",
-      "size_bytes": 108551406,
-      "sha256": "78d97e8e7c9644bc84a095aa3cbda92154fb46f6ecdd0acffccffac888302bae",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-armeabi-v7a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-x86_64.apk",
-      "size_bytes": 131800017,
-      "sha256": "0c0eee5fa233ff5e534b7398242bec367a643f9d0f179cf1cf8bfefd36c7ff70",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-x86_64.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
     {
       "platform": "android",
       "architecture": "universal",
@@ -6921,39 +6743,6 @@
       "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-universal.apk",
       "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
       "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-arm64-v8a.apk",
-      "size_bytes": 107826476,
-      "sha256": "7df1317a461dd46fba91225b098e4fb24b69118e3bedd641f8072e26aecd3c30",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-arm64-v8a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-armeabi-v7a.apk",
-      "size_bytes": 99700122,
-      "sha256": "38fc042e5564b52da3e2b494d5d375dd47a27c6726d0df942800972d62ba6ef2",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-armeabi-v7a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-x86_64.apk",
-      "size_bytes": 121687175,
-      "sha256": "6133f997cf71ae0f9c1f50a3d288663006a7b000555dfeaa2c3d60168aeeeb3a",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-x86_64.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
     },
     {
       "platform": "android",

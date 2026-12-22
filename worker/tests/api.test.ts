@@ -136,22 +136,26 @@ describe("system, catalog, and trust surfaces", () => {
     expect(search.data.results.length).toBeLessThanOrEqual(5);
   });
 
-  it("exposes all official BitChord Android builds and newly added Android apps", async () => {
+  it("exposes universal Android APKs and newly added Android apps", async () => {
     const { response, data } = await jsonApi<Record<string, any>>("/api/apps/bitchord");
     expect(response.status).toBe(200);
     expect(data.platforms).toContain("Android");
     const android = data.direct_downloads.filter(
       (item: Record<string, any>) => item.platform === "android",
     );
-    expect(android).toHaveLength(8);
-    expect(android.filter((item: Record<string, any>) => item.variant === "Android TV")).toHaveLength(4);
+    expect(android).toHaveLength(2);
+    expect(android.filter((item: Record<string, any>) => item.variant === "Android TV")).toHaveLength(1);
     expect(
-      android.some(
-        (item: Record<string, any>) => item.architecture === "universal" && !item.variant,
-      ),
+      android.every((item: Record<string, any>) => item.architecture === "universal"),
     ).toBe(true);
-    expect(android.some((item: Record<string, any>) => item.architecture === "armv7")).toBe(true);
-    expect(android.some((item: Record<string, any>) => item.architecture === "x64")).toBe(true);
+    expect(android.some((item: Record<string, any>) => item.architecture === "arm64")).toBe(false);
+
+    const notesnook = await jsonApi<Record<string, any>>("/api/apps/notesnook");
+    const notesnookAndroid = notesnook.data.direct_downloads.filter(
+      (item: Record<string, any>) => item.platform === "android",
+    );
+    // Only an architecture-specific split exists, so keep exactly one fallback.
+    expect(notesnookAndroid).toHaveLength(1);
 
     const jellyfin = await jsonApi<Record<string, any>>("/api/apps/jellyfin");
     expect(jellyfin.response.status).toBe(200);

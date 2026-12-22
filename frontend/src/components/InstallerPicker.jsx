@@ -70,16 +70,24 @@ function normalizedVersion(value) {
 function preferredBuild(builds) {
   const architecture = detectArchitecture();
   const primary = builds.filter((item) => !item.variant);
-  const pool = primary.length ? primary : builds;
-  return (
-    (architecture && pool.find((item) => item.architecture === architecture)) ||
-    (architecture && builds.find((item) => item.architecture === architecture)) ||
-    pool.find((item) => item.architecture === "universal") ||
-    builds.find((item) => item.architecture === "universal") ||
-    pool.find((item) => item.architecture === "x64") ||
-    builds.find((item) => item.architecture === "x64") ||
-    builds[0]
-  );
+  const pools = primary.length ? [primary, builds] : [builds];
+  // Universal packages work on every device, so never default to an arm64 or
+  // other architecture-specific build when a universal one is offered.
+  for (const pool of pools) {
+    const universal = pool.find((item) => item.architecture === "universal");
+    if (universal) return universal;
+  }
+  if (architecture) {
+    for (const pool of pools) {
+      const match = pool.find((item) => item.architecture === architecture);
+      if (match) return match;
+    }
+  }
+  for (const pool of pools) {
+    const x64 = pool.find((item) => item.architecture === "x64");
+    if (x64) return x64;
+  }
+  return builds[0];
 }
 
 function directBuildKey(build) {

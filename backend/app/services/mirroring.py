@@ -88,6 +88,10 @@ class MirrorResult:
 
 def detect_architecture(file_name: str) -> str | None:
     lowered = file_name.lower()
+    # A universal package works on every architecture, even when its filename
+    # also mentions a target architecture (for example Bravearm64Universal.apk).
+    if any(token in lowered for token in ("universal", "all-arch", "all_arch")):
+        return None
     for arch, tokens in ARCH_TOKENS.items():
         if any(token in lowered for token in tokens):
             return arch
@@ -129,23 +133,27 @@ def _score_asset(file_name: str, platform: str, architecture: str | None) -> int
     if architecture and detected:
         score += 12 if detected == architecture else -70
     elif platform == "android":
-        # Most phones are arm64; x86/x86_64 APKs are emulator or Chromebook builds.
-        if detected == "arm64":
-            score += 12
+        # Prefer one universal APK over arm64/x64/armv7 splits whenever possible.
+        universal_apk = any(
+            token in lowered
+            for token in ("universal", "all-arch", "all_arch", "generic")
+        )
+        if universal_apk:
+            score += 20
+        elif detected is None:
+            score += 14
+        elif detected == "arm64":
+            score += 6
         elif detected == "armv7":
-            score += 4
+            score += 2
         elif detected in {"x64", "x86"}:
             score -= 40
-        if not architecture and (
-            "universal" in lowered or "all-arch" in lowered
-        ):
-            score += 12
     elif detected == "x64":
         score += 10
     elif detected == "x86":
         score -= 6
     elif detected == "arm64":
-        score -= 20
+        score -= 30
 
     return score
 

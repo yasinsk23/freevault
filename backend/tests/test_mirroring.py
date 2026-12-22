@@ -152,8 +152,8 @@ def test_select_android_apk():
     )
     selected = select_installer_asset(android, "android", "arm64")
     assert selected is not None
-    assert selected.asset["name"] == "app-arm64-v8a-release.apk"
-    assert selected.architecture == "arm64"
+    assert selected.asset["name"] == "app-universal.apk"
+    assert selected.architecture is None
 
     universal = _release([_asset("app-universal.apk")])
     assert select_installer_asset(universal, "android").asset["name"] == "app-universal.apk"
@@ -199,6 +199,8 @@ def test_detect_architecture():
     assert detect_architecture("HandBrake-1.11.2-x86_64-Win_GUI.exe") == "x64"
     assert detect_architecture("App-arm64-v8a-release.apk") == "arm64"
     assert detect_architecture("App-armeabi-v7a-release.apk") == "armv7"
+    assert detect_architecture("Bravearm64Universal.apk") is None
+    assert detect_architecture("Natron-2.5.0-MacOSX106-Universal-i386-x86_64.dmg") is None
     assert detect_architecture("App.exe") is None
 
 

@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.database import SessionLocal, init_db  # noqa: E402
+from app.direct_downloads import prune_downloads  # noqa: E402
 from app.integrations.github import GitHubClient, GitHubError  # noqa: E402
 from app.models import Application  # noqa: E402
 from app.services.mirroring import (  # noqa: E402
@@ -263,7 +264,13 @@ def release_entries(app: Application, releases: list[dict]) -> dict[str, dict]:
     usable.sort(key=lambda item: item.get("published_at") or 0, reverse=True)
 
     entries: dict[str, dict] = {}
-    for platform in target_platforms(app):
+    platforms = target_platforms(app)
+    # Many desktop projects also publish an Android APK without listing Android
+    # as a catalog platform. Always inspect releases for one so as many apps as
+    # possible offer a direct .apk download.
+    if "android" not in platforms:
+        platforms.append("android")
+    for platform in platforms:
         selected = None
         for release in usable:
             if not release.get("version"):
@@ -401,7 +408,10 @@ def clean_version(value: str | None) -> str:
 
 
 async def directory_links(client: httpx.AsyncClient, url: str) -> list[str]:
-    response = await client.get(url)
+    try:
+        response = await client.get(url)
+    except httpx.HTTPError:
+        return []
     if response.status_code != 200:
         return []
     return sorted(set(re.findall(r'href="([^"]+)"', response.text)))
@@ -458,9 +468,9 @@ async def official_entries(
                 entry(
                     app,
                     "macos",
-                    f"https://download.gimp.org/gimp/v{major_minor}/macos/gimp-{version}-arm64.dmg",
+                    f"https://download.gimp.org/gimp/v{major_minor}/macos/gimp-{version}-x86_64.dmg",
                     version=version,
-                    architecture="arm64",
+                    architecture="x64",
                 ),
             ]
         )
@@ -539,9 +549,9 @@ async def official_entries(
                 entry(
                     app,
                     "macos",
-                    f"{base}/macos/stable/v{version}/arm64/jellyfin_{version}-arm64.dmg",
+                    f"{base}/macos/stable/v{version}/amd64/jellyfin_{version}-amd64.dmg",
                     version=version,
-                    architecture="arm64",
+                    architecture="x64",
                 ),
                 entry(
                     app,
@@ -802,7 +812,10 @@ async def fdroid_entry(client: httpx.AsyncClient, app: Application) -> dict | No
     package = FDROID_PACKAGES.get(app.slug)
     if not package:
         return None
-    response = await client.get(f"https://f-droid.org/api/v1/packages/{package}")
+    try:
+        response = await client.get(f"https://f-droid.org/api/v1/packages/{package}")
+    except httpx.HTTPError:
+        return None
     if response.status_code != 200:
         return None
     payload = response.json()
@@ -888,6 +901,17 @@ async def verify_entries(
 async def main() -> None:
     init_db()
     db = SessionLocal()
+    # The local SQLite seed can lag behind catalog entries added in production
+    # (for example by discovery). Keep those existing entries instead of
+    # dropping them when regenerating from the local database.
+    existing_catalog: dict[str, list[dict]] = {}
+    if OUT.exists():
+        try:
+            loaded = json.loads(OUT.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                existing_catalog = loaded
+        except ValueError:
+            existing_catalog = {}
     data: dict[str, list[dict]] = {}
     source_fallbacks: dict[str, dict] = {}
     errors: list[tuple[str, str]] = []
@@ -947,7 +971,12 @@ async def main() -> None:
                             entries[platform] = extra_entries[platform]
                             missing.remove(platform)
 
-                for item in await official_entries(client, app):
+                try:
+                    official_items = await official_entries(client, app)
+                except httpx.HTTPError as exc:
+                    official_items = []
+                    errors.append((app.slug, f"official: {type(exc).__name__}"))
+                for item in official_items:
                     if item["platform"] not in entries:
                         entries[item["platform"]] = item
 
@@ -974,9 +1003,12 @@ async def main() -> None:
                 items = list(entries.values())
                 curated_android = CURATED_ANDROID.get(app.slug)
                 if curated_android:
+                    android_items = prune_downloads(
+                        [dict(item) for item in curated_android]
+                    )
                     items = [
                         item for item in items if item.get("platform") != "android"
-                    ] + [dict(item) for item in curated_android]
+                    ] + android_items
                 if items:
                     data[app.slug] = items
 
@@ -1005,6 +1037,13 @@ async def main() -> None:
                     errors.append((slug, f"dead source link {reason}: {url}"))
     finally:
         db.close()
+
+    local_slugs = {app.slug for app in apps}
+    for slug, items in existing_catalog.items():
+        if slug not in local_slugs and slug not in data and items:
+            data[slug] = prune_downloads(
+                [dict(item) for item in items if isinstance(item, dict)]
+            )
 
     for items in data.values():
         counts.update(item["platform"] for item in items)

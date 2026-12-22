@@ -43,6 +43,61 @@ PLATFORM_EXTENSIONS: dict[str, tuple[str, ...]] = {
 
 PLATFORM_ORDER = ("windows", "android", "macos", "linux")
 
+# When a publisher ships only architecture-specific builds, keep one necessary
+# fallback instead of listing arm64/x64/armv7 variants side by side.
+ANDROID_FALLBACK_ARCH = ("arm64", "armv7", "x64", "x86")
+DESKTOP_FALLBACK_ARCH = ("x64", "arm64", "x86", "armv7")
+
+
+def _is_universal(architecture: object) -> bool:
+    value = str(architecture or "").strip().lower()
+    return value in {"", "universal", "any", "all"}
+
+
+def prune_downloads(items: list[dict]) -> list[dict]:
+    """Keep universal packages, or one necessary architecture per variant.
+
+    Universal APKs are preferred over arm64/x64/armv7 splits. Desktop platforms
+    keep x64/universal builds and only fall back to arm64 when no portable
+    alternative exists. Distinct variants (for example Android TV, Libre, FOSS)
+    are still kept separately.
+    """
+
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for item in items:
+        key = (
+            str(item.get("platform") or "").lower(),
+            str(item.get("variant") or "").strip().lower(),
+        )
+        groups.setdefault(key, []).append(item)
+
+    kept: list[dict] = []
+    for group in groups.values():
+        universal = next(
+            (item for item in group if _is_universal(item.get("architecture"))),
+            None,
+        )
+        if universal is not None:
+            kept.append(universal)
+            continue
+        platform = str(group[0].get("platform") or "").lower()
+        order = ANDROID_FALLBACK_ARCH if platform == "android" else DESKTOP_FALLBACK_ARCH
+
+        def rank(item: dict) -> int:
+            value = str(item.get("architecture") or "").strip().lower()
+            return order.index(value) if value in order else len(order)
+
+        kept.append(min(group, key=rank))
+
+    kept.sort(
+        key=lambda entry: (
+            PLATFORM_ORDER.index(entry["platform"])
+            if entry["platform"] in PLATFORM_ORDER
+            else len(PLATFORM_ORDER)
+        )
+    )
+    return kept
+
 
 @lru_cache(maxsize=1)
 def _catalog() -> dict[str, list[dict]]:
@@ -84,14 +139,7 @@ def _catalog() -> dict[str, list[dict]]:
                 entry["variant"] = str(item["variant"])
             valid.append(entry)
         if valid:
-            valid.sort(
-                key=lambda entry: (
-                    PLATFORM_ORDER.index(entry["platform"])
-                    if entry["platform"] in PLATFORM_ORDER
-                    else len(PLATFORM_ORDER)
-                )
-            )
-            catalog[slug] = valid
+            catalog[slug] = prune_downloads(valid)
     return catalog
 
 

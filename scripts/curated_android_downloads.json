@@ -12,36 +12,6 @@
     },
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_arm64-v8a.apk",
-      "size_bytes": 50569645,
-      "sha256": "04b8d95ed2ae46b6b3e55da2871b2dd8f397903a60e2d9772a74bebd5cb3b3a7",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_arm64-v8a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_armeabi-v7a.apk",
-      "size_bytes": 43836543,
-      "sha256": "5f59c7e7eda5f79e7e5465ef4cde12a343899bede1a5cad197c054374c8df80a",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_armeabi-v7a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "v1.11.1",
-      "file_name": "BitChord-v1.11.1_x86_64.apk",
-      "size_bytes": 53050526,
-      "sha256": "420e46bd8c1347264caa02b9a243cdd09283b51eaaab73e19e1300a6152e9b8a",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChord-v1.11.1_x86_64.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
       "architecture": "universal",
       "variant": "Android TV",
       "version": "v1.11.1",
@@ -49,39 +19,6 @@
       "size_bytes": 74533923,
       "sha256": "b4ca6f6593539aec3b93c2f2c7febd683dc93c7abfdd254b8677aee3021ad13f",
       "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_arm64-v8a.apk",
-      "size_bytes": 39936307,
-      "sha256": "5f7f24e03199834a2fcb11b507c18f6362320c52aebd4eb1bd8bad4deba76fa5",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_arm64-v8a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_armeabi-v7a.apk",
-      "size_bytes": 34025617,
-      "sha256": "5713be4773c16483d3615878fb33f8e805af4766c607b1d84d432c1767109dd3",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_armeabi-v7a.apk",
-      "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "variant": "Android TV",
-      "version": "v1.11.1",
-      "file_name": "BitChordTV-v1.11.1_x86_64.apk",
-      "size_bytes": 42026138,
-      "sha256": "baa39eb55041c15246feb734335871cb2a7c2b8f7763532b8aa8c4b01e7edcb5",
-      "url": "https://github.com/kushagrasinghx/BitChord/releases/download/v1.11.1/BitChordTV-v1.11.1_x86_64.apk",
       "release_url": "https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11.1"
     }
   ],
@@ -220,36 +157,6 @@
   "anki": [
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "v2.25.3",
-      "file_name": "AnkiDroid-2.25.3-arm64-v8a.apk",
-      "size_bytes": 41173951,
-      "sha256": "68de13faf1819008946850aa7c7873f8d60f057ffa96dc2bb5b1ad1bade4df80",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "v2.25.3",
-      "file_name": "variant-abi-AnkiDroid-2.25.3-armeabi-v7a.apk",
-      "size_bytes": 36874895,
-      "sha256": "081f940d50de49d1cde03082d69101b6ce773e983f5648cabf2f98ed2768c015",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/variant-abi-AnkiDroid-2.25.3-armeabi-v7a.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "v2.25.3",
-      "file_name": "variant-abi-AnkiDroid-2.25.3-x86_64.apk",
-      "size_bytes": 43797921,
-      "sha256": "154101f06f4ba286248fa4a26863f759d3a1631bd4b1d6790503ec35a85edac7",
-      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/variant-abi-AnkiDroid-2.25.3-x86_64.apk",
-      "release_url": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3"
-    },
-    {
-      "platform": "android",
       "architecture": "universal",
       "version": "v2.25.3",
       "file_name": "AnkiDroid-2.25.3-full-universal.apk",
@@ -293,26 +200,6 @@
       "sha256": "34e7526705a038fa12f70161d0c1cc38f10deb0fee305b46fbd46ff015d05b44",
       "url": "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk",
       "release_url": "https://kodi.tv/download/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "21.3-Omega",
-      "file_name": "kodi-21.3-Omega-armeabi-v7a.apk",
-      "size_bytes": 67832726,
-      "sha256": "12d75e895649f68f217e42c2d881a94fd3177d7b9a7937825852aed545520cc8",
-      "url": "https://mirrors.kodi.tv/releases/android/arm/kodi-21.3-Omega-armeabi-v7a.apk",
-      "release_url": "https://kodi.tv/download/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "x86",
-      "version": "21.3-Omega",
-      "file_name": "kodi-21.3-Omega-x86.apk",
-      "size_bytes": 69837353,
-      "sha256": "cf53a43522743f937ec0644991c625da0796d5705fb2081bd005430927fe7755",
-      "url": "https://mirrors.kodi.tv/releases/android/x86/kodi-21.3-Omega-x86.apk",
-      "release_url": "https://kodi.tv/download/android/"
     }
   ],
   "wireguard": [
@@ -354,39 +241,6 @@
   "t8rin-imagetoolbox": [
     {
       "platform": "android",
-      "architecture": "arm64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-arm64-v8a.apk",
-      "size_bytes": 117873788,
-      "sha256": "6e3a7376ccf022314a1d665d66c8f6c96f29f930c90f2142aaf2cac528797aa5",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-arm64-v8a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-armeabi-v7a.apk",
-      "size_bytes": 108551406,
-      "sha256": "78d97e8e7c9644bc84a095aa3cbda92154fb46f6ecdd0acffccffac888302bae",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-armeabi-v7a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-x86_64.apk",
-      "size_bytes": 131800017,
-      "sha256": "0c0eee5fa233ff5e534b7398242bec367a643f9d0f179cf1cf8bfefd36c7ff70",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-x86_64.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "Standard"
-    },
-    {
-      "platform": "android",
       "architecture": "universal",
       "version": "4.2.0",
       "file_name": "image-toolbox-4.2.0-universal.apk",
@@ -395,39 +249,6 @@
       "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-universal.apk",
       "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
       "variant": "Standard"
-    },
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-arm64-v8a.apk",
-      "size_bytes": 107826476,
-      "sha256": "7df1317a461dd46fba91225b098e4fb24b69118e3bedd641f8072e26aecd3c30",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-arm64-v8a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-armeabi-v7a.apk",
-      "size_bytes": 99700122,
-      "sha256": "38fc042e5564b52da3e2b494d5d375dd47a27c6726d0df942800972d62ba6ef2",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-armeabi-v7a.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "4.2.0",
-      "file_name": "image-toolbox-4.2.0-foss-x86_64.apk",
-      "size_bytes": 121687175,
-      "sha256": "6133f997cf71ae0f9c1f50a3d288663006a7b000555dfeaa2c3d60168aeeeb3a",
-      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-x86_64.apk",
-      "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
-      "variant": "FOSS"
     },
     {
       "platform": "android",
@@ -442,36 +263,6 @@
     }
   ],
   "firefox": [
-    {
-      "platform": "android",
-      "architecture": "arm64",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-arm64-v8a.apk",
-      "size_bytes": 139301019,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-arm64-v8a/fenix-162.0.2.multi.android-arm64-v8a.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "armv7",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-armeabi-v7a.apk",
-      "size_bytes": 135807171,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-armeabi-v7a/fenix-162.0.2.multi.android-armeabi-v7a.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
-    },
-    {
-      "platform": "android",
-      "architecture": "x64",
-      "version": "162.0.2",
-      "file_name": "fenix-162.0.2.multi.android-x86_64.apk",
-      "size_bytes": 144650335,
-      "sha256": null,
-      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-x86_64/fenix-162.0.2.multi.android-x86_64.apk",
-      "release_url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/"
-    },
     {
       "platform": "android",
       "architecture": "universal",

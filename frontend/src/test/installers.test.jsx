@@ -297,9 +297,9 @@ describe("InstallerPicker", () => {
     const android = screen.getByRole("region", { name: "Android direct download" });
     expect(within(android).getByRole("link", { name: /download v1.11.1/i })).toHaveAttribute(
       "href",
-      directDownloads[1].url,
+      directDownloads[0].url,
     );
-    expect(within(android).getByText("Android · ARM64")).toBeInTheDocument();
+    expect(within(android).getByText("Android · Universal")).toBeInTheDocument();
 
     await user.selectOptions(
       within(android).getByLabelText("Android direct build"),

@@ -111,6 +111,34 @@ def test_catalog_loader_preserves_optional_variant(tmp_path, monkeypatch):
     assert catalog["bitchord"][0]["variant"] == "Android TV"
 
 
+def test_prune_downloads_prefers_universal_and_drops_extra_arm64_splits():
+    items = [
+        {"platform": "android", "architecture": "arm64", "file_name": "app-arm64.apk"},
+        {"platform": "android", "architecture": "armv7", "file_name": "app-armv7.apk"},
+        {"platform": "android", "architecture": "universal", "file_name": "app.apk"},
+        {"platform": "android", "architecture": "arm64", "variant": "TV", "file_name": "tv-arm64.apk"},
+        {"platform": "android", "architecture": "universal", "variant": "TV", "file_name": "tv.apk"},
+        {"platform": "android", "architecture": "arm64", "variant": "Split", "file_name": "split-arm64.apk"},
+        {"platform": "android", "architecture": "armv7", "variant": "Split", "file_name": "split-armv7.apk"},
+        {"platform": "macos", "architecture": "arm64", "file_name": "app-arm64.dmg"},
+        {"platform": "macos", "architecture": "universal", "file_name": "app.dmg"},
+    ]
+
+    pruned = direct_downloads.prune_downloads(items)
+    names = {(item.get("variant"), item["file_name"]) for item in pruned}
+
+    assert names == {
+        (None, "app.apk"),
+        ("TV", "tv.apk"),
+        ("Split", "split-arm64.apk"),
+        (None, "app.dmg"),
+    }
+    assert all(
+        not (item["platform"] == "android" and item["architecture"] == "arm64" and item.get("variant") is None)
+        for item in pruned
+    )
+
+
 def test_catalog_covers_the_whole_seeded_catalog():
     from app.seed_data import APPS
     from app.seed_extra import EXTRA_APPS

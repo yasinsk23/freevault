@@ -67,6 +67,11 @@ export interface MirrorResult {
 
 export function detectArchitecture(fileName: string): string | null {
   const lowered = fileName.toLowerCase();
+  // A universal package works on every architecture, even when its filename
+  // also mentions a target architecture (for example Bravearm64Universal.apk).
+  if (["universal", "all-arch", "all_arch"].some((token) => lowered.includes(token))) {
+    return null;
+  }
   for (const [arch, tokens] of Object.entries(ARCH_TOKENS)) {
     if (tokens.some((token) => lowered.includes(token))) return arch;
   }
@@ -115,15 +120,19 @@ function scoreAsset(fileName: string, platform: string, architecture: string | n
   if (architecture && detected) {
     score += detected === architecture ? 12 : -70;
   } else if (platform === "android") {
-    if (detected === "arm64") score += 12;
-    else if (detected === "armv7") score += 4;
+    const universalApk =
+      lowered.includes("universal") ||
+      lowered.includes("all-arch") ||
+      lowered.includes("all_arch") ||
+      lowered.includes("generic");
+    if (universalApk) score += 20;
+    else if (!detected) score += 14;
+    else if (detected === "arm64") score += 6;
+    else if (detected === "armv7") score += 2;
     else if (detected === "x64" || detected === "x86") score -= 40;
-    if (!architecture && (lowered.includes("universal") || lowered.includes("all-arch"))) {
-      score += 12;
-    }
   } else if (detected === "x64") score += 10;
   else if (detected === "x86") score -= 6;
-  else if (detected === "arm64") score -= 20;
+  else if (detected === "arm64") score -= 30;
 
   return score;
 }

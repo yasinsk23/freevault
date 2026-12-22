@@ -14,6 +14,10 @@ const PLATFORM_EXTENSIONS: Record<string, string[]> = {
 
 const PLATFORM_ORDER = ["windows", "android", "macos", "linux"];
 
+/** Preference order when a publisher only ships architecture-specific builds. */
+const ANDROID_FALLBACK_ARCH = ["arm64", "armv7", "x64", "x86"];
+const DESKTOP_FALLBACK_ARCH = ["x64", "arm64", "x86", "armv7"];
+
 export interface DirectDownloadOut {
   platform: string;
   architecture: string;
@@ -26,6 +30,64 @@ export interface DirectDownloadOut {
   release_url: string | null;
   source: string | null;
   artifact: string | null;
+}
+
+function isUniversalArchitecture(value: unknown): boolean {
+  const architecture = String(value || "").trim().toLowerCase();
+  return !architecture || architecture === "universal" || architecture === "any" || architecture === "all";
+}
+
+function variantKey(item: { platform: string; variant?: string | null }): string {
+  return `${item.platform}::${String(item.variant || "").trim().toLowerCase()}`;
+}
+
+/**
+ * Keep the most portable build per platform/variant.
+ *
+ * Universal packages (especially universal APKs) are always preferred. When a
+ * publisher only ships split builds, keep a single necessary architecture
+ * instead of listing arm64/x64/armv7 variants that most users do not need.
+ */
+export function pruneDirectDownloads<T extends DirectDownloadOut>(items: T[]): T[] {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const key = variantKey(item);
+    const group = groups.get(key) ?? [];
+    group.push(item);
+    groups.set(key, group);
+  }
+
+  const kept: T[] = [];
+  const rank =
+    (order: string[]) =>
+    (arch: string): number => {
+      const index = order.indexOf(arch.toLowerCase());
+      return index === -1 ? order.length : index;
+    };
+
+  for (const group of groups.values()) {
+    const universal = group.find((item) => isUniversalArchitecture(item.architecture));
+    if (universal) {
+      kept.push(universal);
+      continue;
+    }
+    const platform = group[0]?.platform || "";
+    const order = platform === "android" ? ANDROID_FALLBACK_ARCH : DESKTOP_FALLBACK_ARCH;
+    const ranked = [...group].sort(
+      (left, right) => rank(order)(left.architecture) - rank(order)(right.architecture),
+    );
+    kept.push(ranked[0]);
+  }
+
+  kept.sort((left, right) => {
+    const leftIndex = PLATFORM_ORDER.indexOf(left.platform);
+    const rightIndex = PLATFORM_ORDER.indexOf(right.platform);
+    return (
+      (leftIndex < 0 ? PLATFORM_ORDER.length : leftIndex) -
+      (rightIndex < 0 ? PLATFORM_ORDER.length : rightIndex)
+    );
+  });
+  return kept;
 }
 
 function buildCatalog(): Record<string, DirectDownloadOut[]> {
@@ -65,13 +127,7 @@ function buildCatalog(): Record<string, DirectDownloadOut[]> {
       });
     }
     if (!valid.length) continue;
-    valid.sort((left, right) => {
-      const leftIndex = PLATFORM_ORDER.indexOf(left.platform);
-      const rightIndex = PLATFORM_ORDER.indexOf(right.platform);
-      return (leftIndex < 0 ? PLATFORM_ORDER.length : leftIndex) -
-        (rightIndex < 0 ? PLATFORM_ORDER.length : rightIndex);
-    });
-    catalog[slug] = valid;
+    catalog[slug] = pruneDirectDownloads(valid);
   }
   return catalog;
 }
