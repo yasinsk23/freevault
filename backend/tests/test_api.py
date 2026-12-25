@@ -1,10 +1,12 @@
 from math import ceil
 
+from app.seed_curated import CURATED_APPS, CURATED_CATEGORIES, QUARANTINED_APPS
 from app.seed_data import APPS as SEED_APPS
 from app.seed_extra import EXTRA_APPS, EXTRA_CATEGORIES
 
-EXPECTED_APPS = len(SEED_APPS) + len(EXTRA_APPS)
-EXPECTED_CATEGORIES = 8 + len(EXTRA_CATEGORIES)
+EXPECTED_APPS = len(SEED_APPS) + len(EXTRA_APPS) + len(CURATED_APPS)
+EXPECTED_CATEGORIES = 8 + len(EXTRA_CATEGORIES) + len(CURATED_CATEGORIES)
+EXPECTED_TOTAL = EXPECTED_APPS + len(QUARANTINED_APPS)
 
 
 def test_health_endpoint_reports_seeded_catalog(client):
@@ -64,6 +66,9 @@ def test_search_is_case_insensitive(client):
 def test_categories_have_apps_each(client):
     categories = client.get("/api/categories").json()
     assert len(categories) == EXPECTED_CATEGORIES
+    assert {"games-play", "creative-experiments"}.issubset(
+        {category["slug"] for category in categories}
+    )
     assert all(category["application_count"] > 0 for category in categories)
     assert sum(category["application_count"] for category in categories) == EXPECTED_APPS
 
@@ -93,6 +98,7 @@ def test_application_detail_includes_release_and_alternatives(client):
 
 def test_quarantined_or_missing_applications_are_not_public(client):
     assert client.get("/api/apps/does-not-exist").status_code == 404
+    assert client.get("/api/apps/lights").status_code == 404
 
 
 def test_featured_and_recent_endpoints_return_published_apps(client):
@@ -122,13 +128,17 @@ def test_admin_stats_with_valid_token(client, admin_headers):
     assert response.status_code == 200
     payload = response.json()
     assert payload["published"] == EXPECTED_APPS
+    assert payload["quarantined"] == len(QUARANTINED_APPS)
     assert payload["categories"] == EXPECTED_CATEGORIES
-    assert payload["total_catalog"] == EXPECTED_APPS
+    assert payload["total_catalog"] == EXPECTED_TOTAL
 
 
 def test_admin_quarantine_and_audit_logs(client, admin_headers):
     quarantine = client.get("/api/admin/quarantine", headers=admin_headers).json()
-    assert quarantine == []
+    assert {item["slug"] for item in quarantine} == {
+        item["slug"] for item in QUARANTINED_APPS
+    }
+    assert all(item["verification_status"] == "quarantined" for item in quarantine)
 
     logs = client.get(
         "/api/admin/audit-logs", params={"limit": 200}, headers=admin_headers

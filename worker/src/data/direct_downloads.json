@@ -6755,5 +6755,1125 @@
       "release_url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.2.0",
       "variant": "FOSS"
     }
+  ],
+  "piskel": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v0.15.0",
+      "file_name": "piskel-v0.15.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/piskelapp/piskel/archive/refs/tags/v0.15.0.zip",
+      "release_url": "https://github.com/piskelapp/piskel/releases/tag/v0.15.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "2048": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "2048-master.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/gabrielecirulli/2048/archive/refs/heads/master.zip",
+      "release_url": "https://github.com/gabrielecirulli/2048",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "evolution-of-trust": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "trust-gh-pages.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/ncase/trust/archive/refs/heads/gh-pages.zip",
+      "release_url": "https://github.com/ncase/trust",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "magna-urbis": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "before-beta-2026-12-24",
+      "file_name": "magna-urbis-before-beta-2026-12-24.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/dunkean/magna-urbis/archive/refs/tags/before-beta-2026-12-24.zip",
+      "release_url": "https://github.com/dunkean/magna-urbis/releases/tag/before-beta-2026-12-24",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "audyn": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v2.1",
+      "file_name": "audyn-v2.1.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Privex-chat/audyn/archive/refs/tags/v2.1.zip",
+      "release_url": "https://github.com/Privex-chat/audyn/releases/tag/v2.1",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "send-them-a-mission": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "send-them-a-mission-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/shehjadnoor/send-them-a-mission/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/shehjadnoor/send-them-a-mission",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "squash-arena": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "squash-arena-master.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/losadgm/squash-arena/archive/refs/heads/master.zip",
+      "release_url": "https://github.com/losadgm/squash-arena",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "pose-dino-jump": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "pose-dino-jump-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/CS0059/pose-dino-jump/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/CS0059/pose-dino-jump",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "raffler": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.0",
+      "file_name": "raffler-v1.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/michaelchadwick/raffler/archive/refs/tags/v1.0.zip",
+      "release_url": "https://github.com/michaelchadwick/raffler/releases/tag/v1.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "osmosmjerka": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.53.8",
+      "file_name": "osmosmjerka-v1.53.8.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/bartekmp/osmosmjerka/archive/refs/tags/v1.53.8.zip",
+      "release_url": "https://github.com/bartekmp/osmosmjerka/releases/tag/v1.53.8",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "imposter": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "imposter-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/noluyorAbi/imposter/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/noluyorAbi/imposter",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "14-0-challenge": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.3.0",
+      "file_name": "the14-0challenge-v1.3.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/guptarakshit/the14-0challenge/archive/refs/tags/v1.3.0.zip",
+      "release_url": "https://github.com/guptarakshit/the14-0challenge/releases/tag/v1.3.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "open-trivia": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "Open-Trivia-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Gamedirection/Open-Trivia/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/Gamedirection/Open-Trivia",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "hearthlight": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.1.0",
+      "file_name": "hearthlight.github.io-v1.1.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Hearthlight/hearthlight.github.io/archive/refs/tags/v1.1.0.zip",
+      "release_url": "https://github.com/Hearthlight/hearthlight.github.io/releases/tag/v1.1.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "yacht-dice": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "yacht5dice-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/nikolaygekht/yacht5dice/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/nikolaygekht/yacht5dice",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "typepper": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v0.6.0",
+      "file_name": "typepper-v0.6.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/leodiegues/typepper/archive/refs/tags/v0.6.0.zip",
+      "release_url": "https://github.com/leodiegues/typepper/releases/tag/v0.6.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "ninja-name": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "ninja-name-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/waterrmalann/ninja-name/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/waterrmalann/ninja-name",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "pixel-pass": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "pixelpass-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/iromoto-dev/pixelpass/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/iromoto-dev/pixelpass",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "ascii-studio": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v3.3.0",
+      "file_name": "ascii-studio-v3.3.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/enabled404/ascii-studio/archive/refs/tags/v3.3.0.zip",
+      "release_url": "https://github.com/enabled404/ascii-studio/releases/tag/v3.3.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "cota": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v2.84.0",
+      "file_name": "cota-v2.84.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/mxchristian17/cota/archive/refs/tags/v2.84.0.zip",
+      "release_url": "https://github.com/mxchristian17/cota/releases/tag/v2.84.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "joy-ride": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "joy-ride-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/jakiestfu/joy-ride/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/jakiestfu/joy-ride",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "p5-web-editor": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v2.22.16",
+      "file_name": "p5.js-web-editor-v2.22.16.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/processing/p5.js-web-editor/archive/refs/tags/v2.22.16.zip",
+      "release_url": "https://github.com/processing/p5.js-web-editor/releases/tag/v2.22.16",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "little-toys": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "little-toys-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Sia-Archer/little-toys/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/Sia-Archer/little-toys",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "cybercity": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "CyberCity-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/MiguelCarino/CyberCity/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/MiguelCarino/CyberCity",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "sakura-fantasy": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "joya-2026",
+      "file_name": "sakura-fantasy-joya-2026.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/billpwchan/sakura-fantasy/archive/refs/tags/joya-2026.zip",
+      "release_url": "https://github.com/billpwchan/sakura-fantasy/releases/tag/joya-2026",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "utsuroi": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.0.0",
+      "file_name": "utsuroi-v1.0.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/billpwchan/utsuroi/archive/refs/tags/v1.0.0.zip",
+      "release_url": "https://github.com/billpwchan/utsuroi/releases/tag/v1.0.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "neon-zenith": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.0.0",
+      "file_name": "neon-zenith-v1.0.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/billpwchan/neon-zenith/archive/refs/tags/v1.0.0.zip",
+      "release_url": "https://github.com/billpwchan/neon-zenith/releases/tag/v1.0.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "stims": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.5.0",
+      "file_name": "stims-v1.5.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/zz-plant/stims/archive/refs/tags/v1.5.0.zip",
+      "release_url": "https://github.com/zz-plant/stims/releases/tag/v1.5.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "drift-music": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "driftmusic-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/spignelon/driftmusic/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/spignelon/driftmusic",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "lumaweave": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "LumaWeave-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/H0NEYP0T-466/LumaWeave/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/H0NEYP0T-466/LumaWeave",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "swarm": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "swarm-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/bernhardbrugger/swarm/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/bernhardbrugger/swarm",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "eigengrau": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "eigengrau-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/ukslim/eigengrau/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/ukslim/eigengrau",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "landskip": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "giraffe-2026-12-21",
+      "file_name": "Landskip-giraffe-2026-12-21.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Klaboukes/Landskip/archive/refs/tags/giraffe-2026-12-21.zip",
+      "release_url": "https://github.com/Klaboukes/Landskip/releases/tag/giraffe-2026-12-21",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "the-planet-thinks": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "the-planet-thinks-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/alekcac/the-planet-thinks/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/alekcac/the-planet-thinks",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "asobi": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v0.4.2",
+      "file_name": "asobi-v0.4.2.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Hayato1031/asobi/archive/refs/tags/v0.4.2.zip",
+      "release_url": "https://github.com/Hayato1031/asobi/releases/tag/v0.4.2",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "fractal-forge": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.2.2",
+      "file_name": "fractal-forge-v1.2.2.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/TrebuchetDynamics/fractal-forge/archive/refs/tags/v1.2.2.zip",
+      "release_url": "https://github.com/TrebuchetDynamics/fractal-forge/releases/tag/v1.2.2",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "internet-junk-drawer": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "Internet-junk-drawer-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/NagisaSano/Internet-junk-drawer/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/NagisaSano/Internet-junk-drawer",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "pro-threads": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "pro-threads-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/kubai087/pro-threads/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/kubai087/pro-threads",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "afterglyph": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "afterglyph-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/winchxyz/afterglyph/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/winchxyz/afterglyph",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "koi-pond-garden": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "koi-pond-garden-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/souranyp-stack/koi-pond-garden/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/souranyp-stack/koi-pond-garden",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "starlit-christmas-tree": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "starlit-christmas-tree-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/wangxj26/starlit-christmas-tree/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/wangxj26/starlit-christmas-tree",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "moyun": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "moyun-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/axtonliu/moyun/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/axtonliu/moyun",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "astrobotany": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "AstrobotanyJS-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/AdamJSturrock/AstrobotanyJS/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/AdamJSturrock/AstrobotanyJS",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "worldsmith": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "worldsmith-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/ovidiuvio/worldsmith/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/ovidiuvio/worldsmith",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "procedural-art": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.2.0",
+      "file_name": "procedural-art-v1.2.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/dogum/procedural-art/archive/refs/tags/v1.2.0.zip",
+      "release_url": "https://github.com/dogum/procedural-art/releases/tag/v1.2.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "op1-field": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "deploy",
+      "file_name": "te-op1-field-deploy.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/mitchivin/te-op1-field/archive/refs/tags/deploy.zip",
+      "release_url": "https://github.com/mitchivin/te-op1-field/releases/tag/deploy",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "opxy": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "deploy",
+      "file_name": "te-opxy-deploy.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/mitchivin/te-opxy/archive/refs/tags/deploy.zip",
+      "release_url": "https://github.com/mitchivin/te-opxy/releases/tag/deploy",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "yarn-world": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "yarn-world-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/krisyangdev/yarn-world/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/krisyangdev/yarn-world",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "clyune-gallery": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "clyune-component-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/tianszpochika-cmd/clyune-component/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/tianszpochika-cmd/clyune-component",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "globes": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "globes-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/willwaltz/globes/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/willwaltz/globes",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "gitropolis": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "gitropolis-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Fengzdadi/gitropolis/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/Fengzdadi/gitropolis",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "tensorflow-playground": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "playground-master.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/tensorflow/playground/archive/refs/heads/master.zip",
+      "release_url": "https://github.com/tensorflow/playground",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "loopy": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "loopy-gh-pages.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/ncase/loopy/archive/refs/heads/gh-pages.zip",
+      "release_url": "https://github.com/ncase/loopy",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "algorithm-visualizer": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "algorithm-visualizer-master.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/algorithm-visualizer/algorithm-visualizer/archive/refs/heads/master.zip",
+      "release_url": "https://github.com/algorithm-visualizer/algorithm-visualizer",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "micrograd": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "micrograd-master.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/karpathy/micrograd/archive/refs/heads/master.zip",
+      "release_url": "https://github.com/karpathy/micrograd",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "pyquest": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.0.0",
+      "file_name": "pyquest-v1.0.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Tauseef666-ctrl/pyquest/archive/refs/tags/v1.0.0.zip",
+      "release_url": "https://github.com/Tauseef666-ctrl/pyquest/releases/tag/v1.0.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "apex": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "apex-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/penpalabs/apex/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/penpalabs/apex",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "machine-learning-101": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "machinelearning101-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/marvelefe/machinelearning101/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/marvelefe/machinelearning101",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "terminal-learning": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "archive/thi-131-auth-mvp-wip",
+      "file_name": "TerminalLearning-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/thierryvm/TerminalLearning/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/thierryvm/TerminalLearning",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "kubelearn": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "kubelearn-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/joesabbagh1/kubelearn/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/joesabbagh1/kubelearn",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "meadow-math": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "meadowmath-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/alsatianco/meadowmath/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/alsatianco/meadowmath",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "computle": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v3.0",
+      "file_name": "Computle-v3.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/OliverDevsCode/Computle/archive/refs/tags/v3.0.zip",
+      "release_url": "https://github.com/OliverDevsCode/Computle/releases/tag/v3.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "antenna-sim": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "antenna_sim-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/rotemTsafrir/antenna_sim/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/rotemTsafrir/antenna_sim",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "radioactive-decay": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.1.0",
+      "file_name": "Radioactive-Decay-Visualisation-v1.1.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/FelixderAndere/Radioactive-Decay-Visualisation/archive/refs/tags/v1.1.0.zip",
+      "release_url": "https://github.com/FelixderAndere/Radioactive-Decay-Visualisation/releases/tag/v1.1.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "percolation": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "percosim-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/607011/percosim/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/607011/percosim",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "gravity-sim": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "gravity-sim-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/dirckvdende/gravity-sim/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/dirckvdende/gravity-sim",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "spring-request-flow": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "spring-request-flow-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/dev48v/spring-request-flow/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/dev48v/spring-request-flow",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "quantum-computer": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "iascqc-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/saadbhattii/iascqc/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/saadbhattii/iascqc",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "orbitlab": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "OrbitLab-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Stain-Patel/OrbitLab/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/Stain-Patel/OrbitLab",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "world-of-electricity": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "world-of-electricity-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/Vcjm15/world-of-electricity/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/Vcjm15/world-of-electricity",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "learn-math": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "V1.0.5",
+      "file_name": "LearnMath-V1.0.5.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/sidhant947/LearnMath/archive/refs/tags/V1.0.5.zip",
+      "release_url": "https://github.com/sidhant947/LearnMath/releases/tag/V1.0.5",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "jacquard-loom": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.1.0",
+      "file_name": "jacquard-loom-simulator-v1.1.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/wixette/jacquard-loom-simulator/archive/refs/tags/v1.1.0.zip",
+      "release_url": "https://github.com/wixette/jacquard-loom-simulator/releases/tag/v1.1.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "airbus-a380": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "pla.ne-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/entity/pla.ne/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/entity/pla.ne",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "whatmakesittick": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "whatmakesittick.github.io-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/whatmakesittick/whatmakesittick.github.io/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/whatmakesittick/whatmakesittick.github.io",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "algorithm-zoo": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "algorithm-zoo-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/DhanushNehru/algorithm-zoo/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/DhanushNehru/algorithm-zoo",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "scene": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.1.0",
+      "file_name": "scene-v1.1.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/p10node/scene/archive/refs/tags/v1.1.0.zip",
+      "release_url": "https://github.com/p10node/scene/releases/tag/v1.1.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "airsup-lab": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "Rolling release",
+      "file_name": "airsup-lab-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/AirsupHQ/airsup-lab/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/AirsupHQ/airsup-lab",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "silinx": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "silinx-avr-gcc-v0.3.0",
+      "file_name": "Silinx-silinx-avr-gcc-v0.3.0.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/pmnmalo/Silinx/archive/refs/tags/silinx-avr-gcc-v0.3.0.zip",
+      "release_url": "https://github.com/pmnmalo/Silinx/releases/tag/silinx-avr-gcc-v0.3.0",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "wirely": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "v1.5.4",
+      "file_name": "wirely-app.github.io-v1.5.4.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/wirely-app/wirely-app.github.io/archive/refs/tags/v1.5.4.zip",
+      "release_url": "https://github.com/wirely-app/wirely-app.github.io/releases/tag/v1.5.4",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
+  ],
+  "how-the-internet-works": [
+    {
+      "platform": "source",
+      "architecture": "universal",
+      "version": "spikes/look-and-feel-v1",
+      "file_name": "how-the-internet-works-main.zip",
+      "size_bytes": null,
+      "sha256": null,
+      "url": "https://github.com/tkjaer/how-the-internet-works/archive/refs/heads/main.zip",
+      "release_url": "https://github.com/tkjaer/how-the-internet-works",
+      "source": "GitHub source archive",
+      "artifact": "source"
+    }
   ]
 }

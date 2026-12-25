@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://freevault.pages.dev/): catalog overview, featured apps, and search
-- [Explore](https://freevault.pages.dev/explore): browse and filter all 327 published applications
+- [Explore](https://freevault.pages.dev/explore): browse and filter all 417 published applications
 - [Categories](https://freevault.pages.dev/categories): software categories such as productivity, development, and media
 - [Alternatives](https://freevault.pages.dev/alternatives): open-source alternatives to popular paid software
 - [Release Radar](https://freevault.pages.dev/releases): recent release activity across the catalog

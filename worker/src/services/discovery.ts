@@ -50,6 +50,14 @@ export const CATEGORY_DISCOVERY_QUERIES: Record<string, readonly string[]> = {
     "topic:ebook archived:false fork:false stars:>50",
     "topic:ebook-reader archived:false fork:false stars:>50",
   ],
+  "games-play": [
+    "topic:game archived:false fork:false stars:>100",
+    "topic:browser-game archived:false fork:false stars:>50",
+  ],
+  "creative-experiments": [
+    "topic:creative-coding archived:false fork:false stars:>100",
+    "topic:generative-art archived:false fork:false stars:>100",
+  ],
 };
 
 export const DEFAULT_QUERIES: Array<{ query: string; category: string }> = Object.entries(
@@ -86,6 +94,26 @@ export const CATEGORY_MARKERS: Record<string, readonly string[]> = {
     "comics",
     "audiobook",
     "audiobooks",
+  ],
+  "games-play": [
+    "game",
+    "games",
+    "arcade",
+    "puzzle",
+    "trivia",
+    "dice",
+    "board game",
+    "playable",
+  ],
+  "creative-experiments": [
+    "creative",
+    "generative",
+    "art",
+    "experiment",
+    "visual",
+    "canvas",
+    "ambient",
+    "demoscene",
   ],
 };
 

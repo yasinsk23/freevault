@@ -72,7 +72,7 @@ describe("system, catalog, and trust surfaces", () => {
     expect(data.status).toBe("ok");
     expect(data.service).toBe("FreeVault API");
     expect(data.database).toBe("ok");
-    expect(data.catalog).toEqual({ published: 315, quarantined: 0, rejected: 0, categories: 9 });
+    expect(data.catalog).toEqual({ published: 395, quarantined: 1, rejected: 0, categories: 11 });
     expect(Number.isNaN(Date.parse(data.timestamp))).toBe(false);
   });
 
@@ -85,11 +85,11 @@ describe("system, catalog, and trust surfaces", () => {
       total_pages: number;
     }>("/api/apps?page=1&page_size=5&sort=popular");
     expect(first.response.status).toBe(200);
-    expect(first.data.total).toBe(315);
+    expect(first.data.total).toBe(395);
     expect(first.data.items).toHaveLength(5);
     expect(first.data.page).toBe(1);
     expect(first.data.page_size).toBe(5);
-    expect(first.data.total_pages).toBe(63);
+    expect(first.data.total_pages).toBe(79);
     expect(first.data.items[0].slug).toBeTruthy();
     expect(first.data.items[0].trust).toBeTruthy();
 
@@ -210,7 +210,11 @@ describe("system, catalog, and trust surfaces", () => {
       expect(data.verification_status).toBe("published");
     }
     const { data } = await jsonApi<{ total: number }>("/api/apps?page_size=1");
-    expect(data.total).toBe(315);
+    expect(data.total).toBe(395);
+    for (const slug of ["piskel", "tensorflow-playground", "lights"]) {
+      const { response } = await jsonApi(`/api/apps/${slug}`);
+      expect(response.status).toBe(slug === "lights" ? 404 : 200);
+    }
   });
 
   it("handles missing apps and nested app resources", async () => {
@@ -240,7 +244,10 @@ describe("categories, licenses, platforms, releases, and comparison", () => {
   it("exposes category metadata and top apps in the list only", async () => {
     const list = await jsonApi<Record<string, any>[]>("/api/categories");
     expect(list.response.status).toBe(200);
-    expect(list.data).toHaveLength(9);
+    expect(list.data).toHaveLength(11);
+    expect(list.data.map((category) => category.slug)).toEqual(
+      expect.arrayContaining(["games-play", "creative-experiments"]),
+    );
     for (const category of list.data) {
       expect(category.slug).toBeTruthy();
       expect(Array.isArray(category.top_apps)).toBe(true);
@@ -276,7 +283,7 @@ describe("categories, licenses, platforms, releases, and comparison", () => {
       health: Array<{ slug: string; name: string }>;
     }>("/api/filters");
     expect(filters.response.status).toBe(200);
-    expect(filters.data.categories.reduce((sum, item) => sum + item.count, 0)).toBe(315);
+    expect(filters.data.categories.reduce((sum, item) => sum + item.count, 0)).toBe(395);
     expect(filters.data.platforms.length).toBe(6);
     expect(filters.data.licenses.length).toBe(17);
     expect(filters.data.health.length).toBeGreaterThan(0);
@@ -680,11 +687,11 @@ describe("admin authentication and endpoints", () => {
     });
     expect(stats.response.status).toBe(200);
     expect(stats.data).toMatchObject({
-      published: 315,
-      quarantined: 0,
+      published: 395,
+      quarantined: 1,
       rejected: 0,
-      categories: 9,
-      total_catalog: 315,
+      categories: 11,
+      total_catalog: 396,
     });
     expect(Number(stats.data.releases_tracked)).toBeGreaterThan(0);
     expect(Number(stats.data.audit_events)).toBeGreaterThan(0);
@@ -697,7 +704,9 @@ describe("admin authentication and endpoints", () => {
       headers: adminHeaders(),
     });
     expect(quarantine.response.status).toBe(200);
-    expect(quarantine.data).toEqual([]);
+    expect(quarantine.data).toEqual([
+      expect.objectContaining({ slug: "lights", verification_status: "quarantined" }),
+    ]);
     const badReview = await jsonApi("/api/admin/quarantine?review_status=nope", {
       headers: adminHeaders(),
     });

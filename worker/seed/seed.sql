@@ -2,7 +2,7 @@
 -- Idempotent: INSERT OR IGNORE preserves runtime changes on re-apply.
 PRAGMA defer_foreign_keys = true;
 
--- categories: 9 rows
+-- categories: 11 rows
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (1, 'AI & Machine Learning', 'ai-machine-learning', 'Run models locally, generate images, and explore practical AI tools without a subscription.', 'sparkles', '#a78bfa', 1);
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (2, 'Photo & Design', 'photo-design', 'Edit photos, paint, draw, and create 3D art with professional-grade open tools.', 'palette', '#f472b6', 2);
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (3, 'Video & Audio', 'video-audio', 'Record, edit, stream, and play media without paying for a license.', 'clapperboard', '#fb7185', 3);
@@ -12,8 +12,10 @@ INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon",
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (7, 'Education', 'education', 'Study aids, learning platforms, and offline knowledge for curious minds.', 'graduation-cap', '#facc15', 7);
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (8, 'Utilities', 'utilities', 'Small, dependable tools for files, devices, and everyday computer tasks.', 'wrench', '#a3e635', 8);
 INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (9, 'Books & Reading', 'books-reading', 'Read ebooks, comics, and documents with open-source readers that respect your library.', 'book-open', '#f59e0b', 9);
+INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (10, 'Games & Play', 'games-play', 'Playable open-source games, toys, and browser experiments for a quick break or a long rabbit hole.', 'gamepad-2', '#fb923c', 10);
+INSERT OR IGNORE INTO "categories" ("id", "name", "slug", "description", "icon", "accent", "sort_order") VALUES (11, 'Creative Experiments', 'creative-experiments', 'Generative art, music toys, visual sketches, and playful experiments built on the open web.', 'wand-2', '#c084fc', 11);
 
--- licenses: 17 rows
+-- licenses: 18 rows
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (1, 'AGPL-3.0-only', 'GNU Affero General Public License v3.0 only', 1, 'https://spdx.org/licenses/AGPL-3.0-only.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (2, 'AGPL-3.0-or-later', 'GNU Affero General Public License v3.0 or later', 1, 'https://spdx.org/licenses/AGPL-3.0-or-later.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (3, 'Apache-2.0', 'Apache License 2.0', 1, 'https://spdx.org/licenses/Apache-2.0.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
@@ -31,6 +33,7 @@ INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url"
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (15, 'LGPL-2.1-or-later', 'GNU Lesser General Public License v2.1 or later', 1, 'https://spdx.org/licenses/LGPL-2.1-or-later.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (16, 'LGPL-3.0-only', 'GNU Lesser General Public License v3.0 only', 1, 'https://spdx.org/licenses/LGPL-3.0-only.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
 INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (17, 'Unlicense', 'The Unlicense', 1, 'https://spdx.org/licenses/Unlicense.html', 'On FreeVault''s reviewed OSI-approved allowlist.', 1);
+INSERT OR IGNORE INTO "licenses" ("id", "spdx_id", "name", "osi_approved", "url", "policy_notes", "allowed") VALUES (18, 'CC-BY-4.0', 'Creative Commons Attribution 4.0 International', 0, NULL, 'Not on the reviewed allowlist; retained for audit only.', 0);
 
 -- platforms: 6 rows
 INSERT OR IGNORE INTO "platforms" ("id", "name", "slug", "sort_order") VALUES (1, 'Windows', 'windows', 0);
@@ -40,7 +43,7 @@ INSERT OR IGNORE INTO "platforms" ("id", "name", "slug", "sort_order") VALUES (4
 INSERT OR IGNORE INTO "platforms" ("id", "name", "slug", "sort_order") VALUES (5, 'iOS', 'ios', 4);
 INSERT OR IGNORE INTO "platforms" ("id", "name", "slug", "sort_order") VALUES (6, 'Web', 'web', 5);
 
--- tags: 945 rows
+-- tags: 1082 rows
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1, '3d modeling', '3d-modeling');
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (2, 'ai', 'ai');
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (3, 'ai image generation', 'ai-image-generation');
@@ -986,8 +989,145 @@ INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (942, 'videos', '
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (943, 'vim', 'vim');
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (944, 'youtube dl', 'youtube-dl');
 INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (945, 'youtube downloader', 'youtube-downloader');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (946, 'adventure', 'adventure');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (947, 'ai opponents', 'ai-opponents');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (948, 'algorithms', 'algorithms');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (949, 'ambient', 'ambient');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (950, 'antennas', 'antennas');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (951, 'arcade', 'arcade');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (952, 'artificial life', 'artificial-life');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (953, 'ascii', 'ascii');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (954, 'ascii art', 'ascii-art');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (955, 'autograd', 'autograd');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (956, 'aviation', 'aviation');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (957, 'beginner', 'beginner');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (958, 'bilingual', 'bilingual');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (959, 'cars', 'cars');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (960, 'chinese', 'chinese');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (961, 'cinematography', 'cinematography');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (962, 'circuits', 'circuits');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (963, 'classroom', 'classroom');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (964, 'cozy', 'cozy');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (965, 'creative coding', 'creative-coding');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (966, 'cricket', 'cricket');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (967, 'cs', 'cs');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (968, 'cyberpunk', 'cyberpunk');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (969, 'data structures', 'data-structures');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (970, 'data viz', 'data-viz');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (971, 'deduction', 'deduction');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (972, 'demos', 'demos');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (973, 'demoscene', 'demoscene');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (974, 'depth ai', 'depth-ai');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (975, 'dice', 'dice');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (976, 'draft', 'draft');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (977, 'dsa', 'dsa');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (978, 'electromagnetism', 'electromagnetism');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (979, 'embeddable', 'embeddable');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (980, 'experiments', 'experiments');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (981, 'explainer', 'explainer');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (982, 'explainers', 'explainers');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (983, 'explorable', 'explorable');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (984, 'explorer', 'explorer');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (985, 'film', 'film');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (986, 'fluid sim', 'fluid-sim');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (987, 'fluid simulation', 'fluid-simulation');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (988, 'fpga', 'fpga');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (989, 'fractals', 'fractals');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (990, 'fun', 'fun');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (991, 'game', 'game');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (992, 'game theory', 'game-theory');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (993, 'generative', 'generative');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (994, 'generative music', 'generative-music');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (995, 'generator', 'generator');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (996, 'gravity', 'gravity');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (997, 'hand tracking', 'hand-tracking');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (998, 'hardware', 'hardware');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (999, 'history of computing', 'history-of-computing');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1000, 'holiday', 'holiday');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1001, 'images', 'images');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1002, 'ink art', 'ink-art');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1003, 'interactive art', 'interactive-art');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1004, 'internet', 'internet');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1005, 'ipl', 'ipl');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1006, 'kids', 'kids');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1007, 'koi pond', 'koi-pond');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1008, 'kubernetes', 'kubernetes');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1009, 'kyoto', 'kyoto');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1010, 'languages', 'languages');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1011, 'live coding', 'live-coding');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1012, 'local storage', 'local-storage');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1013, 'loom', 'loom');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1014, 'maps', 'maps');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1015, 'maths', 'maths');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1016, 'microcontrollers', 'microcontrollers');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1017, 'milkdrop', 'milkdrop');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1018, 'ml', 'ml');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1019, 'multiplayer', 'multiplayer');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1020, 'museum', 'museum');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1021, 'music visualizer', 'music-visualizer');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1022, 'n-body', 'n-body');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1023, 'no account', 'no-account');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1024, 'orbits', 'orbits');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1025, 'p5.js', 'p5-js');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1026, 'particles', 'particles');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1027, 'party', 'party');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1028, 'percolation', 'percolation');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1029, 'physics', 'physics');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1030, 'pixel art', 'pixel-art');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1031, 'planets', 'planets');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1032, 'plants', 'plants');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1033, 'pong', 'pong');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1034, 'pose detection', 'pose-detection');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1035, 'probability', 'probability');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1036, 'procedural', 'procedural');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1037, 'puzzle', 'puzzle');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1038, 'pwa', 'pwa');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1039, 'pyodide', 'pyodide');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1040, 'quantum', 'quantum');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1041, 'quests', 'quests');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1042, 'raffle', 'raffle');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1043, 'random', 'random');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1044, 'ray tracing', 'ray-tracing');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1045, 'relaxing', 'relaxing');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1046, 'revision', 'revision');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1047, 'ruby', 'ruby');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1048, 'sandbox', 'sandbox');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1049, 'scroll', 'scroll');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1050, 'shaders', 'shaders');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1051, 'simulation', 'simulation');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1052, 'spring boot', 'spring-boot');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1053, 'sprites', 'sprites');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1054, 'static site', 'static-site');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1055, 'statistics', 'statistics');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1056, 'story', 'story');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1057, 'synth', 'synth');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1058, 'systems', 'systems');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1059, 'terrain', 'terrain');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1060, 'textbook', 'textbook');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1061, 'three.js', 'three-js');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1062, 'toy', 'toy');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1063, 'toys', 'toys');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1064, 'training', 'training');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1065, 'trivia', 'trivia');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1066, 'typing', 'typing');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1067, 'typography', 'typography');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1068, 'vanilla js', 'vanilla-js');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1069, 'visualization', 'visualization');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1070, 'wallpaper', 'wallpaper');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1071, 'web audio', 'web-audio');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1072, 'webcam', 'webcam');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1073, 'webgl', 'webgl');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1074, 'webgl2', 'webgl2');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1075, 'webgpu', 'webgpu');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1076, 'weird web', 'weird-web');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1077, 'wikipedia', 'wikipedia');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1078, 'word game', 'word-game');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1079, 'word search', 'word-search');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1080, 'wordle', 'wordle');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1081, 'worldbuilding', 'worldbuilding');
+INSERT OR IGNORE INTO "tags" ("id", "tag_name", "slug") VALUES (1082, 'wpm', 'wpm');
 
--- applications: 315 rows
+-- applications: 396 rows
 INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (1, 'Rufus', 'rufus', 'Create bootable USB drives from ISO images in a few clicks.', 'Rufus is a compact Windows utility for turning a USB stick into a bootable installer for Windows, Linux, and other operating systems. It is useful when installing or repairing a computer, testing a new operating system, or preparing rescue media. The interface stays simple for common tasks but still exposes checksum verification, partition schemes, and filesystem options for advanced users.', 'https://github.com/pbatard/rufus', 'pbatard', 'rufus', 'https://rufus.ie/en/', 'https://github.com/pbatard/rufus/releases/tag/v4.16', 'https://github.com/pbatard/rufus/wiki/FAQ', 8, 6, 'v4.16', '2026-11-17 13:02:46.000000', '2026-12-11 12:44:10.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Desktop application"]', '["Create bootable USB installers from ISO files", "Check ISO checksums before writing", "Choose modern GPT or legacy MBR partitioning", "Runs as a portable executable without installation"]', '["Writing to a USB drive erases everything already stored on it", "The official desktop application is Windows-only", "Some older or unusual images still require manual configuration"]', 'Download the portable executable from the official site, plug in a USB drive, select your ISO, and confirm the target drive. Back up the USB drive first.', 38675, 3224, 15, 0, 0, 1, 'github', '2026-12-09 18:09:44.328255', '2026-12-15 17:08:42.073981', '2026-12-10 16:09:44.328255', '2026-12-13 04:36:11.427630', '2026-12-10 18:09:44.398009', '2026-12-15 17:08:42.075390');
 INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (2, 'Signal Desktop', 'signal-desktop', 'Private, end-to-end encrypted messaging from your computer.', 'Signal Desktop brings Signal''s encrypted messaging and calling to Windows, macOS, and Linux. Messages are end-to-end encrypted, the project is open source, and the service is run by a non-profit. You can use it for one-to-one chats, group conversations, voice notes, and file sharing while keeping your conversations tied to your phone.', 'https://github.com/signalapp/Signal-Desktop', 'signalapp', 'Signal-Desktop', 'https://signal.org/', 'https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0', 'https://support.signal.org/', 6, 1, 'v8.38.0', '2026-12-10 22:15:17.000000', '2026-12-10 22:18:37.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Desktop application", "Mobile application"]', '["End-to-end encrypted messages and calls", "Open-source client and protocol implementations", "Disappearing messages and screen-sharing", "Group chats, voice notes, and file attachments"]', '["A phone number is required to create an account", "The desktop app must be linked to the Signal mobile app", "The hosted Signal service is separate from the open-source client license"]', 'Install Signal on a phone first, then download Signal Desktop and scan the linking QR code from the phone app.', 16788, 3209, 945, 0, 0, 1, 'github', '2026-12-08 17:09:44.328255', '2026-12-15 17:08:41.369538', '2026-12-10 15:09:44.328255', '2026-12-13 04:36:10.583938', '2026-12-10 18:09:44.400151', '2026-12-15 17:08:41.371050');
 INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (3, 'Super Productivity', 'super-productivity', 'A private to-do list, time tracker, and daily planner in one app.', 'Super Productivity combines task lists, time tracking, Pomodoro timers, and a daily planning view. It is designed for focused personal work and stores data locally, with optional syncing options. The app also integrates with code hosting and issue-tracker workflows, making it useful for developers while remaining approachable for anyone who wants a calmer daily plan.', 'https://github.com/super-productivity/super-productivity', 'super-productivity', 'super-productivity', 'https://super-productivity.com/', 'https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2', 'https://super-productivity.com/', 4, 9, 'v20.3.2', '2026-12-06 13:04:37.000000', '2026-12-12 20:38:06.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Desktop application", "Browser-based application"]', '["Daily task planning and time tracking", "Pomodoro-style focus sessions", "Local-first data with configurable sync", "Integrations for issue and project workflows"]', '["It is designed primarily for personal productivity, not team project management", "Optional syncing and integrations depend on external services", "Some integrations require setup and technical knowledge"]', 'Download the installer or use the web version. Start with local tasks, then add sync or integrations only if you need them.', 24574, 2462, 1326, 0, 0, 1, 'github', '2026-12-07 16:09:44.328255', '2026-12-15 17:08:40.674019', '2026-12-10 14:09:44.328255', '2026-12-13 04:36:09.784845', '2026-12-10 18:09:44.405227', '2026-12-15 17:08:40.675458');
@@ -1869,8 +2009,413 @@ This listing was generated from public GitHub metadata and the project''s offici
 INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (315, 'ESPHome', 'esphome', 'ESPHome is a system to control your ESP32, ESP8266, BK72xx, RP2040 by simple yet powerful configuration files and control them remotely through Home Automation systems.', 'ESPHome is a system to control your ESP32, ESP8266, BK72xx, RP2040 by simple yet powerful configuration files and control them remotely through Home Automation systems.
 
 This listing was generated from public GitHub metadata and the project''s official repository. FreeVault links only to official sources and never hosts downloads or runs binaries.', 'https://github.com/esphome/esphome', 'esphome', 'esphome', 'https://esphome.io/', 'https://github.com/esphome/esphome/releases/tag/2026.11.3', 'https://github.com/esphome/esphome', 8, 6, '2026.11.3', '2026-12-10 00:00:00.000000', '2026-12-13 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Command-line tool"]', '["Focus: esp32", "Focus: esp8266", "Focus: hacktoberfest", "Focus: home assistant"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations."]', 'Download the latest official release from the project''s GitHub releases page or official website, then follow the project''s setup instructions for your platform.', 12274, 0, 0, 0, 0, 1, 'github', '2026-12-11 20:49:41.389933', '2026-12-15 11:08:44.695564', '2026-12-12 18:49:41.389933', '2026-12-10 04:49:41.389933', '2026-12-13 04:49:41.912516', '2026-12-15 11:08:44.697549');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (316, 'Piskel', 'piskel', 'A simple web-based sprite editor for making pixel art and animated sprites.', 'A simple web-based sprite editor for making pixel art and animated sprites.
 
--- application_platforms: 939 rows
+A playful creative tool that runs fully in the browser - perfect for game art experiments.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/piskelapp/piskel', 'piskelapp', 'piskel', 'https://www.piskelapp.com/', 'https://github.com/piskelapp/piskel/releases/tag/v0.15.0', 'https://github.com/piskelapp/piskel', 2, 3, 'v0.15.0', '2018-11-25 00:00:00.000000', '2026-12-22 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A playful creative tool that runs fully in the browser - perfect for game art experiments.", "Focus: sprites", "Focus: animation", "Focus: creative"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13100, 949, 100, 0, 0, 1, 'github', '2026-12-24 19:29:34.900908', '2026-12-24 08:30:34.900908', '2026-12-24 08:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:36.942432', '2026-12-24 19:30:36.942443');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (317, '2048', '2048', 'The original sliding-tile puzzle: combine matching numbers and try to reach 2048.', 'The original sliding-tile puzzle: combine matching numbers and try to reach 2048.
+
+A tiny, clean JavaScript game and a classic example of a simple idea done well.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/gabrielecirulli/2048', 'gabrielecirulli', '2048', 'https://play2048.co/', 'https://play2048.co/', 'https://github.com/gabrielecirulli/2048', 10, 9, 'Rolling release', '2024-10-24 00:00:00.000000', '2024-10-24 00:00:00.000000', 'inactive', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A tiny, clean JavaScript game and a classic example of a simple idea done well.", "Focus: javascript", "Focus: game", "Focus: open source"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13546, 17734, 139, 0, 0, 1, 'github', '2026-12-24 19:28:34.900908', '2026-12-24 07:30:34.900908', '2026-12-24 07:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:36.949943', '2026-12-24 19:30:36.949949');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (318, 'The Evolution of Trust', 'evolution-of-trust', 'Nicky Case''s playable explanation of the game theory behind trust and cooperation.', 'Nicky Case''s playable explanation of the game theory behind trust and cooperation.
+
+Makes game theory and decision-making interactive instead of just theoretical.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/ncase/trust', 'ncase', 'trust', 'https://ncase.me/trust/', 'https://ncase.me/trust/', 'https://github.com/ncase/trust', 7, 13, 'Rolling release', '2025-12-29 00:00:00.000000', '2025-12-29 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Makes game theory and decision-making interactive instead of just theoretical.", "Focus: game theory", "Focus: interactive", "Focus: story"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 6377, 1014, 88, 0, 0, 1, 'github', '2026-12-24 19:27:34.900908', '2026-12-24 06:30:34.900908', '2026-12-24 06:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:36.960527', '2026-12-24 19:30:36.960532');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (319, 'Magna Urbis', 'magna-urbis', 'A procedural generator for fantasy and historical regions and cities, covering terrain, rivers, roads, streets and roofs in 2D and 3D.', 'A procedural generator for fantasy and historical regions and cities, covering terrain, rivers, roads, streets and roofs in 2D and 3D.
+
+Built with Rust/WASM and WebGPU, and able to import OpenStreetMap, Watabou and Azgaar maps.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/dunkean/magna-urbis', 'dunkean', 'magna-urbis', 'https://magna-urbis.org/', 'https://github.com/dunkean/magna-urbis/releases/tag/before-beta-2026-12-24', 'https://github.com/dunkean/magna-urbis', 10, 1, 'before-beta-2026-12-24', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Built with Rust/WASM and WebGPU, and able to import OpenStreetMap, Watabou and Azgaar maps.", "Focus: worldbuilding", "Focus: maps", "Focus: procedural"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 97, 15, 6, 0, 0, 1, 'github', '2026-12-24 19:26:34.900908', '2026-12-24 05:30:34.900908', '2026-12-24 05:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:36.967241', '2026-12-24 19:30:36.967246');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (320, 'Audyn', 'audyn', 'A real-time multiplayer music guessing platform: hear a clip, guess the song and score points as the round unfolds.', 'A real-time multiplayer music guessing platform: hear a clip, guess the song and score points as the round unfolds.
+
+A brand-new open-source party game with low-latency scoring and live player interaction.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Privex-chat/audyn', 'Privex-chat', 'audyn', 'https://www.audyn.xyz/', 'https://github.com/Privex-chat/audyn/releases/tag/v2.1', 'https://github.com/Privex-chat/audyn', 10, 9, 'v2.1', '2026-08-25 00:00:00.000000', '2026-08-03 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A brand-new open-source party game with low-latency scoring and live player interaction.", "Focus: music", "Focus: multiplayer", "Focus: party"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 8, 3, 0, 0, 0, 1, 'github', '2026-12-24 19:25:34.900908', '2026-12-24 04:30:34.900908', '2026-12-24 04:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:36.972706', '2026-12-24 19:30:36.972711');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (321, 'Send Them a Mission', 'send-them-a-mission', 'Turn any favour into a game quest: write a mission, share the link, and let someone race the clock to submit proof.', 'Turn any favour into a game quest: write a mission, share the link, and let someone race the clock to submit proof.
+
+Launched in December 2026 with English and Bangla support and no account needed.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/shehjadnoor/send-them-a-mission', 'shehjadnoor', 'send-them-a-mission', 'https://shehjadnoor.github.io/send-them-a-mission/', 'https://shehjadnoor.github.io/send-them-a-mission/', 'https://github.com/shehjadnoor/send-them-a-mission', 10, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Launched in December 2026 with English and Bangla support and no account needed.", "Focus: quests", "Focus: no account", "Focus: pwa"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 3, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:24:34.900908', '2026-12-24 03:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:36.978895', '2026-12-24 19:30:36.978901');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (322, 'Squash Arena', 'squash-arena', 'A vaporwave-styled 3D Pong game built with React, TypeScript and Three.js.', 'A vaporwave-styled 3D Pong game built with React, TypeScript and Three.js.
+
+A tiny-repo find with a polished vaporwave 3D arcade feel.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/losadgm/squash-arena', 'losadgm', 'squash-arena', 'https://losadgm.github.io/squash-arena/', 'https://losadgm.github.io/squash-arena/', 'https://github.com/losadgm/squash-arena', 10, 9, 'Rolling release', '2026-10-10 00:00:00.000000', '2026-10-10 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A tiny-repo find with a polished vaporwave 3D arcade feel.", "Focus: 3d", "Focus: arcade", "Focus: pong"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:23:34.900908', '2026-12-24 02:30:34.900908', '2026-12-24 02:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:36.984915', '2026-12-24 19:30:36.984920');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (323, 'Pose Dino Jump', 'pose-dino-jump', 'A browser remake of Chrome''s offline T-Rex game controlled entirely by your body: crouch to duck and hop to jump.', 'A browser remake of Chrome''s offline T-Rex game controlled entirely by your body: crouch to duck and hop to jump.
+
+Uses pose detection through the webcam, with a Turkish-language interface.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/CS0059/pose-dino-jump', 'CS0059', 'pose-dino-jump', 'https://pose-dino-jump.vercel.app/', 'https://pose-dino-jump.vercel.app/', 'https://github.com/CS0059/pose-dino-jump', 10, 9, 'Rolling release', '2026-05-13 00:00:00.000000', '2026-05-13 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Uses pose detection through the webcam, with a Turkish-language interface.", "Focus: webcam", "Focus: pose detection", "Focus: game"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 3, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:22:34.900908', '2026-12-24 01:30:34.900908', '2026-12-24 01:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:36.990990', '2026-12-24 19:30:36.990995');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (324, 'Raffler', 'raffler', 'A simple browser raffle tool for picking a winner at random, with local storage and a clean, focused interface.', 'A simple browser raffle tool for picking a winner at random, with local storage and a clean, focused interface.
+
+A small side project from 2017 that still works as a quick giveaway picker.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/michaelchadwick/raffler', 'michaelchadwick', 'raffler', 'https://raffler.neb.host/', 'https://github.com/michaelchadwick/raffler/releases/tag/v1.0', 'https://github.com/michaelchadwick/raffler', 10, 9, 'v1.0', '2019-07-22 00:00:00.000000', '2026-08-19 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A small side project from 2017 that still works as a quick giveaway picker.", "Focus: random", "Focus: raffle", "Focus: local storage"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 7, 1, 1, 0, 0, 1, 'github', '2026-12-24 19:21:34.900908', '2026-12-24 00:30:34.900908', '2026-12-24 00:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:36.997428', '2026-12-24 19:30:36.997433');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (325, 'Osmosmjerka', 'osmosmjerka', 'A web-based word search game with a language-learning twist, letting you create and play word search puzzles.', 'A web-based word search game with a language-learning twist, letting you create and play word search puzzles.
+
+Actively updated through December 2026 and useful for practising vocabulary.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/bartekmp/osmosmjerka', 'bartekmp', 'osmosmjerka', 'https://osmosmjerka.app/', 'https://github.com/bartekmp/osmosmjerka/releases/tag/v1.53.8', 'https://github.com/bartekmp/osmosmjerka', 10, 3, 'v1.53.8', '2026-12-22 00:00:00.000000', '2026-12-22 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Actively updated through December 2026 and useful for practising vocabulary.", "Focus: word search", "Focus: languages", "Focus: puzzle"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 4, 1, 0, 0, 0, 1, 'github', '2026-12-24 19:20:34.900908', '2026-12-24 17:30:34.900908', '2026-12-24 17:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.003722', '2026-12-24 19:30:37.003727');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (326, 'Imposter', 'imposter', 'A social deduction word game where players compare clues and try to identify the imposter among them.', 'A social deduction word game where players compare clues and try to identify the imposter among them.
+
+A compact multiplayer party game built with Next.js and React.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/noluyorAbi/imposter', 'noluyorAbi', 'imposter', 'https://imposter.adatepe.dev/', 'https://imposter.adatepe.dev/', 'https://github.com/noluyorAbi/imposter', 10, 9, 'Rolling release', '2026-01-06 00:00:00.000000', '2026-01-06 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A compact multiplayer party game built with Next.js and React.", "Focus: word game", "Focus: deduction", "Focus: multiplayer"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 3, 0, 0, 1, 'github', '2026-12-24 19:19:34.900908', '2026-12-24 16:30:34.900908', '2026-12-24 16:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.010474', '2026-12-24 19:30:37.010480');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (327, '14-0: The IPL Challenge', '14-0-challenge', 'Draft IPL legends into a superteam and try to complete a perfect 14-0 season against projected IPL 2026 squads.', 'Draft IPL legends into a superteam and try to complete a perfect 14-0 season against projected IPL 2026 squads.
+
+A fun cricket stats experiment that turns squad building into a challenge.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/guptarakshit/the14-0challenge', 'guptarakshit', 'the14-0challenge', 'https://the14-0challenge.netlify.app/', 'https://github.com/guptarakshit/the14-0challenge/releases/tag/v1.3.0', 'https://github.com/guptarakshit/the14-0challenge', 10, 9, 'v1.3.0', '2026-06-10 00:00:00.000000', '2026-06-14 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A fun cricket stats experiment that turns squad building into a challenge.", "Focus: cricket", "Focus: ipl", "Focus: draft"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:18:34.900908', '2026-12-24 15:30:34.900908', '2026-12-24 15:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.016558', '2026-12-24 19:30:37.016563');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (328, 'Open-Trivia', 'open-trivia', 'An open-source trivia app you can host with Docker to study, quiz yourself or challenge friends.', 'An open-source trivia app you can host with Docker to study, quiz yourself or challenge friends.
+
+A classroom-friendly trivia platform with a self-hosted setup.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Gamedirection/Open-Trivia', 'Gamedirection', 'Open-Trivia', 'https://trivia.gamedirection.net/', 'https://trivia.gamedirection.net/', 'https://github.com/Gamedirection/Open-Trivia', 10, 3, 'Rolling release', '2026-08-18 00:00:00.000000', '2026-08-18 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A classroom-friendly trivia platform with a self-hosted setup.", "Focus: trivia", "Focus: classroom", "Focus: docker"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 2, 1, 0, 0, 0, 1, 'github', '2026-12-24 19:17:34.900908', '2026-12-24 14:30:34.900908', '2026-12-24 14:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.022307', '2026-12-24 19:30:37.022309');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (329, 'Hearthlight', 'hearthlight', 'A cozy procedural pixel-art adventure demo with ten chapters, eight heroes and Party Mode for one to eight players.', 'A cozy procedural pixel-art adventure demo with ten chapters, eight heroes and Party Mode for one to eight players.
+
+Supports phones as controllers, so it works as a shared-screen party game.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Hearthlight/hearthlight.github.io', 'Hearthlight', 'hearthlight.github.io', 'https://hearthlight.github.io/', 'https://github.com/Hearthlight/hearthlight.github.io/releases/tag/v1.1.0', 'https://github.com/Hearthlight/hearthlight.github.io', 10, 9, 'v1.1.0', '2026-09-29 00:00:00.000000', '2026-10-11 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Supports phones as controllers, so it works as a shared-screen party game.", "Focus: pixel art", "Focus: adventure", "Focus: party"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 36, 13, 17, 0, 0, 1, 'github', '2026-12-24 19:16:34.900908', '2026-12-24 13:30:34.900908', '2026-12-24 13:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.029775', '2026-12-24 19:30:37.029781');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (330, 'Yacht Dice', 'yacht-dice', 'A Yacht-family dice game with Classic and Color rules, three ways to play and seven computer opponents.', 'A Yacht-family dice game with Classic and Color rules, three ways to play and seven computer opponents.
+
+Installable as an offline web app and playable solo against varied AI opponents.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/nikolaygekht/yacht5dice', 'nikolaygekht', 'yacht5dice', 'https://robustagile.com/yacht/', 'https://robustagile.com/yacht/', 'https://github.com/nikolaygekht/yacht5dice', 10, 6, 'Rolling release', '2026-12-20 00:00:00.000000', '2026-12-20 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Installable as an offline web app and playable solo against varied AI opponents.", "Focus: dice", "Focus: ai opponents", "Focus: offline"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 75, 73, 0, 0, 0, 1, 'github', '2026-12-24 19:15:34.900908', '2026-12-24 12:30:34.900908', '2026-12-24 12:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.036640', '2026-12-24 19:30:37.036645');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (331, 'typepper', 'typepper', 'A spicy typing game and typing test for the terminal and browser, with sprint, blitz, zen, survival and floor-is-lava modes.', 'A spicy typing game and typing test for the terminal and browser, with sprint, blitz, zen, survival and floor-is-lava modes.
+
+Built in Rust and compiled to WebAssembly for the browser version.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/leodiegues/typepper', 'leodiegues', 'typepper', 'https://typepper.com/', 'https://github.com/leodiegues/typepper/releases/tag/v0.6.0', 'https://github.com/leodiegues/typepper', 10, 6, 'v0.6.0', '2026-10-25 00:00:00.000000', '2026-11-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Built in Rust and compiled to WebAssembly for the browser version.", "Focus: typing", "Focus: wpm", "Focus: game"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 37, 2, 6, 0, 0, 1, 'github', '2026-12-24 19:14:34.900908', '2026-12-24 11:30:34.900908', '2026-12-24 11:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.043325', '2026-12-24 19:30:37.043330');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (332, 'Ninja Name', 'ninja-name', 'A tiny web app that turns your name into a ninja name.', 'A tiny web app that turns your name into a ninja name.
+
+A simple vanilla-JavaScript toy that has been working since 2022.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/waterrmalann/ninja-name', 'waterrmalann', 'ninja-name', 'https://waterrmalann.github.io/ninja-name/', 'https://waterrmalann.github.io/ninja-name/', 'https://github.com/waterrmalann/ninja-name', 10, 9, 'Rolling release', '2022-11-28 00:00:00.000000', '2022-11-28 00:00:00.000000', 'inactive', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A simple vanilla-JavaScript toy that has been working since 2022.", "Focus: generator", "Focus: fun", "Focus: vanilla js"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:13:34.900908', '2026-12-24 10:30:34.900908', '2026-12-24 10:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.049796', '2026-12-24 19:30:37.049802');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (333, 'Pixel Pass', 'pixel-pass', 'Turn a painting or photo into pixel art right in your browser, with all processing done locally on your device.', 'Turn a painting or photo into pixel art right in your browser, with all processing done locally on your device.
+
+A fresh October 2026 tool that turns images into pixel art without uploading them.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/iromoto-dev/pixelpass', 'iromoto-dev', 'pixelpass', 'https://pixelpass.iromoto.dev/', 'https://pixelpass.iromoto.dev/', 'https://github.com/iromoto-dev/pixelpass', 2, 6, 'Rolling release', '2026-11-19 00:00:00.000000', '2026-11-19 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A fresh October 2026 tool that turns images into pixel art without uploading them.", "Focus: pixel art", "Focus: images", "Focus: local-first"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 17, 3, 0, 0, 0, 1, 'github', '2026-12-24 19:12:34.900908', '2026-12-24 09:30:34.900908', '2026-12-24 09:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.055646', '2026-12-24 19:30:37.055649');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (334, 'ASCII Studio', 'ascii-studio', 'A browser-native ASCII art generator and video-to-ASCII converter with a large animated art library, 3D lighting and an MCP server.', 'A browser-native ASCII art generator and video-to-ASCII converter with a large animated art library, 3D lighting and an MCP server.
+
+Launched in November 2026 and handy for retro-style text and image experiments.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/enabled404/ascii-studio', 'enabled404', 'ascii-studio', 'https://asciipro.vercel.app/', 'https://github.com/enabled404/ascii-studio/releases/tag/v3.3.0', 'https://github.com/enabled404/ascii-studio', 2, 9, 'v3.3.0', '2026-12-11 00:00:00.000000', '2026-12-11 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Launched in November 2026 and handy for retro-style text and image experiments.", "Focus: ascii", "Focus: video", "Focus: creative"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 42, 4, 0, 0, 0, 1, 'github', '2026-12-24 19:11:34.900908', '2026-12-24 08:30:34.900908', '2026-12-24 08:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.060289', '2026-12-24 19:30:37.060294');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (335, 'Cota', 'cota', 'Free 2D and 3D CAD that runs in the browser, with a command line, DWG open/save, 3D solids, dimensions and PDF drawing sheets.', 'Free 2D and 3D CAD that runs in the browser, with a command line, DWG open/save, 3D solids, dimensions and PDF drawing sheets.
+
+A full-featured design tool with no install and no account required.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/mxchristian17/cota', 'mxchristian17', 'cota', 'https://mxchristian17.github.io/cota/', 'https://github.com/mxchristian17/cota/releases/tag/v2.84.0', 'https://github.com/mxchristian17/cota', 2, 3, 'v2.84.0', '2026-12-23 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A full-featured design tool with no install and no account required.", "Focus: cad", "Focus: 3d", "Focus: engineering"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 28, 6, 0, 0, 0, 1, 'github', '2026-12-24 19:10:34.900908', '2026-12-24 07:30:34.900908', '2026-12-24 07:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.066761', '2026-12-24 19:30:37.066766');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (336, 'Joy Ride', 'joy-ride', 'A playful WebGL2 driving toy that turns any web page into a physics playground with one script.', 'A playful WebGL2 driving toy that turns any web page into a physics playground with one script.
+
+Recently updated in December 2026 and built on fluid physics, racing and WebGL2.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/jakiestfu/joy-ride', 'jakiestfu', 'joy-ride', 'https://jakiestfu.github.io/joy-ride/', 'https://jakiestfu.github.io/joy-ride/', 'https://github.com/jakiestfu/joy-ride', 10, 9, 'Rolling release', '2026-12-13 00:00:00.000000', '2026-12-13 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Recently updated in December 2026 and built on fluid physics, racing and WebGL2.", "Focus: physics", "Focus: cars", "Focus: webgl"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 47, 7, 4, 0, 0, 1, 'github', '2026-12-24 19:09:34.900908', '2026-12-24 06:30:34.900908', '2026-12-24 06:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.072679', '2026-12-24 19:30:37.072681');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (337, 'p5.js Web Editor', 'p5-web-editor', 'The official p5.js web editor for writing, running, sharing and remixing p5.js sketches directly in the browser.', 'The official p5.js web editor for writing, running, sharing and remixing p5.js sketches directly in the browser.
+
+A great starting point for creative coding without installing anything.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/processing/p5.js-web-editor', 'processing', 'p5.js-web-editor', 'https://editor.p5js.org/', 'https://github.com/processing/p5.js-web-editor/releases/tag/v2.22.16', 'https://github.com/processing/p5.js-web-editor', 5, 8, 'v2.22.16', '2026-12-16 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A great starting point for creative coding without installing anything.", "Focus: p5.js", "Focus: creative coding", "Focus: editor"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1728, 1746, 486, 0, 0, 1, 'github', '2026-12-24 19:08:34.900908', '2026-12-24 05:30:34.900908', '2026-12-24 05:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.078337', '2026-12-24 19:30:37.078341');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (338, 'Little Toys', 'little-toys', 'A small collection of front-end toys you can play with online or embed in your own page, including a snowy Christmas scene with snowballs and fireworks.', 'A small collection of front-end toys you can play with online or embed in your own page, including a snowy Christmas scene with snowballs and fireworks.
+
+Released in December 2026 with a Chinese-language interface.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Sia-Archer/little-toys', 'Sia-Archer', 'little-toys', 'https://sia-archer.github.io/little-toys/', 'https://sia-archer.github.io/little-toys/', 'https://github.com/Sia-Archer/little-toys', 10, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Released in December 2026 with a Chinese-language interface.", "Focus: toys", "Focus: canvas", "Focus: embeddable"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 9, 2, 0, 0, 0, 1, 'github', '2026-12-24 19:07:34.900908', '2026-12-24 04:30:34.900908', '2026-12-24 04:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.085306', '2026-12-24 19:30:37.085311');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (339, 'CyberCity', 'cybercity', 'Walkable worlds drawn entirely in text characters, including a rain-lit cyberpunk city, a frontier town, the Moon and a castle town, all in one HTML file.', 'Walkable worlds drawn entirely in text characters, including a rain-lit cyberpunk city, a frontier town, the Moon and a castle town, all in one HTML file.
+
+A one-file creative-coding project that turns ASCII characters into explorable places.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/MiguelCarino/CyberCity', 'MiguelCarino', 'CyberCity', 'https://cybercity.carino.systems/', 'https://cybercity.carino.systems/', 'https://github.com/MiguelCarino/CyberCity', 11, 1, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A one-file creative-coding project that turns ASCII characters into explorable places.", "Focus: ascii", "Focus: cyberpunk", "Focus: creative coding"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 67, 5, 0, 0, 0, 1, 'github', '2026-12-24 19:06:34.900908', '2026-12-24 03:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.090363', '2026-12-24 19:30:37.090367');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (340, 'Sakura Fantasy', 'sakura-fantasy', 'A boat journey through a Japanese river valley across four seasons and any hour of the day, rendered live in the browser with three.js.', 'A boat journey through a Japanese river valley across four seasons and any hour of the day, rendered live in the browser with three.js.
+
+A recent WebGL scene with procedural scenery and generative music.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/billpwchan/sakura-fantasy', 'billpwchan', 'sakura-fantasy', 'https://sakura.billpwchan.art/', 'https://github.com/billpwchan/sakura-fantasy/releases/tag/joya-2026', 'https://github.com/billpwchan/sakura-fantasy', 11, 9, 'joya-2026', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A recent WebGL scene with procedural scenery and generative music.", "Focus: three.js", "Focus: procedural", "Focus: music"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 173, 20, 1, 0, 0, 1, 'github', '2026-12-24 19:05:34.900908', '2026-12-24 02:30:34.900908', '2026-12-24 02:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.096459', '2026-12-24 19:30:37.096464');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (341, 'Utsuroi', 'utsuroi', 'A Kyoto house and garden walked from first light to last: scroll is the clock in this live three.js scene with baked light, scanned stone and trees and four seasons.', 'A Kyoto house and garden walked from first light to last: scroll is the clock in this live three.js scene with baked light, scanned stone and trees and four seasons.
+
+Part interactive film, part scrollytelling experiment.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/billpwchan/utsuroi', 'billpwchan', 'utsuroi', 'https://utsuroi.billpwchan.art/', 'https://github.com/billpwchan/utsuroi/releases/tag/v1.0.0', 'https://github.com/billpwchan/utsuroi', 11, 9, 'v1.0.0', '2026-11-09 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Part interactive film, part scrollytelling experiment.", "Focus: kyoto", "Focus: scroll", "Focus: three.js"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 4, 1, 0, 0, 0, 1, 'github', '2026-12-24 19:04:34.900908', '2026-12-24 01:30:34.900908', '2026-12-24 01:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.102274', '2026-12-24 19:30:37.102278');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (342, 'NEON ZENITH', 'neon-zenith', 'A rain-soaked vertical cyberpunk city you can fly through in the browser, built with three.js WebGPU, TSL and a baked Hong Kong night market.', 'A rain-soaked vertical cyberpunk city you can fly through in the browser, built with three.js WebGPU, TSL and a baked Hong Kong night market.
+
+Includes procedural megacity scenery and time trials.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/billpwchan/neon-zenith', 'billpwchan', 'neon-zenith', 'https://zenith.billpwchan.art/', 'https://github.com/billpwchan/neon-zenith/releases/tag/v1.0.0', 'https://github.com/billpwchan/neon-zenith', 11, 9, 'v1.0.0', '2026-11-09 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Includes procedural megacity scenery and time trials.", "Focus: cyberpunk", "Focus: webgpu", "Focus: game"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 87, 12, 1, 0, 0, 1, 'github', '2026-12-24 19:03:34.900908', '2026-12-24 00:30:34.900908', '2026-12-24 00:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.108326', '2026-12-24 19:30:37.108329');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (343, 'Stims', 'stims', 'Play and live-edit MilkDrop presets in your browser with the original .milk files, any audio source and shareable links.', 'Play and live-edit MilkDrop presets in your browser with the original .milk files, any audio source and shareable links.
+
+An open-source project for stimming and audio-reactive visuals with original MilkDrop presets.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/zz-plant/stims', 'zz-plant', 'stims', 'https://toil.fyi/', 'https://github.com/zz-plant/stims/releases/tag/v1.5.0', 'https://github.com/zz-plant/stims', 11, 17, 'v1.5.0', '2026-11-04 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["An open-source project for stimming and audio-reactive visuals with original MilkDrop presets.", "Focus: music visualizer", "Focus: milkdrop", "Focus: webgl"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 20, 1, 24, 0, 0, 1, 'github', '2026-12-24 19:02:34.900908', '2026-12-24 17:30:34.900908', '2026-12-24 17:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.113791', '2026-12-24 19:30:37.113796');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (344, 'Drift Music', 'drift-music', 'Original music composed live on your device from randomness, maths and probability: endless lofi, piano, jazz, strings and raga.', 'Original music composed live on your device from randomness, maths and probability: endless lofi, piano, jazz, strings and raga.
+
+No AI and no server; works offline and was launched in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/spignelon/driftmusic', 'spignelon', 'driftmusic', 'https://music.ujjawalsaini.com/', 'https://music.ujjawalsaini.com/', 'https://github.com/spignelon/driftmusic', 11, 6, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["No AI and no server; works offline and was launched in December 2026.", "Focus: generative music", "Focus: web audio", "Focus: offline"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 2, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:01:34.900908', '2026-12-24 16:30:34.900908', '2026-12-24 16:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.119845', '2026-12-24 19:30:37.119850');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (345, 'LumaWeave', 'lumaweave', 'Turn hand gestures into animated light trails, orbiting digits and linked halos using real-time webcam tracking in the browser.', 'Turn hand gestures into animated light trails, orbiting digits and linked halos using real-time webcam tracking in the browser.
+
+Launched in December 2026 and built with Canvas, MediaPipe hand tracking and WebAssembly.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/H0NEYP0T-466/LumaWeave', 'H0NEYP0T-466', 'LumaWeave', 'https://h0neyp0t-466.github.io/LumaWeave/', 'https://h0neyp0t-466.github.io/LumaWeave/', 'https://github.com/H0NEYP0T-466/LumaWeave', 11, 3, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Launched in December 2026 and built with Canvas, MediaPipe hand tracking and WebAssembly.", "Focus: hand tracking", "Focus: canvas", "Focus: interactive art"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 19:00:34.900908', '2026-12-24 15:30:34.900908', '2026-12-24 15:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.126372', '2026-12-24 19:30:37.126375');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (346, 'Swarm', 'swarm', 'Turn images, text or your webcam feed into a living 3D particle swarm with on-device depth estimation and sound reactivity.', 'Turn images, text or your webcam feed into a living 3D particle swarm with on-device depth estimation and sound reactivity.
+
+Runs entirely in the browser and was updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/bernhardbrugger/swarm', 'bernhardbrugger', 'swarm', 'https://bernhardbrugger.github.io/swarm/', 'https://bernhardbrugger.github.io/swarm/', 'https://github.com/bernhardbrugger/swarm', 11, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Runs entirely in the browser and was updated in December 2026.", "Focus: particles", "Focus: webgl", "Focus: depth ai"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:59:34.900908', '2026-12-24 14:30:34.900908', '2026-12-24 14:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.132065', '2026-12-24 19:30:37.132069');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (347, 'EIGENGRAU', 'eigengrau', 'An endless psychedelic demo that makes itself up as it goes, built with TypeScript and WebGL2.', 'An endless psychedelic demo that makes itself up as it goes, built with TypeScript and WebGL2.
+
+A fresh December 2026 release in the generative-art and demoscene spirit.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/ukslim/eigengrau', 'ukslim', 'eigengrau', 'https://john.hartnup.uk/eigengrau/', 'https://john.hartnup.uk/eigengrau/', 'https://github.com/ukslim/eigengrau', 11, 17, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A fresh December 2026 release in the generative-art and demoscene spirit.", "Focus: demoscene", "Focus: webgl2", "Focus: generative"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 2, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:58:34.900908', '2026-12-24 13:30:34.900908', '2026-12-24 13:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.138095', '2026-12-24 19:30:37.138099');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (348, 'Landskip', 'landskip', 'A seeded, painted world to watch, populated with real plants and animals from one region of the Earth.', 'A seeded, painted world to watch, populated with real plants and animals from one region of the Earth.
+
+A recent three.js and WebGL experiment that was updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Klaboukes/Landskip', 'Klaboukes', 'Landskip', 'https://klaboukes.github.io/Landskip/', 'https://github.com/Klaboukes/Landskip/releases/tag/giraffe-2026-12-21', 'https://github.com/Klaboukes/Landskip', 11, 6, 'giraffe-2026-12-21', '2026-12-21 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A recent three.js and WebGL experiment that was updated in December 2026.", "Focus: three.js", "Focus: worldbuilding", "Focus: ambient"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 2, 0, 1, 0, 0, 1, 'github', '2026-12-24 18:57:34.900908', '2026-12-24 12:30:34.900908', '2026-12-24 12:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.143403', '2026-12-24 19:30:37.143408');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (349, 'The Planet Thinks', 'the-planet-thinks', 'Watch Wikipedia being edited in real time on a 3D globe.', 'Watch Wikipedia being edited in real time on a 3D globe.
+
+Turns live Wikimedia event streams into a data visualization and generative art piece.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/alekcac/the-planet-thinks', 'alekcac', 'the-planet-thinks', 'https://theplanetthinks.com/', 'https://theplanetthinks.com/', 'https://github.com/alekcac/the-planet-thinks', 11, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Turns live Wikimedia event streams into a data visualization and generative art piece.", "Focus: data viz", "Focus: wikipedia", "Focus: three.js"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 3, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:56:34.900908', '2026-12-24 11:30:34.900908', '2026-12-24 11:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.149338', '2026-12-24 19:30:37.149342');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (350, 'asobi', 'asobi', 'Creative coding in Ruby: turn numbers, arrays and your own objects into SVG art and looping animations that react to clicks and sound.', 'Creative coding in Ruby: turn numbers, arrays and your own objects into SVG art and looping animations that react to clicks and sound.
+
+Runs in the browser through ruby.wasm with zero dependencies.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Hayato1031/asobi', 'Hayato1031', 'asobi', 'https://asobi.myura.me/', 'https://github.com/Hayato1031/asobi/releases/tag/v0.4.2', 'https://github.com/Hayato1031/asobi', 11, 9, 'v0.4.2', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Runs in the browser through ruby.wasm with zero dependencies.", "Focus: ruby", "Focus: svg", "Focus: live coding"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 47, 2, 0, 0, 0, 1, 'github', '2026-12-24 18:55:34.900908', '2026-12-24 10:30:34.900908', '2026-12-24 10:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.154980', '2026-12-24 19:30:37.154984');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (351, 'Fractal Forge', 'fractal-forge', 'An open-source 2D and 3D fractal explorer built with Flutter, with over 1,000 fractals, GPU rendering and deep zoom.', 'An open-source 2D and 3D fractal explorer built with Flutter, with over 1,000 fractals, GPU rendering and deep zoom.
+
+Includes Mandelbrot and Julia sets in a cross-platform app.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/TrebuchetDynamics/fractal-forge', 'TrebuchetDynamics', 'fractal-forge', 'https://fractal.trebuchetdynamics.com/', 'https://github.com/TrebuchetDynamics/fractal-forge/releases/tag/v1.2.2', 'https://github.com/TrebuchetDynamics/fractal-forge', 11, 3, 'v1.2.2', '2026-12-22 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Includes Mandelbrot and Julia sets in a cross-platform app.", "Focus: fractals", "Focus: gpu", "Focus: explorer"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 10, 1, 6, 0, 0, 1, 'github', '2026-12-24 18:54:34.900908', '2026-12-24 09:30:34.900908', '2026-12-24 09:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.162003', '2026-12-24 19:30:37.162008');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (352, 'Internet Junk Drawer', 'internet-junk-drawer', 'A small public internet junk drawer for strange experiments, tiny artifacts and ideas that did not need to exist.', 'A small public internet junk drawer for strange experiments, tiny artifacts and ideas that did not need to exist.
+
+A deliberately weird static site updated through December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/NagisaSano/Internet-junk-drawer', 'NagisaSano', 'Internet-junk-drawer', 'https://nagisasano.github.io/Internet-junk-drawer/', 'https://nagisasano.github.io/Internet-junk-drawer/', 'https://github.com/NagisaSano/Internet-junk-drawer', 11, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A deliberately weird static site updated through December 2026.", "Focus: weird web", "Focus: experiments", "Focus: static site"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:53:34.900908', '2026-12-24 08:30:34.900908', '2026-12-24 08:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.168566', '2026-12-24 19:30:37.168571');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (353, 'PRO Threads', 'pro-threads', 'An animated WebGL wallpaper that weaves letters from threads of light, with a full A-Z typeface, palettes and a live shader.', 'An animated WebGL wallpaper that weaves letters from threads of light, with a full A-Z typeface, palettes and a live shader.
+
+Inspired by the MacBook Pro PROLED XDR wallpaper.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/kubai087/pro-threads', 'kubai087', 'pro-threads', 'https://www.kubai.design/pro-threads/', 'https://www.kubai.design/pro-threads/', 'https://github.com/kubai087/pro-threads', 11, 9, 'Rolling release', '2026-11-05 00:00:00.000000', '2026-11-05 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Inspired by the MacBook Pro PROLED XDR wallpaper.", "Focus: typography", "Focus: wallpaper", "Focus: webgl"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 91, 9, 0, 0, 0, 1, 'github', '2026-12-24 18:52:34.900908', '2026-12-24 07:30:34.900908', '2026-12-24 07:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.174840', '2026-12-24 19:30:37.174845');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (354, 'Afterglyph', 'afterglyph', 'Turn any image, GIF or video into glowing glyph art you can spin in 3D, all in a single HTML file in the browser.', 'Turn any image, GIF or video into glowing glyph art you can spin in 3D, all in a single HTML file in the browser.
+
+A compact WebGL experiment launched in November 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/winchxyz/afterglyph', 'winchxyz', 'afterglyph', 'https://winchxyz.github.io/afterglyph/', 'https://winchxyz.github.io/afterglyph/', 'https://github.com/winchxyz/afterglyph', 11, 9, 'Rolling release', '2026-11-15 00:00:00.000000', '2026-11-15 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A compact WebGL experiment launched in November 2026.", "Focus: ascii art", "Focus: 3d", "Focus: webgl"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 65, 8, 0, 0, 0, 1, 'github', '2026-12-24 18:51:34.900908', '2026-12-24 06:30:34.900908', '2026-12-24 06:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.181593', '2026-12-24 19:30:37.181597');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (355, 'Koi Pond Garden', 'koi-pond-garden', 'An interactive Japanese koi pond garden rendered in real time with Three.js in one HTML file, with no build step or external assets.', 'An interactive Japanese koi pond garden rendered in real time with Three.js in one HTML file, with no build step or external assets.
+
+A calm little WebGL scene from September 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/souranyp-stack/koi-pond-garden', 'souranyp-stack', 'koi-pond-garden', 'https://souranyp-stack.github.io/koi-pond-garden/', 'https://souranyp-stack.github.io/koi-pond-garden/', 'https://github.com/souranyp-stack/koi-pond-garden', 11, 9, 'Rolling release', '2026-09-27 00:00:00.000000', '2026-09-27 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A calm little WebGL scene from September 2026.", "Focus: koi pond", "Focus: three.js", "Focus: relaxing"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 59, 20, 0, 0, 0, 1, 'github', '2026-12-24 18:50:34.900908', '2026-12-24 05:30:34.900908', '2026-12-24 05:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.187388', '2026-12-24 19:30:37.187393');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (356, 'Starlit Christmas Tree', 'starlit-christmas-tree', 'A gesture-interactive Christmas tree: close your fist to gather it into a tree and open your hand to scatter it into stardust.', 'A gesture-interactive Christmas tree: close your fist to gather it into a tree and open your hand to scatter it into stardust.
+
+Includes four colour palettes and works on phones and desktops, with a Chinese-language interface.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/wangxj26/starlit-christmas-tree', 'wangxj26', 'starlit-christmas-tree', 'https://wangxj26.github.io/starlit-christmas-tree/', 'https://wangxj26.github.io/starlit-christmas-tree/', 'https://github.com/wangxj26/starlit-christmas-tree', 11, 3, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Includes four colour palettes and works on phones and desktops, with a Chinese-language interface.", "Focus: hand tracking", "Focus: holiday", "Focus: shaders"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 52, 14, 0, 0, 0, 1, 'github', '2026-12-24 18:49:34.900908', '2026-12-24 04:30:34.900908', '2026-12-24 04:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.193829', '2026-12-24 19:30:37.193834');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (357, 'Moyun', 'moyun', 'A breathing sheet of rice paper with real-time GPU ink fluid, a pentatonic guqin and an invisible hand that paints a new landscape each time.', 'A breathing sheet of rice paper with real-time GPU ink fluid, a pentatonic guqin and an invisible hand that paints a new landscape each time.
+
+An audiovisual Chinese-ink experiment from September 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/axtonliu/moyun', 'axtonliu', 'moyun', 'https://axtonliu.github.io/moyun/', 'https://axtonliu.github.io/moyun/', 'https://github.com/axtonliu/moyun', 11, 9, 'Rolling release', '2026-09-24 00:00:00.000000', '2026-09-24 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["An audiovisual Chinese-ink experiment from September 2026.", "Focus: ink art", "Focus: fluid simulation", "Focus: web audio"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 34, 9, 0, 0, 0, 1, 'github', '2026-12-24 18:48:34.900908', '2026-12-24 03:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.199656', '2026-12-24 19:30:37.199661');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (358, 'AstrobotanyJS', 'astrobotany', 'Alien plants for three.js, grown from a seed: trees, corals, flowers, mushrooms and stranger things that breathe, glow and move.', 'Alien plants for three.js, grown from a seed: trees, corals, flowers, mushrooms and stranger things that breathe, glow and move.
+
+A procedural-generation playground launched in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/AdamJSturrock/AstrobotanyJS', 'AdamJSturrock', 'AstrobotanyJS', 'https://adamjsturrock.github.io/AstrobotanyJS/', 'https://adamjsturrock.github.io/AstrobotanyJS/', 'https://github.com/AdamJSturrock/AstrobotanyJS', 11, 9, 'Rolling release', '2026-12-23 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A procedural-generation playground launched in December 2026.", "Focus: procedural", "Focus: plants", "Focus: three.js"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 58, 13, 0, 0, 0, 1, 'github', '2026-12-24 18:47:34.900908', '2026-12-24 02:30:34.900908', '2026-12-24 02:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.206052', '2026-12-24 19:30:37.206057');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (359, 'Worldsmith', 'worldsmith', 'A procedural planet generator in the browser with WebGL2, offering 101 kinds of world to create and explore.', 'A procedural planet generator in the browser with WebGL2, offering 101 kinds of world to create and explore.
+
+A recent shader-heavy take on worldbuilding, updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/ovidiuvio/worldsmith', 'ovidiuvio', 'worldsmith', 'https://ovidiuvio.github.io/worldsmith/', 'https://ovidiuvio.github.io/worldsmith/', 'https://github.com/ovidiuvio/worldsmith', 11, 9, 'Rolling release', '2026-12-22 00:00:00.000000', '2026-12-22 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A recent shader-heavy take on worldbuilding, updated in December 2026.", "Focus: planets", "Focus: shaders", "Focus: webgl2"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 35, 6, 1, 0, 0, 1, 'github', '2026-12-24 18:46:34.900908', '2026-12-24 01:30:34.900908', '2026-12-24 01:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.213340', '2026-12-24 19:30:37.213345');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (360, 'Procedural Art', 'procedural-art', 'Real mountains, glass and paintings made with code and real elevation data, with no image model involved.', 'Real mountains, glass and paintings made with code and real elevation data, with no image model involved.
+
+Built with Python, ray marching and SRTM terrain data.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/dogum/procedural-art', 'dogum', 'procedural-art', 'https://dogum.github.io/procedural-art/', 'https://github.com/dogum/procedural-art/releases/tag/v1.2.0', 'https://github.com/dogum/procedural-art', 11, 3, 'v1.2.0', '2026-09-26 00:00:00.000000', '2026-12-04 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Built with Python, ray marching and SRTM terrain data.", "Focus: ray tracing", "Focus: terrain", "Focus: generative art"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 48, 5, 0, 0, 0, 1, 'github', '2026-12-24 18:45:34.900908', '2026-12-24 00:30:34.900908', '2026-12-24 00:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.219328', '2026-12-24 19:30:37.219332');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (361, 'OP-1 Field Study', 'op1-field', 'An interactive browser version of the OP-1 Field groovebox: play it, record to a four-track tape and build or play five featured tracks.', 'An interactive browser version of the OP-1 Field groovebox: play it, record to a four-track tape and build or play five featured tracks.
+
+A Web Audio and three.js device study updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/mitchivin/te-op1-field', 'mitchivin', 'te-op1-field', 'https://mitchivin.github.io/te-op1-field/', 'https://github.com/mitchivin/te-op1-field/releases/tag/deploy', 'https://github.com/mitchivin/te-op1-field', 11, 9, 'deploy', '2026-12-19 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A Web Audio and three.js device study updated in December 2026.", "Focus: synth", "Focus: music", "Focus: web audio"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 10, 1, 5, 0, 0, 1, 'github', '2026-12-24 18:44:34.900908', '2026-12-24 17:30:34.900908', '2026-12-24 17:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.225791', '2026-12-24 19:30:37.225793');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (362, 'OP-XY Study', 'opxy', 'An interactive browser version of the OP-XY: explore its controls in 3D and build or play six featured tracks.', 'An interactive browser version of the OP-XY: explore its controls in 3D and build or play six featured tracks.
+
+Companion to the OP-1 Field study with a different workflow and sound.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/mitchivin/te-opxy', 'mitchivin', 'te-opxy', 'https://mitchivin.github.io/te-opxy/', 'https://github.com/mitchivin/te-opxy/releases/tag/deploy', 'https://github.com/mitchivin/te-opxy', 11, 9, 'deploy', '2026-12-19 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Companion to the OP-1 Field study with a different workflow and sound.", "Focus: synth", "Focus: 3d", "Focus: music"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 8, 3, 5, 0, 0, 1, 'github', '2026-12-24 18:43:34.900908', '2026-12-24 16:30:34.900908', '2026-12-24 16:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.231622', '2026-12-24 19:30:37.231648');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (363, 'Yarn World', 'yarn-world', 'A knitted island you can play with in the browser: pull the thread to knit the world and pull the loose end to unravel it.', 'A knitted island you can play with in the browser: pull the thread to knit the world and pull the loose end to unravel it.
+
+A cozy three.js diorama built with shaders and no image textures.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/krisyangdev/yarn-world', 'krisyangdev', 'yarn-world', 'https://yarn.krisyang.dev/', 'https://yarn.krisyang.dev/', 'https://github.com/krisyangdev/yarn-world', 11, 9, 'Rolling release', '2026-11-01 00:00:00.000000', '2026-11-01 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A cozy three.js diorama built with shaders and no image textures.", "Focus: three.js", "Focus: cozy", "Focus: toy"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13, 4, 0, 0, 0, 1, 'github', '2026-12-24 18:42:34.900908', '2026-12-24 15:30:34.900908', '2026-12-24 15:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.237569', '2026-12-24 19:30:37.237574');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (364, 'Clyune Component Gallery', 'clyune-gallery', 'A gallery of 445 interactive web demos covering Three.js, Canvas, WebGL, physics, charts, GSAP and maths visualizations, with beginner-friendly notes in Chinese and English.', 'A gallery of 445 interactive web demos covering Three.js, Canvas, WebGL, physics, charts, GSAP and maths visualizations, with beginner-friendly notes in Chinese and English.
+
+A big inspiration shelf for front-end animation experiments.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/tianszpochika-cmd/clyune-component', 'tianszpochika-cmd', 'clyune-component', 'https://component.clyune.com/', 'https://component.clyune.com/', 'https://github.com/tianszpochika-cmd/clyune-component', 11, 9, 'Rolling release', '2026-11-03 00:00:00.000000', '2026-11-03 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A big inspiration shelf for front-end animation experiments.", "Focus: demos", "Focus: creative coding", "Focus: bilingual"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 12, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:41:34.900908', '2026-12-24 14:30:34.900908', '2026-12-24 14:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.243279', '2026-12-24 19:30:37.243283');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (365, 'Globes', 'globes', 'Glass globes of water simulated live on the GPU with WebGPU and three.js.', 'Glass globes of water simulated live on the GPU with WebGPU and three.js.
+
+A compact fluid-simulation demo from October 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/willwaltz/globes', 'willwaltz', 'globes', 'https://globes-nine.vercel.app/', 'https://globes-nine.vercel.app/', 'https://github.com/willwaltz/globes', 11, 9, 'Rolling release', '2026-10-20 00:00:00.000000', '2026-10-20 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A compact fluid-simulation demo from October 2026.", "Focus: webgpu", "Focus: fluid sim", "Focus: three.js"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 77, 14, 1, 0, 0, 1, 'github', '2026-12-24 18:40:34.900908', '2026-12-24 13:30:34.900908', '2026-12-24 13:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.249413', '2026-12-24 19:30:37.249418');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (366, 'Gitropolis', 'gitropolis', 'Turn a git repository into a pixel-art city that grows along its history.', 'Turn a git repository into a pixel-art city that grows along its history.
+
+A recent visualization experiment that makes version history feel like a tiny metropolis.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Fengzdadi/gitropolis', 'Fengzdadi', 'gitropolis', 'https://gitropolis.dev/', 'https://gitropolis.dev/', 'https://github.com/Fengzdadi/gitropolis', 11, 9, 'Rolling release', '2026-12-23 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A recent visualization experiment that makes version history feel like a tiny metropolis.", "Focus: git", "Focus: pixel art", "Focus: visualization"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 32, 2, 0, 0, 0, 1, 'github', '2026-12-24 18:39:34.900908', '2026-12-24 12:30:34.900908', '2026-12-24 12:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.255058', '2026-12-24 19:30:37.255062');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (367, 'TensorFlow Playground', 'tensorflow-playground', 'A tiny neural network you can train in the browser by adjusting features, layers and learning settings.', 'A tiny neural network you can train in the browser by adjusting features, layers and learning settings.
+
+A hands-on way to build intuition for machine learning without any local setup.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/tensorflow/playground', 'tensorflow', 'playground', 'https://playground.tensorflow.org/', 'https://playground.tensorflow.org/', 'https://github.com/tensorflow/playground', 7, 3, 'Rolling release', '2022-06-06 00:00:00.000000', '2022-06-06 00:00:00.000000', 'inactive', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A hands-on way to build intuition for machine learning without any local setup.", "Focus: machine learning", "Focus: visualization", "Focus: browser"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13149, 2775, 147, 0, 0, 1, 'github', '2026-12-24 18:38:34.900908', '2026-12-24 11:30:34.900908', '2026-12-24 11:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.261102', '2026-12-24 19:30:37.261107');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (368, 'LOOPY', 'loopy', 'Draw a system of feedback loops and watch how the parts influence each other over time.', 'Draw a system of feedback loops and watch how the parts influence each other over time.
+
+An experimental tool for modelling ideas - useful for thinking in systems instead of straight lines.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/ncase/loopy', 'ncase', 'loopy', 'https://ncase.me/loopy/', 'https://ncase.me/loopy/', 'https://github.com/ncase/loopy', 7, 13, 'Rolling release', '2019-04-17 00:00:00.000000', '2019-04-17 00:00:00.000000', 'inactive', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["An experimental tool for modelling ideas - useful for thinking in systems instead of straight lines.", "Focus: systems", "Focus: simulation", "Focus: creative"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1809, 254, 29, 0, 0, 1, 'github', '2026-12-24 18:37:34.900908', '2026-12-24 10:30:34.900908', '2026-12-24 10:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.267654', '2026-12-24 19:30:37.267659');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (369, 'Algorithm Visualizer', 'algorithm-visualizer', 'An interactive platform for visualizing algorithms and data structures step by step from code.', 'An interactive platform for visualizing algorithms and data structures step by step from code.
+
+Turns data structures and algorithms practice into something visual and explorable.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/algorithm-visualizer/algorithm-visualizer', 'algorithm-visualizer', 'algorithm-visualizer', 'https://algorithm-visualizer.org/', 'https://algorithm-visualizer.org/', 'https://github.com/algorithm-visualizer/algorithm-visualizer', 7, 9, 'Rolling release', '2023-11-18 00:00:00.000000', '2023-11-18 00:00:00.000000', 'inactive', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Turns data structures and algorithms practice into something visual and explorable.", "Focus: dsa", "Focus: visualization", "Focus: learning"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 49847, 7689, 82, 0, 0, 1, 'github', '2026-12-24 18:36:34.900908', '2026-12-24 09:30:34.900908', '2026-12-24 09:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.274830', '2026-12-24 19:30:37.274833');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (370, 'micrograd', 'micrograd', 'Andrej Karpathy''s tiny scalar autograd engine and neural-network library with a PyTorch-like API.', 'Andrej Karpathy''s tiny scalar autograd engine and neural-network library with a PyTorch-like API.
+
+A compact read-through experiment that shows how backpropagation actually works under the hood.
+
+This listing links only to the project''s official repository. FreeVault never hosts or runs applications.', 'https://github.com/karpathy/micrograd', 'karpathy', 'micrograd', 'https://github.com/karpathy/micrograd', 'https://github.com/karpathy/micrograd', 'https://github.com/karpathy/micrograd', 7, 9, 'Rolling release', '2026-08-03 00:00:00.000000', '2026-08-03 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Library or framework"]', '["A compact read-through experiment that shows how backpropagation actually works under the hood.", "Focus: python", "Focus: autograd", "Focus: deep learning"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Source-only project; there is no hosted web application."]', 'Clone or download the official repository and follow its README to run the project locally.', 19514, 3106, 86, 0, 0, 1, 'github', '2026-12-24 18:35:34.900908', '2026-12-24 08:30:34.900908', '2026-12-24 08:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.280421', '2026-12-24 19:30:37.280426');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (371, 'PyQuest', 'pyquest', 'A gamified, interactive Python course for beginners with 24 chapters, in-browser code execution via Pyodide, offline progress and an Android APK.', 'A gamified, interactive Python course for beginners with 24 chapters, in-browser code execution via Pyodide, offline progress and an Android APK.
+
+Gamified lessons plus in-browser code execution.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Tauseef666-ctrl/pyquest', 'Tauseef666-ctrl', 'pyquest', 'https://tauseef666-ctrl.github.io/pyquest/', 'https://github.com/Tauseef666-ctrl/pyquest/releases/tag/v1.0.0', 'https://github.com/Tauseef666-ctrl/pyquest', 7, 9, 'v1.0.0', '2026-07-11 00:00:00.000000', '2026-12-23 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Gamified lessons plus in-browser code execution.", "Focus: python", "Focus: pyodide", "Focus: beginner"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 2, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:34:34.900908', '2026-12-24 07:30:34.900908', '2026-12-24 07:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.287010', '2026-12-24 19:30:37.287014');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (372, 'Apex', 'apex', 'Interactive visualizations of how computers work, covering networking, cryptography, distributed systems, databases, algorithms and OS internals.', 'Interactive visualizations of how computers work, covering networking, cryptography, distributed systems, databases, algorithms and OS internals.
+
+Simulations are tested against RFCs, test vectors and invariants.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/penpalabs/apex', 'penpalabs', 'apex', 'https://apex.manishkhadka.info.np/', 'https://apex.manishkhadka.info.np/', 'https://github.com/penpalabs/apex', 7, 9, 'Rolling release', '2026-12-05 00:00:00.000000', '2026-12-05 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Simulations are tested against RFCs, test vectors and invariants.", "Focus: cs", "Focus: networking", "Focus: visualization"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 24, 1, 1, 0, 0, 1, 'github', '2026-12-24 18:33:34.900908', '2026-12-24 06:30:34.900908', '2026-12-24 06:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.293530', '2026-12-24 19:30:37.293535');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (373, 'Machine Learning 101', 'machine-learning-101', 'A browser-based machine learning learning platform for beginners, with hands-on experimentation and zero setup.', 'A browser-based machine learning learning platform for beginners, with hands-on experimentation and zero setup.
+
+Learn ML concepts through interactive visualizations.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/marvelefe/machinelearning101', 'marvelefe', 'machinelearning101', 'https://machinelearning101.com/', 'https://machinelearning101.com/', 'https://github.com/marvelefe/machinelearning101', 7, 9, 'Rolling release', '2026-11-01 00:00:00.000000', '2026-11-01 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Learn ML concepts through interactive visualizations.", "Focus: ml", "Focus: beginner", "Focus: visualization"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 9, 5, 0, 0, 0, 1, 'github', '2026-12-24 18:32:34.900908', '2026-12-24 05:30:34.900908', '2026-12-24 05:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.300546', '2026-12-24 19:30:37.300552');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (374, 'Terminal Learning', 'terminal-learning', 'A free, open-source platform for learning the terminal by doing, with lessons covering Linux, macOS and Windows and an English/French interface.', 'A free, open-source platform for learning the terminal by doing, with lessons covering Linux, macOS and Windows and an English/French interface.
+
+An interactive course updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/thierryvm/TerminalLearning', 'thierryvm', 'TerminalLearning', 'https://terminallearning.dev/', 'https://github.com/thierryvm/TerminalLearning/releases/tag/archive%2Fthi-131-auth-mvp-wip', 'https://github.com/thierryvm/TerminalLearning', 7, 9, 'archive/thi-131-auth-mvp-wip', '2026-05-16 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["An interactive course updated in December 2026.", "Focus: terminal", "Focus: cli", "Focus: interactive"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:31:34.900908', '2026-12-24 04:30:34.900908', '2026-12-24 04:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.307468', '2026-12-24 19:30:37.307474');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (375, 'KubeLearn', 'kubelearn', 'An interactive explainer that plays out what a Kubernetes cluster does event by event, from packet to pod.', 'An interactive explainer that plays out what a Kubernetes cluster does event by event, from packet to pod.
+
+A recently launched deep dive into how Kubernetes works under the hood.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/joesabbagh1/kubelearn', 'joesabbagh1', 'kubelearn', 'https://kubelearn.joesabbagh.com/', 'https://kubelearn.joesabbagh.com/', 'https://github.com/joesabbagh1/kubelearn', 7, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A recently launched deep dive into how Kubernetes works under the hood.", "Focus: kubernetes", "Focus: devops", "Focus: explainer"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 53, 14, 0, 0, 0, 1, 'github', '2026-12-24 18:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.312534', '2026-12-24 19:30:37.312539');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (376, 'Meadow Math', 'meadow-math', 'A calm, wide place where maths exists naturally, with free Pre-K to Grade 5 maths activities and interactive games.', 'A calm, wide place where maths exists naturally, with free Pre-K to Grade 5 maths activities and interactive games.
+
+A gentle maths playground for younger learners.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/alsatianco/meadowmath', 'alsatianco', 'meadowmath', 'https://math.alsatian.co/', 'https://math.alsatian.co/', 'https://github.com/alsatianco/meadowmath', 7, 9, 'Rolling release', '2026-11-29 00:00:00.000000', '2026-11-29 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A gentle maths playground for younger learners.", "Focus: maths", "Focus: kids", "Focus: learning"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 3, 3, 0, 0, 0, 1, 'github', '2026-12-24 18:29:34.900908', '2026-12-24 02:30:34.900908', '2026-12-24 02:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.319543', '2026-12-24 19:30:37.319548');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (377, 'Computle', 'computle', 'A Wordle-inspired interactive learning game for A-Level Computer Science students, with leaderboards and puzzle rounds.', 'A Wordle-inspired interactive learning game for A-Level Computer Science students, with leaderboards and puzzle rounds.
+
+Turns computer science revision into a daily puzzle.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/OliverDevsCode/Computle', 'OliverDevsCode', 'Computle', 'https://computle.vercel.app/', 'https://github.com/OliverDevsCode/Computle/releases/tag/v3.0', 'https://github.com/OliverDevsCode/Computle', 7, 3, 'v3.0', '2025-03-30 00:00:00.000000', '2026-10-17 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Turns computer science revision into a daily puzzle.", "Focus: computer science", "Focus: wordle", "Focus: revision"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 1, 0, 0, 0, 1, 'github', '2026-12-24 18:28:34.900908', '2026-12-24 01:30:34.900908', '2026-12-24 01:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.325663', '2026-12-24 19:30:37.325669');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (378, 'antennaSim', 'antenna-sim', 'An interactive electromagnetic field and antenna simulator with dipoles, loops, phased arrays, passive PEC elements and real-time field visualization.', 'An interactive electromagnetic field and antenna simulator with dipoles, loops, phased arrays, passive PEC elements and real-time field visualization.
+
+A physics teaching tool for exploring how antennas radiate.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/rotemTsafrir/antenna_sim', 'rotemTsafrir', 'antenna_sim', 'https://www.antennasim.com/', 'https://www.antennasim.com/', 'https://github.com/rotemTsafrir/antenna_sim', 7, 9, 'Rolling release', '2026-11-16 00:00:00.000000', '2026-11-16 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A physics teaching tool for exploring how antennas radiate.", "Focus: antennas", "Focus: physics", "Focus: simulation"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 22, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:27:34.900908', '2026-12-24 00:30:34.900908', '2026-12-24 00:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.331756', '2026-12-24 19:30:37.331761');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (379, 'Radioactive Decay Visualisation', 'radioactive-decay', 'A simple simulation and visualization of radioactive decay, including decay chains and statistical distributions.', 'A simple simulation and visualization of radioactive decay, including decay chains and statistical distributions.
+
+A clear visual way to explore binomial and Poisson behaviour.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/FelixderAndere/Radioactive-Decay-Visualisation', 'FelixderAndere', 'Radioactive-Decay-Visualisation', 'https://felixderandere.github.io/Radioactive-Decay-Visualisation/', 'https://github.com/FelixderAndere/Radioactive-Decay-Visualisation/releases/tag/v1.1.0', 'https://github.com/FelixderAndere/Radioactive-Decay-Visualisation', 7, 9, 'v1.1.0', '2026-07-01 00:00:00.000000', '2026-07-14 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A clear visual way to explore binomial and Poisson behaviour.", "Focus: physics", "Focus: statistics", "Focus: simulation"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 4, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:26:34.900908', '2026-12-24 17:30:34.900908', '2026-12-24 17:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.337463', '2026-12-24 19:30:37.337467');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (380, 'Percolation', 'percolation', 'A site-percolation simulator presented as a forest fire model, exploring the critical threshold around 59.27%.', 'A site-percolation simulator presented as a forest fire model, exploring the critical threshold around 59.27%.
+
+A tiny single-page simulation for seeing percolation in action.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/607011/percosim', '607011', 'percosim', 'https://607011.github.io/percosim/', 'https://607011.github.io/percosim/', 'https://github.com/607011/percosim', 7, 9, 'Rolling release', '2026-07-10 00:00:00.000000', '2026-07-10 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A tiny single-page simulation for seeing percolation in action.", "Focus: percolation", "Focus: simulation", "Focus: probability"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:25:34.900908', '2026-12-24 16:30:34.900908', '2026-12-24 16:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.342893', '2026-12-24 19:30:37.342898');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (381, 'Gravity Simulator', 'gravity-sim', 'An interactive gravity simulator written in Vue.js and Rust.', 'An interactive gravity simulator written in Vue.js and Rust.
+
+A compact sandbox for watching bodies pull on one another.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/dirckvdende/gravity-sim', 'dirckvdende', 'gravity-sim', 'https://dirck.dev/gravity-sim/', 'https://dirck.dev/gravity-sim/', 'https://github.com/dirckvdende/gravity-sim', 7, 9, 'Rolling release', '2026-02-07 00:00:00.000000', '2026-02-07 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A compact sandbox for watching bodies pull on one another.", "Focus: gravity", "Focus: physics", "Focus: sandbox"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:24:34.900908', '2026-12-24 15:30:34.900908', '2026-12-24 15:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.348715', '2026-12-24 19:30:37.348734');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (382, 'Spring Boot Request Flow', 'spring-request-flow', 'Watch an HTTP request travel through a real Spring Boot app live in the browser, with zero dependencies.', 'Watch an HTTP request travel through a real Spring Boot app live in the browser, with zero dependencies.
+
+A focused visual walkthrough of the Spring request lifecycle.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/dev48v/spring-request-flow', 'dev48v', 'spring-request-flow', 'https://dev48v.github.io/spring-request-flow/', 'https://dev48v.github.io/spring-request-flow/', 'https://github.com/dev48v/spring-request-flow', 7, 9, 'Rolling release', '2026-06-25 00:00:00.000000', '2026-06-25 00:00:00.000000', 'maintained', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A focused visual walkthrough of the Spring request lifecycle.", "Focus: spring boot", "Focus: java", "Focus: visualization"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:23:34.900908', '2026-12-24 14:30:34.900908', '2026-12-24 14:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.354533', '2026-12-24 19:30:37.354538');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (383, 'Inside a Superconducting Quantum Computer', 'quantum-computer', 'An interactive 3D model of a superconducting quantum computer that you can take apart, from the equipment room down to a single Josephson junction.', 'An interactive 3D model of a superconducting quantum computer that you can take apart, from the equipment room down to a single Josephson junction.
+
+A detailed hardware explainer from September 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/saadbhattii/iascqc', 'saadbhattii', 'iascqc', 'https://iascqc.pages.dev/', 'https://iascqc.pages.dev/', 'https://github.com/saadbhattii/iascqc', 7, 9, 'Rolling release', '2026-10-16 00:00:00.000000', '2026-10-16 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A detailed hardware explainer from September 2026.", "Focus: quantum", "Focus: 3d", "Focus: hardware"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 11, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:22:34.900908', '2026-12-24 13:30:34.900908', '2026-12-24 13:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.360558', '2026-12-24 19:30:37.360561');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (384, 'OrbitLab', 'orbitlab', 'Simulate orbital mechanics and N-body scenarios, benchmark energy drift and explore numerical integrators in a physics sandbox.', 'Simulate orbital mechanics and N-body scenarios, benchmark energy drift and explore numerical integrators in a physics sandbox.
+
+A reproducible sandbox for learning celestial mechanics and integration methods.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Stain-Patel/OrbitLab', 'Stain-Patel', 'OrbitLab', 'https://stain-patel.github.io/', 'https://stain-patel.github.io/', 'https://github.com/Stain-Patel/OrbitLab', 7, 9, 'Rolling release', '2026-10-14 00:00:00.000000', '2026-10-14 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A reproducible sandbox for learning celestial mechanics and integration methods.", "Focus: orbits", "Focus: n-body", "Focus: physics"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:21:34.900908', '2026-12-24 12:30:34.900908', '2026-12-24 12:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.366605', '2026-12-24 19:30:37.366610');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (385, 'World of Electricity', 'world-of-electricity', 'An interactive single-file web textbook on electricity and magnetism that you can click, drag and explore.', 'An interactive single-file web textbook on electricity and magnetism that you can click, drag and explore.
+
+A Chinese-language interactive reader covering everything from a single charge to a power grid.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/Vcjm15/world-of-electricity', 'Vcjm15', 'world-of-electricity', 'https://vcjm15.github.io/world-of-electricity/', 'https://vcjm15.github.io/world-of-electricity/', 'https://github.com/Vcjm15/world-of-electricity', 7, 9, 'Rolling release', '2026-10-09 00:00:00.000000', '2026-10-09 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A Chinese-language interactive reader covering everything from a single charge to a power grid.", "Focus: electromagnetism", "Focus: textbook", "Focus: chinese"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:20:34.900908', '2026-12-24 11:30:34.900908', '2026-12-24 11:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.372367', '2026-12-24 19:30:37.372371');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (386, 'Learn Math', 'learn-math', 'A modern, fast and tactile mental maths training game with a focus on quick daily practice.', 'A modern, fast and tactile mental maths training game with a focus on quick daily practice.
+
+A small educational game for building arithmetic fluency.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/sidhant947/LearnMath', 'sidhant947', 'LearnMath', 'https://learnmath.fossgames.online/', 'https://github.com/sidhant947/LearnMath/releases/tag/V1.0.5', 'https://github.com/sidhant947/LearnMath', 7, 6, 'V1.0.5', '2026-10-27 00:00:00.000000', '2026-10-27 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A small educational game for building arithmetic fluency.", "Focus: maths", "Focus: training", "Focus: game"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 36, 3, 0, 0, 0, 1, 'github', '2026-12-24 18:19:34.900908', '2026-12-24 10:30:34.900908', '2026-12-24 10:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.378756', '2026-12-24 19:30:37.378761');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (387, 'Jacquard Loom Simulator', 'jacquard-loom', 'An interactive simulator of the Jacquard loom: punch the cards, turn the loom and watch the head choose every thread, with 2D and 3D mechanisms, lessons and games.', 'An interactive simulator of the Jacquard loom: punch the cards, turn the loom and watch the head choose every thread, with 2D and 3D mechanisms, lessons and games.
+
+A hands-on way to see the punched-card ideas behind modern computing.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/wixette/jacquard-loom-simulator', 'wixette', 'jacquard-loom-simulator', 'https://wixette.github.io/jacquard-loom-simulator/', 'https://github.com/wixette/jacquard-loom-simulator/releases/tag/v1.1.0', 'https://github.com/wixette/jacquard-loom-simulator', 7, 3, 'v1.1.0', '2026-10-28 00:00:00.000000', '2026-10-28 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A hands-on way to see the punched-card ideas behind modern computing.", "Focus: history of computing", "Focus: loom", "Focus: simulation"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 17, 1, 0, 0, 0, 1, 'github', '2026-12-24 18:18:34.900908', '2026-12-24 09:30:34.900908', '2026-12-24 09:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.384595', '2026-12-24 19:30:37.384600');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (388, 'Airbus A380-800 Cutaway', 'airbus-a380', 'An interactive, true-3D Airbus A380 in one WebGL page with 795 parts, 555 seats, opening doors, retracting gear and every light, from the gate to 10,000 ft.', 'An interactive, true-3D Airbus A380 in one WebGL page with 795 parts, 555 seats, opening doors, retracting gear and every light, from the gate to 10,000 ft.
+
+A remarkably detailed browser model for aviation fans.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/entity/pla.ne', 'entity', 'pla.ne', 'https://air.pla.ne/', 'https://air.pla.ne/', 'https://github.com/entity/pla.ne', 7, 9, 'Rolling release', '2026-10-12 00:00:00.000000', '2026-10-12 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A remarkably detailed browser model for aviation fans.", "Focus: aviation", "Focus: 3d", "Focus: webgl"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 13, 0, 0, 0, 0, 1, 'github', '2026-12-24 18:17:34.900908', '2026-12-24 08:30:34.900908', '2026-12-24 08:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.390655', '2026-12-24 19:30:37.390661');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (389, 'What makes it tick', 'whatmakesittick', 'Interactive 3D explainers of how things work.', 'Interactive 3D explainers of how things work.
+
+A growing collection of visual engineering explanations updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/whatmakesittick/whatmakesittick.github.io', 'whatmakesittick', 'whatmakesittick.github.io', 'https://whatmakesittick.github.io/', 'https://whatmakesittick.github.io/', 'https://github.com/whatmakesittick/whatmakesittick.github.io', 7, 9, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A growing collection of visual engineering explanations updated in December 2026.", "Focus: explainers", "Focus: 3d", "Focus: engineering"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 100, 4, 0, 0, 0, 1, 'github', '2026-12-24 18:16:34.900908', '2026-12-24 07:30:34.900908', '2026-12-24 07:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.397445', '2026-12-24 19:30:37.397451');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (390, 'Algorithm Zoo', 'algorithm-zoo', 'An interactive 3D museum of classic algorithms and data structures, where every exhibit is a JSON file that anyone can add.', 'An interactive 3D museum of classic algorithms and data structures, where every exhibit is a JSON file that anyone can add.
+
+A visual way to browse algorithms and data structures.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/DhanushNehru/algorithm-zoo', 'DhanushNehru', 'algorithm-zoo', 'https://dhanushnehru.github.io/algorithm-zoo/', 'https://dhanushnehru.github.io/algorithm-zoo/', 'https://github.com/DhanushNehru/algorithm-zoo', 7, 9, 'Rolling release', '2026-10-28 00:00:00.000000', '2026-10-28 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A visual way to browse algorithms and data structures.", "Focus: algorithms", "Focus: data structures", "Focus: museum"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 11, 3, 0, 0, 0, 1, 'github', '2026-12-24 18:15:34.900908', '2026-12-24 06:30:34.900908', '2026-12-24 06:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.403389', '2026-12-24 19:30:37.403394');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (391, 'Scene', 'scene', 'A handbook of film language with 158 filmmaking techniques, each explained with a simulation you can play, in English and Vietnamese.', 'A handbook of film language with 158 filmmaking techniques, each explained with a simulation you can play, in English and Vietnamese.
+
+Turns cinematography concepts into interactive 3D demonstrations.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/p10node/scene', 'p10node', 'scene', 'https://scene.p10node.org/', 'https://github.com/p10node/scene/releases/tag/v1.1.0', 'https://github.com/p10node/scene', 7, 9, 'v1.1.0', '2026-12-06 00:00:00.000000', '2026-12-13 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Turns cinematography concepts into interactive 3D demonstrations.", "Focus: film", "Focus: cinematography", "Focus: interactive"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 35, 2, 0, 0, 0, 1, 'github', '2026-12-24 18:14:34.900908', '2026-12-24 05:30:34.900908', '2026-12-24 05:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.409564', '2026-12-24 19:30:37.409567');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (392, 'airsup lab', 'airsup-lab', 'Machines you can take apart in the browser, including a fusion reactor, Raptor 3 engine, Cybertruck, humanoid, black hole, fighter jet engine, F1 car and drone.', 'Machines you can take apart in the browser, including a fusion reactor, Raptor 3 engine, Cybertruck, humanoid, black hole, fighter jet engine, F1 car and drone.
+
+Procedural 3D models with real-time physics for curious engineers.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/AirsupHQ/airsup-lab', 'AirsupHQ', 'airsup-lab', 'https://www.airsup.ai/lab', 'https://www.airsup.ai/lab', 'https://github.com/AirsupHQ/airsup-lab', 7, 9, 'Rolling release', '2026-09-28 00:00:00.000000', '2026-09-28 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Procedural 3D models with real-time physics for curious engineers.", "Focus: engineering", "Focus: 3d", "Focus: physics"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 63, 15, 0, 0, 0, 1, 'github', '2026-12-24 18:13:34.900908', '2026-12-24 04:30:34.900908', '2026-12-24 04:30:34.900908', '2026-12-20 19:30:34.900908', '2026-12-24 19:30:37.415052', '2026-12-24 19:30:37.415056');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (393, 'Silinx', 'silinx', 'A digital and embedded systems lab in the browser for designing, simulating and building for FPGAs and microcontrollers such as Arduino, ESP32, Pico, STM32 and micro:bit.', 'A digital and embedded systems lab in the browser for designing, simulating and building for FPGAs and microcontrollers such as Arduino, ESP32, Pico, STM32 and micro:bit.
+
+Covers HDL, schematics, FSMs, C, MicroPython and circuits with an open FPGA toolchain.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/pmnmalo/Silinx', 'pmnmalo', 'Silinx', 'https://pmnmalo.github.io/Silinx/', 'https://github.com/pmnmalo/Silinx/releases/tag/silinx-avr-gcc-v0.3.0', 'https://github.com/pmnmalo/Silinx', 7, 1, 'silinx-avr-gcc-v0.3.0', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Covers HDL, schematics, FSMs, C, MicroPython and circuits with an open FPGA toolchain.", "Focus: fpga", "Focus: microcontrollers", "Focus: electronics"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 73, 8, 0, 0, 0, 1, 'github', '2026-12-24 18:12:34.900908', '2026-12-24 03:30:34.900908', '2026-12-24 03:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.421165', '2026-12-24 19:30:37.421170');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (394, 'Wirely', 'wirely', 'Free, open-source circuit design and simulation: draw a circuit, press play and watch LEDs glow, motors spin, 555 timers run and logic chips respond.', 'Free, open-source circuit design and simulation: draw a circuit, press play and watch LEDs glow, motors spin, 555 timers run and logic chips respond.
+
+Includes op-amps and live graphs for classroom and workbench experimentation.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/wirely-app/wirely-app.github.io', 'wirely-app', 'wirely-app.github.io', 'https://wirely-app.github.io/', 'https://github.com/wirely-app/wirely-app.github.io/releases/tag/v1.5.4', 'https://github.com/wirely-app/wirely-app.github.io', 7, 6, 'v1.5.4', '2026-10-29 00:00:00.000000', '2026-10-29 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["Includes op-amps and live graphs for classroom and workbench experimentation.", "Focus: circuits", "Focus: electronics", "Focus: simulation"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 50, 4, 0, 0, 0, 1, 'github', '2026-12-24 18:11:34.900908', '2026-12-24 02:30:34.900908', '2026-12-24 02:30:34.900908', '2026-12-22 19:30:34.900908', '2026-12-24 19:30:37.427523', '2026-12-24 19:30:37.427528');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (395, 'How the Internet Works', 'how-the-internet-works', 'An explorable, zoomable picture of how the internet works, from Wi-Fi to the fibre under the sea, today and in 1995.', 'An explorable, zoomable picture of how the internet works, from Wi-Fi to the fibre under the sea, today and in 1995.
+
+A visual explainer for networking concepts, updated in December 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/tkjaer/how-the-internet-works', 'tkjaer', 'how-the-internet-works', 'https://tkjaer.github.io/how-the-internet-works/', 'https://github.com/tkjaer/how-the-internet-works/releases/tag/spikes%2Flook-and-feel-v1', 'https://github.com/tkjaer/how-the-internet-works', 7, 1, 'spikes/look-and-feel-v1', '2026-09-28 00:00:00.000000', '2026-11-30 00:00:00.000000', 'active', 'published', 'Initial curated listing. License, repository, official links, and basic project health were reviewed by FreeVault before publication.', 'SPDX license metadata from the project''s public GitHub repository and the project''s official licensing information were reviewed by FreeVault. This check does not cover every dependency, bundled asset, or hosted service.', '["Browser-based application"]', '["A visual explainer for networking concepts, updated in December 2026.", "Focus: networking", "Focus: internet", "Focus: explorable"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 8, 3, 0, 0, 0, 1, 'github', '2026-12-24 18:10:34.900908', '2026-12-24 01:30:34.900908', '2026-12-24 01:30:34.900908', '2026-12-21 19:30:34.900908', '2026-12-24 19:30:37.433531', '2026-12-24 19:30:37.433537');
+INSERT OR IGNORE INTO "applications" ("id", "name", "slug", "short_description", "description", "repository_url", "repository_owner", "repository_name", "website_url", "download_url", "docs_url", "category_id", "license_id", "latest_version", "release_date", "last_activity", "health_status", "verification_status", "verification_note", "license_evidence", "software_types", "features", "limitations", "install_instructions", "stars", "forks", "open_issues", "is_featured", "is_archived", "website_ok", "source", "discovered_at", "last_checked", "last_link_check", "license_checked_at", "created_at", "updated_at") VALUES (396, 'Lights', 'lights', 'A dark field where forty points of light drift, bond, age and speak, rewarding patient attention.', 'A dark field where forty points of light drift, bond, age and speak, rewarding patient attention.
+
+An agent-based ambient artwork with sound and speech, released in August 2026.
+
+This listing links only to the project''s official website and repository. FreeVault never hosts or runs applications.', 'https://github.com/martonpaulo/lights', 'martonpaulo', 'lights', 'https://lights.martonpaulo.com/', 'https://lights.martonpaulo.com/', 'https://github.com/martonpaulo/lights', 11, 18, 'Rolling release', '2026-12-24 00:00:00.000000', '2026-12-24 00:00:00.000000', 'active', 'quarantined', 'Curated submission held in quarantine: CC-BY-4.0 is not on FreeVault''s reviewed OSI-approved allowlist. Retained for audit only and not published.', 'GitHub repository metadata reports CC-BY-4.0. FreeVault''s deterministic allowlist requires an OSI-approved license from its reviewed catalog, so this listing cannot be published without manual policy review.', '["Browser-based application"]', '["An agent-based ambient artwork with sound and speech, released in August 2026.", "Focus: artificial life", "Focus: ambient", "Focus: canvas"]', '["FreeVault has not independently audited this project''s code, dependencies, or hosted services.", "Check the official project documentation for requirements and current limitations.", "Runs in the browser and may depend on the hosted service staying online."]', 'Open the official website in a modern browser. No installation is required.', 1, 0, 1, 0, 0, 1, 'github', '2026-12-24 18:56:34.900908', '2026-12-24 17:30:34.900908', '2026-12-24 17:30:34.900908', '2026-12-23 19:30:34.900908', '2026-12-24 19:30:37.439597', '2026-12-24 19:30:37.439602');
+
+-- application_platforms: 1022 rows
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (1, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (2, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (2, 2, NULL);
@@ -2801,6 +3346,89 @@ INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", 
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 1, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 2, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (315, 3, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (316, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (317, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (318, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (319, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (320, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (321, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (322, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (323, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (324, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (325, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (326, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (327, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (328, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (329, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (330, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (331, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (332, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (333, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (334, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (335, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (336, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (337, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (338, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (339, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (340, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (341, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (342, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (343, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (344, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (345, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (346, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (347, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (348, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (349, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (350, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (351, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (352, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (353, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (354, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (355, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (356, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (357, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (358, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (359, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (360, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (361, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (362, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (363, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (364, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (365, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (366, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (367, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (368, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (369, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (370, 1, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (370, 2, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (370, 3, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (371, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (372, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (373, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (374, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (375, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (376, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (377, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (378, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (379, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (380, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (381, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (382, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (383, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (384, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (385, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (386, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (387, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (388, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (389, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (390, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (391, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (392, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (393, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (394, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (395, 6, NULL);
+INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (396, 6, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (3, 4, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (7, 4, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (16, 4, NULL);
@@ -2811,7 +3439,7 @@ INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", 
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (307, 4, NULL);
 INSERT OR IGNORE INTO "application_platforms" ("application_id", "platform_id", "evidence_source") VALUES (314, 4, NULL);
 
--- application_tags: 1547 rows
+-- application_tags: 1804 rows
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (1, 15);
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (1, 125);
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (1, 52);
@@ -4359,8 +4987,265 @@ INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (31
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (315, 878);
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (315, 879);
 INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (315, 891);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (316, 1053);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (316, 5);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (316, 23);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (317, 586);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (317, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (317, 76);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (318, 992);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (318, 888);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (318, 1056);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (319, 1081);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (319, 1014);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (319, 1036);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (319, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (320, 68);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (320, 1019);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (320, 1027);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (320, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (321, 1041);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (321, 1023);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (321, 1038);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (321, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (322, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (322, 951);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (322, 1033);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (322, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (323, 1072);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (323, 1034);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (323, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (324, 1043);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (324, 1042);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (324, 1012);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (324, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (325, 1079);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (325, 1010);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (325, 1037);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (325, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (326, 1078);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (326, 971);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (326, 1019);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (326, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (327, 966);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (327, 1005);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (327, 976);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (327, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (328, 1065);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (328, 963);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (328, 409);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (328, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (329, 1030);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (329, 946);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (329, 1027);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (329, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (330, 975);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (330, 947);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (330, 73);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (330, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (331, 1066);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (331, 1082);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (331, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (332, 995);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (332, 990);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (332, 1068);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (332, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (333, 1030);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (333, 1001);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (333, 62);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (334, 953);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (334, 941);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (334, 23);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (335, 272);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (335, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (335, 443);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (336, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (336, 959);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (336, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (336, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (337, 1025);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (337, 965);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (337, 429);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (338, 1063);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (338, 279);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (338, 979);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (338, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (339, 953);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (339, 968);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (339, 965);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (340, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (340, 1036);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (340, 68);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (341, 1009);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (341, 1049);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (341, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (342, 968);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (342, 1075);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (342, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (343, 1021);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (343, 1017);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (343, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (344, 994);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (344, 1071);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (344, 73);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (345, 997);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (345, 279);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (345, 1003);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (346, 1026);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (346, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (346, 974);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (347, 973);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (347, 1074);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (347, 993);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (348, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (348, 1081);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (348, 949);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (349, 970);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (349, 1077);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (349, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (350, 1047);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (350, 112);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (350, 1011);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (351, 989);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (351, 519);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (351, 984);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (352, 1076);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (352, 980);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (352, 1054);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (353, 1067);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (353, 1070);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (353, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (354, 954);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (354, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (354, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (355, 1007);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (355, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (355, 1045);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (356, 997);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (356, 1000);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (356, 1050);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (357, 1002);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (357, 987);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (357, 1071);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (358, 1036);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (358, 1032);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (358, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (359, 1031);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (359, 1050);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (359, 1074);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (360, 1044);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (360, 1059);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (360, 499);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (361, 1057);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (361, 68);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (361, 1071);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (362, 1057);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (362, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (362, 68);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (363, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (363, 964);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (363, 1062);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (364, 972);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (364, 965);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (364, 958);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (365, 1075);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (365, 986);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (365, 1061);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (366, 504);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (366, 1030);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (366, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (367, 64);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (367, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (367, 260);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (368, 1058);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (368, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (368, 23);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (369, 977);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (369, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (369, 610);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (370, 95);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (370, 955);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (370, 381);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (371, 95);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (371, 1039);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (371, 957);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (372, 967);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (372, 659);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (372, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (373, 1018);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (373, 957);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (373, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (374, 931);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (374, 307);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (374, 888);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (375, 1008);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (375, 389);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (375, 981);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (376, 1015);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (376, 1006);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (376, 610);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (377, 335);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (377, 1080);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (377, 1046);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (378, 950);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (378, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (378, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (379, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (379, 1055);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (379, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (380, 1028);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (380, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (380, 1035);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (381, 996);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (381, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (381, 1048);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (382, 1052);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (382, 585);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (382, 1069);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (383, 1040);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (383, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (383, 998);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (384, 1024);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (384, 1022);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (384, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (385, 978);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (385, 1060);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (385, 960);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (386, 1015);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (386, 1064);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (386, 991);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (387, 999);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (387, 1013);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (387, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (388, 956);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (388, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (388, 1073);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (389, 982);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (389, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (389, 443);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (390, 948);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (390, 969);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (390, 1020);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (391, 985);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (391, 961);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (391, 888);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (392, 443);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (392, 769);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (392, 1029);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (393, 988);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (393, 1016);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (393, 435);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (394, 962);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (394, 435);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (394, 1051);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (395, 659);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (395, 1004);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (395, 983);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (396, 952);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (396, 949);
+INSERT OR IGNORE INTO "application_tags" ("application_id", "tag_id") VALUES (396, 279);
 
--- releases: 376 rows
+-- releases: 457 rows
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (1, 1, '4.16', 'https://rufus.ie/en/', '2026-11-17 00:00:00.000000', '2026-12-10 16:09:44.328255', NULL);
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (2, 2, '8.37.0', 'https://signal.org/download/', '2026-12-03 00:00:00.000000', '2026-12-10 15:09:44.328255', NULL);
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (3, 3, '20.3.2', 'https://super-productivity.com/download/', '2026-12-06 00:00:00.000000', '2026-12-10 14:09:44.328255', NULL);
@@ -4393,247 +5278,128 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (30, 30, '19.0', 'https://www.postgresql.org/download/', '2026-11-16 00:00:00.000000', '2026-12-10 05:09:44.328255', NULL);
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (31, 31, '26.06', 'https://www.7-zip.org/download.html', '2026-11-07 00:00:00.000000', '2026-12-10 04:09:44.328255', NULL);
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (32, 32, '3.10.0', 'https://www.nomic.ai/gpt4all', '2025-02-24 00:00:00.000000', '2026-12-10 03:09:44.328255', NULL);
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (33, 17, '2.0.4', 'https://github.com/logseq/logseq/releases/tag/2.0.4', '2026-12-04 15:04:03.000000', '2026-12-11 12:54:42.069136', 'Logseq 2.0.4 Beta speeds up large DB graph downloads and lets self-hosted graph owners create access tokens for the Logseq REST API.
-
-
-
-## Features
-
-
-
-- **Create access tokens for self-hosted graphs.** Graph owners can create, list, and revoke graph-scoped personal access tokens in Settings.
-
-
-
-## Enhancements
-
-
-
-- **Open downloaded graphs sooner.** Logseq opens the graph while up to four attachments download at a time in the background. It rebuilds the search index after switching. Temporary download graphs stay out of the graph switcher. If you switch away, Logseq fetches any remaining attachments when you reopen the graph.
-
-- **Reuse the password for encrypted graphs.** Electron saves the password in its Keychain entry and reuses it for other downloads on the same account. Press Enter or click Submit to unlock a graph.
-
-- **Fill gaps in Japanese translations.** More editor, graph, and publishing controls are now available in Japanese.
-
-
-
-## Fixes
-
-
-
-- **Preserve block structure during sync.** Keep child blocks moved by a merge and retain the graph snapshots needed for incremental checksum validation.
-
-- **Apply the preferred date format to all journal headings.** Changing the date format updates existing journal headings and preserves journal links.
-
-- **Open pages that contain Markdown links to `#`.** Bare-anchor links now keep their labels and no longer crash the page.
-
-- **Fix responsive images on published pages.** Pages use successfully uploaded image variants and report their actual widths so browsers can choose an appropriate size.
-
-- **Improve password-protected publishing.** Keep the unlock dialog open when a password submission is rejected.
-
-- **Sync upgraded journals.** Recover missing creation timestamps from existing modification timestamps and keep journal migrations in sync across devices.
-
-- **Stop repeating rejected block-order repairs.** Logseq rolls back the rejected repair and keeps later edits.
-
-- **Preserve references in encrypted graphs.** Deleting content through the API checks what will actually be removed, including comment replies.
-
-- **Fix CLI output and shell completion.** Block and property creation return the correct IDs, and zsh completion escapes text correctly. Inserting a sibling after an untitled block preserves the original block.
-
-
-
-## Thanks
-
-
-
-Thanks to [@prithvihv](https://github.com/prithvihv), [@VictorVow](https://github.com/VictorVow), and [@yuk1-kondo](https://github.com/yuk1-kondo) for their fixes and translations. Thanks to everyone who reported issues and tested this beta.
-
-
-
-[Full changelog](https://github.com/logseq/logseq/compare/2.0.3...2.0.4)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (33, 17, '2.0.4', 'https://github.com/logseq/logseq/releases/tag/2.0.4', '2026-12-04 15:04:03.000000', '2026-12-11 12:54:42.069136', 'Logseq 2.0.4 Beta speeds up large DB graph downloads and lets self-hosted graph owners create access tokens for the Logseq REST API.
+
+## Features
+
+- **Create access tokens for self-hosted graphs.** Graph owners can create, list, and revoke graph-scoped personal access tokens in Settings.
+
+## Enhancements
+
+- **Open downloaded graphs sooner.** Logseq opens the graph while up to four attachments download at a time in the background. It rebuilds the search index after switching. Temporary download graphs stay out of the graph switcher. If you switch away, Logseq fetches any remaining attachments when you reopen the graph.
+- **Reuse the password for encrypted graphs.** Electron saves the password in its Keychain entry and reuses it for other downloads on the same account. Press Enter or click Submit to unlock a graph.
+- **Fill gaps in Japanese translations.** More editor, graph, and publishing controls are now available in Japanese.
+
+## Fixes
+
+- **Preserve block structure during sync.** Keep child blocks moved by a merge and retain the graph snapshots needed for incremental checksum validation.
+- **Apply the preferred date format to all journal headings.** Changing the date format updates existing journal headings and preserves journal links.
+- **Open pages that contain Markdown links to `#`.** Bare-anchor links now keep their labels and no longer crash the page.
+- **Fix responsive images on published pages.** Pages use successfully uploaded image variants and report their actual widths so browsers can choose an appropriate size.
+- **Improve password-protected publishing.** Keep the unlock dialog open when a password submission is rejected.
+- **Sync upgraded journals.** Recover missing creation timestamps from existing modification timestamps and keep journal migrations in sync across devices.
+- **Stop repeating rejected block-order repairs.** Logseq rolls back the rejected repair and keeps later edits.
+- **Preserve references in encrypted graphs.** Deleting content through the API checks what will actually be removed, including comment replies.
+- **Fix CLI output and shell completion.** Block and property creation return the correct IDs, and zsh completion escapes text correctly. Inserting a sibling after an untitled block preserves the original block.
+
+## Thanks
+
+Thanks to [@prithvihv](https://github.com/prithvihv), [@VictorVow](https://github.com/VictorVow), and [@yuk1-kondo](https://github.com/yuk1-kondo) for their fixes and translations. Thanks to everyone who reported issues and tested this beta.
+
+[Full changelog](https://github.com/logseq/logseq/compare/2.0.3...2.0.4)
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (34, 32, 'v3.10.0', 'https://github.com/nomic-ai/gpt4all/releases/tag/v3.10.0', '2025-02-25 00:41:39.000000', '2026-12-11 12:54:43.303465', '## What''s New
-
-* **Remote Models:**
-
-  * The Add Model page now has a dedicated tab for remote model providers.
-
-  * Groq, OpenAI, and Mistral remote models are now easier to configure.
-
-* **CUDA Compatibility:** GPUs with CUDA compute capability 5.0 such as the GTX 750 are now supported by the CUDA backend.
-
-* **New Model:** The non-MoE Granite model is now supported.
-
-* **Translation Updates:**
-
-  * The Italian translation has been updated.
-
-  * The Simplified Chinese translation has been significantly improved.
-
-* **Better Chat Templates:** The default chat templates for OLMoE 7B 0924/0125 and Granite 3.1 3B/8B have been improved.
-
-* **Whitespace Fixes:** DeepSeek-R1-based models now have better whitespace behavior in their output.
-
-* **Crash Fixes:** Several issues that could potentially cause GPT4All to crash have been fixed.
-
-
-
-## Contributors
-
-* Jared Van Bortel (Nomic AI)
-
-* Adam Treat (Nomic AI)
-
-* ThiloteE (`@ThiloteE`)
-
-* Lil Bob (`@Junior2Ran`)
-
-* Riccardo Giovanetti (`@Harvester62`)
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (34, 32, 'v3.10.0', 'https://github.com/nomic-ai/gpt4all/releases/tag/v3.10.0', '2025-02-25 00:41:39.000000', '2026-12-11 12:54:43.303465', '## What''s New
+* **Remote Models:**
+  * The Add Model page now has a dedicated tab for remote model providers.
+  * Groq, OpenAI, and Mistral remote models are now easier to configure.
+* **CUDA Compatibility:** GPUs with CUDA compute capability 5.0 such as the GTX 750 are now supported by the CUDA backend.
+* **New Model:** The non-MoE Granite model is now supported.
+* **Translation Updates:**
+  * The Italian translation has been updated.
+  * The Simplified Chinese translation has been significantly improved.
+* **Better Chat Templates:** The default chat templates for OLMoE 7B 0924/0125 and Granite 3.1 3B/8B have been improved.
+* **Whitespace Fixes:** DeepSeek-R1-based models now have better whitespace behavior in their output.
+* **Crash Fixes:** Several issues that could potentially cause GPT4All to crash have been fixed.
+
+## Contributors
+* Jared Van Bortel (Nomic AI)
+* Adam Treat (Nomic AI)
+* ThiloteE (`@ThiloteE`)
+* Lil Bob (`@Junior2Ran`)
+* Riccardo Giovanetti (`@Harvester62`)
+
 **Full Changelog**: [CHANGELOG.md](https://github.com/nomic-ai/gpt4all/blob/main/gpt4all-chat/CHANGELOG.md#3100---2025-02-24)');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (35, 11, 'v0.40.21', 'https://github.com/ollama/ollama/releases/tag/v0.40.21', '2026-12-04 03:20:31.000000', '2026-12-11 12:54:44.917665', '## Qwen4-35B-A3B 
-
-
-
-Alibaba''s new Qwen4-35B-A3B is now available. 
-
-
-
-<img width="5400" height="3600" alt="image" src="https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6" />
-
-
-
-## What''s Changed
-
-* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138
-
-* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145
-
-* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125
-
-
-
-## New Contributors
-
-* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125
-
-* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (35, 11, 'v0.40.21', 'https://github.com/ollama/ollama/releases/tag/v0.40.21', '2026-12-04 03:20:31.000000', '2026-12-11 12:54:44.917665', '## Qwen4-35B-A3B 
+
+Alibaba''s new Qwen4-35B-A3B is now available. 
+
+<img width="5400" height="3600" alt="image" src="https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6" />
+
+## What''s Changed
+* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138
+* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145
+* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125
+
+## New Contributors
+* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125
+* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138
+
 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (36, 29, 'v5.27.0', 'https://github.com/huggingface/transformers/releases/tag/v5.27.0', '2026-12-07 17:05:26.000000', '2026-12-11 12:54:45.249068', '# Release v5.27.0
-
-
-
-
-
-## New Model additions
-
-
-
-### Cohere ASR v2
-
-
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4002be53-6291-49cf-b76a-702ee4769ee4" />
-
-
-
-Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B "nano" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads.
-
-
-
-**Links:** [Documentation](https://huggingface.co/docs/transformers/main/en/model_doc/cohere_asr_v2)
-
-* Add Cohere ASR v2 (#51833) by @ebezzam in [#51833](https://github.com/huggingface/transformers/pull/51833)
-
-
-
-
-
-
-
-## Breaking changes
-
-
-
-* :rotating_light: Granite docling v2 naming (#51383) by @nassarofficial
-
-* 🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova
-
-* 🚨 Experts: "auto" implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil
-
-* 🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or
-
-
-
-
-
-## Kernels
-
-
-
-This release restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU, which fixes CPU crashes and XPU slowness caused by the Triton-only path. It also fixes hub kernel initialization when `device_map` uses integer device indices (e.g. `{"": 1}`), and corrects the liquid_codec kernel tests so `causal_conv1d` width 7 runs in half precision.
-
-
-
-
-
-* Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614) by @jiqing-feng in [#51614]
-
-* Fix hub kernel initialization when Accelerate supplies integer device… (#51810) by @sywangyi in [#51810]
-
-* Load models on a GPU given by an integer index in `device_map` with kernels enabled (#51748) by @albertvillanova in [#51748]
-
-* Fix liquid_codec kernels tests (causal_conv1d width 7 needs half precision) (#51736) by @eustlb in [#51736]
-
-
-
-
-
-## Bugfixes and improvements
-
-
-
-* [Cohere transcribe v2] Skip test_flash_attn_2_fp32_ln (#51838) by @ebezzam in [#51838]
-
-* [Indexers] Pass the forward''s kwargs to the indexers'' and compressors'' module-level functions (#51751) by @albertvillanova in [#51751]
-
-* Fix default model entry for any-to-any pipeline (#51705) by @JeremyL691 in [#51705]
-
-* Update CONTRIBUTING.md (#51741) by @Rocketknight1 in [#51741]
-
-* Shard the Qwen3-VL, Emu3, LFM2 and LFM3 decoders under tensor parallelism (#51680) by @dacorvo in [#51680]
-
-* Start the text after a video after the video''s positions in Qwen2-VL, Qwen2.5-VL and Ernie-4.5-VL (#51634) by @THuynh-91 in [#51634]
-
-* Resolve `output_router_logits` with decorator (#51551) by @zucchini-nlp in [#51551]
-
-* [Masking] Avoid int32 intermediate allocation in build_selection_mask (#51828) by @eg-bole in [#51828]
-
-* Fix CPU and disk offload of Qwen4-Exp and Qwen4 MoE (#51715) by @albertvillanova in [#51715]
-
-* [WeatherNext2] Use `index_add` instead of `embedding_bag` when exporting (fix OpenVINO export) (#51775) by @ydshieh in [#51775]
-
-* [Molmo3] Fix CPU/disk offload: pass patch features (not a weight) to the rotary embedding (#51774) by @ydshieh in [#51774]
-
-* [CB] Separate varlen and decode batches (#51769) by @remi-or in [#51769]
-
-* Extend accelerator test coverage to XPU (#51719) by @sywangyi in [#51719]
-
-* [CB] Add the option for the pause to release memory (#51670) by @remi-or in [#51670]
-
-* Fix qwen4 MTP (#51805) by @remi-or in [#51805]
-
-* [docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md (#51807) by @itsYoga in [#51807]
-
-* Skip test_generate_with_mtp for Qwen4-MoE (#51733) by @tarekziade in [#51733]
-
-* test(fastspeech2_conformer): change set_seed from 42 to 0 in test_training_integration (#50405) by @Ridham2509 in [#50405]
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (36, 29, 'v5.27.0', 'https://github.com/huggingface/transformers/releases/tag/v5.27.0', '2026-12-07 17:05:26.000000', '2026-12-11 12:54:45.249068', '# Release v5.27.0
+
+
+## New Model additions
+
+### Cohere ASR v2
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4002be53-6291-49cf-b76a-702ee4769ee4" />
+
+Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B "nano" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads.
+
+**Links:** [Documentation](https://huggingface.co/docs/transformers/main/en/model_doc/cohere_asr_v2)
+* Add Cohere ASR v2 (#51833) by @ebezzam in [#51833](https://github.com/huggingface/transformers/pull/51833)
+
+
+
+## Breaking changes
+
+* :rotating_light: Granite docling v2 naming (#51383) by @nassarofficial
+* 🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova
+* 🚨 Experts: "auto" implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil
+* 🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or
+
+
+## Kernels
+
+This release restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU, which fixes CPU crashes and XPU slowness caused by the Triton-only path. It also fixes hub kernel initialization when `device_map` uses integer device indices (e.g. `{"": 1}`), and corrects the liquid_codec kernel tests so `causal_conv1d` width 7 runs in half precision.
+
+
+* Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614) by @jiqing-feng in [#51614]
+* Fix hub kernel initialization when Accelerate supplies integer device… (#51810) by @sywangyi in [#51810]
+* Load models on a GPU given by an integer index in `device_map` with kernels enabled (#51748) by @albertvillanova in [#51748]
+* Fix liquid_codec kernels tests (causal_conv1d width 7 needs half precision) (#51736) by @eustlb in [#51736]
+
+
+## Bugfixes and improvements
+
+* [Cohere transcribe v2] Skip test_flash_attn_2_fp32_ln (#51838) by @ebezzam in [#51838]
+* [Indexers] Pass the forward''s kwargs to the indexers'' and compressors'' module-level functions (#51751) by @albertvillanova in [#51751]
+* Fix default model entry for any-to-any pipeline (#51705) by @JeremyL691 in [#51705]
+* Update CONTRIBUTING.md (#51741) by @Rocketknight1 in [#51741]
+* Shard the Qwen3-VL, Emu3, LFM2 and LFM3 decoders under tensor parallelism (#51680) by @dacorvo in [#51680]
+* Start the text after a video after the video''s positions in Qwen2-VL, Qwen2.5-VL and Ernie-4.5-VL (#51634) by @THuynh-91 in [#51634]
+* Resolve `output_router_logits` with decorator (#51551) by @zucchini-nlp in [#51551]
+* [Masking] Avoid int32 intermediate allocation in build_selection_mask (#51828) by @eg-bole in [#51828]
+* Fix CPU and disk offload of Qwen4-Exp and Qwen4 MoE (#51715) by @albertvillanova in [#51715]
+* [WeatherNext2] Use `index_add` instead of `embedding_bag` when exporting (fix OpenVINO export) (#51775) by @ydshieh in [#51775]
+* [Molmo3] Fix CPU/disk offload: pass patch features (not a weight) to the rotary embedding (#51774) by @ydshieh in [#51774]
+* [CB] Separate varlen and decode batches (#51769) by @remi-or in [#51769]
+* Extend accelerator test coverage to XPU (#51719) by @sywangyi in [#51719]
+* [CB] Add the option for the pause to release memory (#51670) by @remi-or in [#51670]
+* Fix qwen4 MTP (#51805) by @remi-or in [#51805]
+* [docs] Fix six broken code examples in MIGRATION_GUIDE_V5.md (#51807) by @itsYoga in [#51807]
+* Skip test_generate_with_mtp for Qwen4-MoE (#51733) by @tarekziade in [#51733]
+* test(fastspeech2_conformer): change set_seed from 42 to 0 in test_training_integration (#50405) by @Ridham2509 in [#50405]
 * Fix the defau');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (37, 10, 'v2.2.0', 'https://github.com/syncthing/syncthing/releases/tag/v2.2.0', '2026-12-08 10:17:33.000000', '2026-12-11 12:54:45.593424', '## Security
 
@@ -4665,763 +5431,389 @@ This release is also available as:
 * build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 in the actions group by @dependabot[bot] in https://github.com/syncthing/syncthing/pull/10974
 
 **Full Changelog**: https://github.com/syncthing/syncthing/compare/v2.1.7...v2.2.0');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (38, 9, 'v26.3', 'https://github.com/Stellarium/stellarium/releases/tag/v26.3', '2026-09-28 15:22:29.000000', '2026-12-11 12:54:46.235620', '**The installers are located in the "Assets" section at the end of these release notes!**
-
-
-
-[![Github Release](https://img.shields.io/github/downloads/Stellarium/stellarium/v26.3/total.svg)](https://github.com/Stellarium/stellarium/releases/v26.3)
-
-
-
-Glad to announce the release of Stellarium 26.3 for all platforms. This is our third release in 2026 with exciting features and many bug fixes. 
-
-
-
-The major changes of this version:
-
-- Added Potawatomi skyculture
-
-- Added new plugin: Object visibility
-
-- Many improvements in plugins
-
-- Many improvements in Core and GUI
-
-- Many updates in sky cultures
-
-- Improvements in scripting engine
-
-
-
-Thanks to all the developers, testers, and users who made this release possible with your contributions and feedback.
-
-
-
-## What''s Changed
-
-Full list of changes:
-
-- Added new plugin ''Object visibility'' (GH: #4933)
-
-- Added distance to label of geo targets in ArchaeoLines plugin (GH: #4903)
-
-- Added support for Alpha-5 TLE format in Satellites plugin (GH: #5054)
-
-- Added Scenery3D endpoints to openAPI specification in Remote Control plugin (GH: #5108)
-
-- Added new polygons and adjust period across all skycultures (GH: #5062)
-
-- Added slant and ground distance to aircraft info panel (GH: #5110)
-
-- Added tool to follow the location changes and return to back in AstroCalc/Eclipses tools (GH: #5096)
-
-- Added small speedup for filling the data in AstroCalc/WUT tool
-
-- Added sky culture loader to SCM (GH: #5019)
-
-- Added Potawatomi sky culture (GH: #4869)
-
-- Added dome mode for core.moveToSelectedObject() method
-
-- Added dome mode for core.moveToObject() method
-
-- Added ability to jump to specific circumstances for transit of planets in AstroCalc/Eclipses tool
-
-- Added ability to jump to specific circumstances for local eclipses in AstroCalc/Eclipses tool (GH: #5099)
-
-- Added NASA / Espenak terms for eclipse timings into AstroCalc/Eclipses tool (GH: #5093)
-
-- Added OpenAPI (SwaggerUI) into Remote Control plugin (GH: #5086)
-
-- Added context for Hydra (GH: #5089)
-
-- Added 2 bright novae
-
-- Added option to reposition toolbars in other corners (GH: #5022)
-
-- Added context for few UI elements
-
-- Added new tab "Twilight map" to Object Visibility plugin (GH: #5047)
-
-- Added Nova Tauri 2026
-
-- Added SN 2026sqf
-
-- Added ability to hiding the marker of CCD center in Oculars plugin (GH: #5072)
-
-- Added OHOS platform detection module (GH: #5065)
-
-- Added ability to finding the selected SSO in list of celestial bodies in AstroCalc/Ephemeris tool (GH: #5060)
-
-- Added new tab ''Twilight limits'' to Object Visibility plugin (GH :#5041)
-
-- Added Tibetan spelling, transliteration and IPA for Tibetan sky culture (GH: #5036)
-
-- Added TCP transport for LX200 protocol in Telescope Control plugin (GH: #5030)
-
-- Added ability compiling via pkgsrc on Darwin platform without patches
-
-- Added sky HiPS display controls (GH: #5021)
-
-- Fixed axial rotation of Phoboes and Deimos 3D models (GH: #5112)
-
-- Fixed support for Alpha-5 TLE format in Satellites plugin in case where these data already in our JSON catalog
-
-- Fixed openAPI documentation in Remote Control plugin
-
-- Fixed documentation of Calendars plugin (GH: #4975)
-
-- Fixed SC time slider in ViewDialog can be more than currentYear (GH: #5111)
-
-- Fixed labels in Romanian sky culture (GH: #5010)
-
-- Fixed stupid typo in AstroCalc GUI
-
-- Fixed localization support of Remote Control plugin
-
-- Fixed localized output the list of sky cultures in Remote Control plugin (GH: #5109)
-
-- Fixed tool to getting a system info
-
-- Fixed sorting periodic comets in AstroCalc/WUT tool
-
-- Fixed sorting HIP-like stars (standard modern designation: CAT XXXXX)] in AstroCalc/WUT tool
-
-- Fixed sorting deep-sky objects in AstroCalc/WUT tool
-
-- Fixed sorting minor planets in AstroCalc/WUT tool
-
-- Fixed transit line in AstroCalc/Graphs/AltVsTime tool
-
-- Fixed missing translations
-
-- Fixed localization support for Potawatomi sky culture
-
-- Fixed Remote Control plugin
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (38, 9, 'v26.3', 'https://github.com/Stellarium/stellarium/releases/tag/v26.3', '2026-09-28 15:22:29.000000', '2026-12-11 12:54:46.235620', '**The installers are located in the "Assets" section at the end of these release notes!**
+
+[![Github Release](https://img.shields.io/github/downloads/Stellarium/stellarium/v26.3/total.svg)](https://github.com/Stellarium/stellarium/releases/v26.3)
+
+Glad to announce the release of Stellarium 26.3 for all platforms. This is our third release in 2026 with exciting features and many bug fixes. 
+
+The major changes of this version:
+- Added Potawatomi skyculture
+- Added new plugin: Object visibility
+- Many improvements in plugins
+- Many improvements in Core and GUI
+- Many updates in sky cultures
+- Improvements in scripting engine
+
+Thanks to all the developers, testers, and users who made this release possible with your contributions and feedback.
+
+## What''s Changed
+Full list of changes:
+- Added new plugin ''Object visibility'' (GH: #4933)
+- Added distance to label of geo targets in ArchaeoLines plugin (GH: #4903)
+- Added support for Alpha-5 TLE format in Satellites plugin (GH: #5054)
+- Added Scenery3D endpoints to openAPI specification in Remote Control plugin (GH: #5108)
+- Added new polygons and adjust period across all skycultures (GH: #5062)
+- Added slant and ground distance to aircraft info panel (GH: #5110)
+- Added tool to follow the location changes and return to back in AstroCalc/Eclipses tools (GH: #5096)
+- Added small speedup for filling the data in AstroCalc/WUT tool
+- Added sky culture loader to SCM (GH: #5019)
+- Added Potawatomi sky culture (GH: #4869)
+- Added dome mode for core.moveToSelectedObject() method
+- Added dome mode for core.moveToObject() method
+- Added ability to jump to specific circumstances for transit of planets in AstroCalc/Eclipses tool
+- Added ability to jump to specific circumstances for local eclipses in AstroCalc/Eclipses tool (GH: #5099)
+- Added NASA / Espenak terms for eclipse timings into AstroCalc/Eclipses tool (GH: #5093)
+- Added OpenAPI (SwaggerUI) into Remote Control plugin (GH: #5086)
+- Added context for Hydra (GH: #5089)
+- Added 2 bright novae
+- Added option to reposition toolbars in other corners (GH: #5022)
+- Added context for few UI elements
+- Added new tab "Twilight map" to Object Visibility plugin (GH: #5047)
+- Added Nova Tauri 2026
+- Added SN 2026sqf
+- Added ability to hiding the marker of CCD center in Oculars plugin (GH: #5072)
+- Added OHOS platform detection module (GH: #5065)
+- Added ability to finding the selected SSO in list of celestial bodies in AstroCalc/Ephemeris tool (GH: #5060)
+- Added new tab ''Twilight limits'' to Object Visibility plugin (GH :#5041)
+- Added Tibetan spelling, transliteration and IPA for Tibetan sky culture (GH: #5036)
+- Added TCP transport for LX200 protocol in Telescope Control plugin (GH: #5030)
+- Added ability compiling via pkgsrc on Darwin platform without patches
+- Added sky HiPS display controls (GH: #5021)
+- Fixed axial rotation of Phoboes and Deimos 3D models (GH: #5112)
+- Fixed support for Alpha-5 TLE format in Satellites plugin in case where these data already in our JSON catalog
+- Fixed openAPI documentation in Remote Control plugin
+- Fixed documentation of Calendars plugin (GH: #4975)
+- Fixed SC time slider in ViewDialog can be more than currentYear (GH: #5111)
+- Fixed labels in Romanian sky culture (GH: #5010)
+- Fixed stupid typo in AstroCalc GUI
+- Fixed localization support of Remote Control plugin
+- Fixed localized output the list of sky cultures in Remote Control plugin (GH: #5109)
+- Fixed tool to getting a system info
+- Fixed sorting periodic comets in AstroCalc/WUT tool
+- Fixed sorting HIP-like stars (standard modern designation: CAT XXXXX)] in AstroCalc/WUT tool
+- Fixed sorting deep-sky objects in AstroCalc/WUT tool
+- Fixed sorting minor planets in AstroCalc/WUT tool
+- Fixed transit line in AstroCalc/Graphs/AltVsTime tool
+- Fixed missing translations
+- Fixed localization support for Potawatomi sky culture
+- Fixed Remote Control plugin
 - Fixed visual style for 3 buttons in Con');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (39, 7, '0.15.3', 'https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3', '2026-12-11 08:25:23.000000', '2026-12-11 12:54:47.256881', '#### New Features
-
-
-
-- **Linked database views** — Added support for anchored views in workspaces where the server enables them. These views follow the source database as rows are added or removed, and remember the row order you set by dragging. All clients using the workspace need to support this format before an administrator enables it.
-
-- **Support diagnostics** — Added a performance report to diagnostic log uploads. When you send logs to support, the report includes time spent on app operations and cloud requests, sync delays, and connectivity checks.
-
-
-
-#### Improvements
-
-
-
-- **Document loading** — Saved documents reopened without flashing a spinner on quick loads. The editor also displayed the page while the Trash list loaded in the background.
-
-- **Meeting reminders** — On macOS and Windows, AppFlowy checked your connected Google Calendar for a matching meeting when it detected a call. On macOS, the reminder showed a 30-second countdown that paused while you hovered over it.
-
-- **Keyboard navigation** — After hiding a file in the secondary panel, you could reopen it with the keyboard and return to the same file.
-
-
-
-#### Bug Fixes
-
-
-
-- Pasting a ChatGPT answer kept code blocks, language labels, and inline and block equations. The formatting toolbar stayed visible while you dragged to extend a text selection. HTML exports preserved clickable links for bookmarks and embeds.
-
-- Fixed grid calculations that rounded away decimals in plain Number fields. For example, the sum of 1, 0.5, and 1 displayed as 2.5.
-
-- Older linked grids restored their nested tabs when a document reopened. Views that had lost their row list showed the source database’s rows again.
-
-- Linked dashboard copies kept each widget’s current layout, including Gallery views. Documents showed a loading block while a linked database or dashboard was being inserted.
-
-- Open cloud pages picked up changes to sharing permissions, and the sidebar stopped repeatedly refreshing when access stayed the same.
-
-- When the server saved a new page but Desktop could not open it, AppFlowy confirmed that the page was saved. **Start transcribing** from a Google Calendar reminder recovered the saved meeting page when it arrived through sync.
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (39, 7, '0.15.3', 'https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3', '2026-12-11 08:25:23.000000', '2026-12-11 12:54:47.256881', '#### New Features
+
+- **Linked database views** — Added support for anchored views in workspaces where the server enables them. These views follow the source database as rows are added or removed, and remember the row order you set by dragging. All clients using the workspace need to support this format before an administrator enables it.
+- **Support diagnostics** — Added a performance report to diagnostic log uploads. When you send logs to support, the report includes time spent on app operations and cloud requests, sync delays, and connectivity checks.
+
+#### Improvements
+
+- **Document loading** — Saved documents reopened without flashing a spinner on quick loads. The editor also displayed the page while the Trash list loaded in the background.
+- **Meeting reminders** — On macOS and Windows, AppFlowy checked your connected Google Calendar for a matching meeting when it detected a call. On macOS, the reminder showed a 30-second countdown that paused while you hovered over it.
+- **Keyboard navigation** — After hiding a file in the secondary panel, you could reopen it with the keyboard and return to the same file.
+
+#### Bug Fixes
+
+- Pasting a ChatGPT answer kept code blocks, language labels, and inline and block equations. The formatting toolbar stayed visible while you dragged to extend a text selection. HTML exports preserved clickable links for bookmarks and embeds.
+- Fixed grid calculations that rounded away decimals in plain Number fields. For example, the sum of 1, 0.5, and 1 displayed as 2.5.
+- Older linked grids restored their nested tabs when a document reopened. Views that had lost their row list showed the source database’s rows again.
+- Linked dashboard copies kept each widget’s current layout, including Gallery views. Documents showed a loading block while a linked database or dashboard was being inserted.
+- Open cloud pages picked up changes to sharing permissions, and the sidebar stopped repeatedly refreshing when access stayed the same.
+- When the server saved a new page but Desktop could not open it, AppFlowy confirmed that the page was saved. **Start transcribing** from a Google Calendar reminder recovered the saved meeting page when it arrived through sync.
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (40, 24, 'Audacity-4.0.2', 'https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2', '2026-11-02 10:01:34.000000', '2026-12-11 12:54:48.255105', 'While we work hard to add new features and bring back missing ones in the upcoming 4.1, this patch release fixes many crashes and project corruption issues.
-
-
-
-- #12544 Fixed project corruption when loading projects that contain empty clips.
-
-- #12123 Fixed duplicate .aup4 extensions and errors when replacing projects during Save As.
-
-- #12436 Fixed project corruption when copying between projects.
-
-- #12436 Fixed incorrect pitch and clip loss when moving clips across tracks with different sample rates.
-
-- #12569 Fixed a crash when opening projects with sample snapping enabled.
-
-- #12573 Fixed a crash when selecting Repeat Last Effect after closing a project.
-
-- #12595 Fixed a crash when the Split shortcut is not set.
-
-- #12515 Fixed missing metadata in certain file formats and incorrect title and artist fields.
-
-- #12539 Restored automatic saving during recording.
-
-- #12570 Restored trim, clear selection, and zoom shortcuts. Added PgUp and PgDown timeline scrolling.
-
-- #12292 Fixed NTSC frame snapping.
-
-- #12181 Fixed point labels linking to adjacent labels and guidelines during label stretching
-
-- #12205 Fixed context menu access on collapsed clips.
-
-- #12431 Improved playback latency from input meter display.
-
-- #12151 Improved the status bar layout in narrow windows.
-
-- muse_framework#365 Linux: Fixed File > Import returning no files. (Thanks, @jonata!)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (40, 24, 'Audacity-4.0.2', 'https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2', '2026-11-02 10:01:34.000000', '2026-12-11 12:54:48.255105', 'While we work hard to add new features and bring back missing ones in the upcoming 4.1, this patch release fixes many crashes and project corruption issues.
+
+- #12544 Fixed project corruption when loading projects that contain empty clips.
+- #12123 Fixed duplicate .aup4 extensions and errors when replacing projects during Save As.
+- #12436 Fixed project corruption when copying between projects.
+- #12436 Fixed incorrect pitch and clip loss when moving clips across tracks with different sample rates.
+- #12569 Fixed a crash when opening projects with sample snapping enabled.
+- #12573 Fixed a crash when selecting Repeat Last Effect after closing a project.
+- #12595 Fixed a crash when the Split shortcut is not set.
+- #12515 Fixed missing metadata in certain file formats and incorrect title and artist fields.
+- #12539 Restored automatic saving during recording.
+- #12570 Restored trim, clear selection, and zoom shortcuts. Added PgUp and PgDown timeline scrolling.
+- #12292 Fixed NTSC frame snapping.
+- #12181 Fixed point labels linking to adjacent labels and guidelines during label stretching
+- #12205 Fixed context menu access on collapsed clips.
+- #12431 Improved playback latency from input meter display.
+- #12151 Improved the status bar layout in narrow windows.
+- muse_framework#365 Linux: Fixed File > Import returning no files. (Thanks, @jonata!)
 - muse_framework#357 Fixed incorrect handling of CJK characters during text trimming. (Thanks, @xphenomenon!)');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (41, 5, 'v4.4.0', 'https://github.com/usebruno/bruno/releases/tag/v4.4.0', '2026-11-24 17:37:49.000000', '2026-12-11 12:54:48.776978', '# Changelog
-
-
-
-### Features
-
-- feat(export): YAML export functionality with save dialog by @naman-bruno in [#9831](https://github.com/usebruno/bruno/pull/9831)
-
-- feat(grpc): enhance URL parsing for loopback addresses by @sanish-bruno in [#9769](https://github.com/usebruno/bruno/pull/9769)
-
-- feat(openapi): CLI changes for openapi for setting up authentication and request name source by @sachin-bruno in [#9702](https://github.com/usebruno/bruno/pull/9702)
-
-- feat(openapi): Openapi import/sync for setting authentication at collection level and choosing request name source by @sachin-bruno in [#9701](https://github.com/usebruno/bruno/pull/9701)
-
-- feat: OpenAPI sync with preserve values by @sachin-bruno in [#9664](https://github.com/usebruno/bruno/pull/9664)
-
-- feat(openapi-sync): connect a collection to a spec in the workspace by @sundram-bruno in [#9639](https://github.com/usebruno/bruno/pull/9639)
-
-- feat(import): enhance script translation reporting and measurement by @sanish-bruno in [#9733](https://github.com/usebruno/bruno/pull/9733)
-
-- feat(api-spec): spec row context menu with generate, reveal, remove and delete by @sundram-bruno in [#9309](https://github.com/usebruno/bruno/pull/9309)
-
-- feat: Move writeCollection method to io package. by @morsh-bruno in [#9718](https://github.com/usebruno/bruno/pull/9718)
-
-- feat(bruno-js): add jsdoc annotations to Script APIs by @morsh-bruno in [#9725](https://github.com/usebruno/bruno/pull/9725)
-
-- feat(openapi): OpenAPI importer does not support schema composition (oneOf, anyOf,allOf, not) by @sachin-bruno in [#9533](https://github.com/usebruno/bruno/pull/9533)
-
-- feat: check for spec updates in bulk import open api by @sachin-bruno in [#9613](https://github.com/usebruno/bruno/pull/9613)
-
-- feat(cli): add import postman functionality through cli by @morsh-bruno in [#9643](https://github.com/usebruno/bruno/pull/9643)
-
-- feat(sensitive-fields): add save as secret, mark as secret and move to environment actions by @pooja-bruno in [#9532](https://github.com/usebruno/bruno/pull/9532)
-
-- feat(selectors): create memoized selectors and subscribe to by @sachin-thakur-bruno in [#9290](https://github.com/usebruno/bruno/pull/9290)
-
-- feat(environment): add multi-select and context menu actions to environment list by @sachin-thakur-bruno in [#9541](https://github.com/usebruno/bruno/pull/9541)
-
-- feat(sidebar): show invalid counts on collections and folders by @gopu-bruno in [#9490](https://github.com/usebruno/bruno/pull/9490)
-
-- feat(variables): added set as variable from a text selection by @ravindra-bruno and @sachin-thakur-bruno in [#9419](https://github.com/usebruno/bruno/pull/9419)
-
-- feat(variables): add scoped variable autocomplete and single-brace trigger by @sachin-thakur-bruno in [#9267](https://github.com/usebruno/bruno/pull/9267)
-
-- feat(ui): improve multiple errors ui/ux in response pane by @prateek-bruno in [#9504](https://github.com/usebruno/bruno/pull/9504)
-
-- feat(sidebar): expanded collapsed ancestors to reveal the active request by @ravindra-bruno in [#9394](https://github.com/usebruno/bruno/pull/9394)
-
-- feat(auth): warn when sensitive fields store a value in plain text by @pooja-bruno in [#9418](https://github.com/usebruno/bruno/pull/9418)
-
-- feat(secret-manager): add 1Password secret manager support by @prateek-bruno
-
-- feat(tests): stop execution tests with mock license server by @abhishekp-bruno
-
-
-
-
-
-### Fixes
-
-- fix(graphql): show `variables` in editor from a pasted or imported `graphQL cURL` by @lohit-bruno in [#9872](https://github.com/usebruno/bruno/pull/9872)
-
-- fix(yml): read oauth2 additional param name and value as `strings` by @lohit-bruno in [#9875](https://github.com/usebruno/bruno/pull/9875)
-
-- fix: close button not working when import modal is too long by @sachin-bruno in [#9822](https://github.com/usebruno/bruno/pull/9822)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (41, 5, 'v4.4.0', 'https://github.com/usebruno/bruno/releases/tag/v4.4.0', '2026-11-24 17:37:49.000000', '2026-12-11 12:54:48.776978', '# Changelog
+
+### Features
+- feat(export): YAML export functionality with save dialog by @naman-bruno in [#9831](https://github.com/usebruno/bruno/pull/9831)
+- feat(grpc): enhance URL parsing for loopback addresses by @sanish-bruno in [#9769](https://github.com/usebruno/bruno/pull/9769)
+- feat(openapi): CLI changes for openapi for setting up authentication and request name source by @sachin-bruno in [#9702](https://github.com/usebruno/bruno/pull/9702)
+- feat(openapi): Openapi import/sync for setting authentication at collection level and choosing request name source by @sachin-bruno in [#9701](https://github.com/usebruno/bruno/pull/9701)
+- feat: OpenAPI sync with preserve values by @sachin-bruno in [#9664](https://github.com/usebruno/bruno/pull/9664)
+- feat(openapi-sync): connect a collection to a spec in the workspace by @sundram-bruno in [#9639](https://github.com/usebruno/bruno/pull/9639)
+- feat(import): enhance script translation reporting and measurement by @sanish-bruno in [#9733](https://github.com/usebruno/bruno/pull/9733)
+- feat(api-spec): spec row context menu with generate, reveal, remove and delete by @sundram-bruno in [#9309](https://github.com/usebruno/bruno/pull/9309)
+- feat: Move writeCollection method to io package. by @morsh-bruno in [#9718](https://github.com/usebruno/bruno/pull/9718)
+- feat(bruno-js): add jsdoc annotations to Script APIs by @morsh-bruno in [#9725](https://github.com/usebruno/bruno/pull/9725)
+- feat(openapi): OpenAPI importer does not support schema composition (oneOf, anyOf,allOf, not) by @sachin-bruno in [#9533](https://github.com/usebruno/bruno/pull/9533)
+- feat: check for spec updates in bulk import open api by @sachin-bruno in [#9613](https://github.com/usebruno/bruno/pull/9613)
+- feat(cli): add import postman functionality through cli by @morsh-bruno in [#9643](https://github.com/usebruno/bruno/pull/9643)
+- feat(sensitive-fields): add save as secret, mark as secret and move to environment actions by @pooja-bruno in [#9532](https://github.com/usebruno/bruno/pull/9532)
+- feat(selectors): create memoized selectors and subscribe to by @sachin-thakur-bruno in [#9290](https://github.com/usebruno/bruno/pull/9290)
+- feat(environment): add multi-select and context menu actions to environment list by @sachin-thakur-bruno in [#9541](https://github.com/usebruno/bruno/pull/9541)
+- feat(sidebar): show invalid counts on collections and folders by @gopu-bruno in [#9490](https://github.com/usebruno/bruno/pull/9490)
+- feat(variables): added set as variable from a text selection by @ravindra-bruno and @sachin-thakur-bruno in [#9419](https://github.com/usebruno/bruno/pull/9419)
+- feat(variables): add scoped variable autocomplete and single-brace trigger by @sachin-thakur-bruno in [#9267](https://github.com/usebruno/bruno/pull/9267)
+- feat(ui): improve multiple errors ui/ux in response pane by @prateek-bruno in [#9504](https://github.com/usebruno/bruno/pull/9504)
+- feat(sidebar): expanded collapsed ancestors to reveal the active request by @ravindra-bruno in [#9394](https://github.com/usebruno/bruno/pull/9394)
+- feat(auth): warn when sensitive fields store a value in plain text by @pooja-bruno in [#9418](https://github.com/usebruno/bruno/pull/9418)
+- feat(secret-manager): add 1Password secret manager support by @prateek-bruno
+- feat(tests): stop execution tests with mock license server by @abhishekp-bruno
+
+
+### Fixes
+- fix(graphql): show `variables` in editor from a pasted or imported `graphQL cURL` by @lohit-bruno in [#9872](https://github.com/usebruno/bruno/pull/9872)
+- fix(yml): read oauth2 additional param name and value as `strings` by @lohit-bruno in [#9875](https://github.com/usebruno/bruno/pull/9875)
+- fix: close button not working when import modal is too long by @sachin-bruno in [#9822](https://github.com/usebruno/bruno/pull/9822)
 - fix(openapi-export): keep secret values out of exported OpenAPI specs by @sundram-bruno in [#9729](https://github.com/usebruno/bruno/p');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (42, 23, 'v1.26.08', 'https://github.com/supabase/supabase/releases/tag/v1.26.08', '2026-08-07 13:57:57.000000', '2026-12-11 12:54:49.115258', 'Here’s everything that happened with Supabase in the last month:
-
-
-
-## Supabase Select SF 2026
-
-
-
-<img width="1200" height="486" alt="select" src="https://github.com/user-attachments/assets/45a7d284-e240-424f-ae78-3c5f301be89a" />
-
-
-
-Supabase Select returns to San Francisco on October 2, a curated day of talks, feature deep dives, and more activations. Tickets are now available by application.
-
-
-
-[Get your ticket →](https://select.supabase.com/)
-
-
-
-## Supabase Pipelines is now in public alpha
-
-
-
-<img width="1200" height="485" alt="pipelines (2)" src="https://github.com/user-attachments/assets/58787029-7894-480a-a8ac-6c95ce84e136" />
-
-
-
-Supabase Pipelines streams Postgres changes to BigQuery in near real time, a managed CDC service you configure in the Dashboard, now available on all paid plans.
-
-
-
-[Read the blog →](https://supabase.com/blog/supabase-pipelines-public-alpha)
-
-
-
-## Sign in with ChatGPT is now in beta
-
-
-
-!chatgpt.png
-
-
-
-Sign in to Supabase with your ChatGPT account, or connect Supabase to ChatGPT on desktop, web, and mobile through the ChatGPT plugins directory.
-
-
-
-[Read the blog →](https://supabase.com/blog/sign-in-with-chatgpt-beta)
-
-
-
-## Unified Logs is now in open beta
-
-
-
-<img width="2400" height="970" alt="logs" src="https://github.com/user-attachments/assets/f0d56e38-6aa2-49f7-99e9-4324104b52c3" />
-
-
-
-Unified Logs gives you one searchable view across every Supabase service, with live tail, filtering, and a timeline.
-
-
-
-[Read the blog →](https://supabase.com/blog/unified-logs-open-beta)
-
-
-
-## Observability for every project with Grafana Cloud
-
-
-
-<img width="1200" height="485" alt="grafana" src="https://github.com/user-attachments/assets/8b94a3dd-876c-429f-a291-519b35d20d3a" />
-
-
-
-Connect any Supabase project to Grafana Cloud in one click for a pre-built dashboard, alerting, and metrics, available on every plan including Free.
-
-
-
-[Read the blog →](https://supabase.com/blog/observability-for-every-supabase-project-with-grafana-cloud)
-
-
-
-## Introducing Supabase Evals
-
-
-
-<img width="1200" height="485" alt="evals" src="https://github.com/user-attachments/assets/68dcf669-0a46-42e9-814d-8e3dcb440b1c" />
-
-
-
-Supabase Evals is now open source, a benchmark that runs AI coding agents like Claude Code and Codex against real Supabase tasks and publishes the scores.
-
-
-
-[Read the blog →](https://supabase.com/blog/introducing-supabase-evals) 
-
-
-
-## Searchable field-level encryption with CipherStash
-
-
-
-<img width="1200" height="485" alt="cipherstash" src="https://github.com/user-attachments/assets/df164a2e-2779-4588-b828-7e278bfa3282" />
-
-
-
-CipherStash adds field-level encryption to Supabase with queryable ciphertext, zero-knowledge key management, and no schema changes.
-
-
-
-[Read the blog →](https://supabase.com/blog/searchable-field-level-encryption-with-cipherstash)
-
-
-
-## Quick Product Announcements
-
-
-
-- The Edge Functions overview page now shows each function''s error rates, execution time, and CPU and memory use in one place. [[Twitter](https://x.com/supabase/status/2080669559967657995)]
-
-- Extension version pinning is deprecated: from August 5, an explicit version in `CREATE` or `ALTER EXTENSION` is ignored and the default version installs with a warning. [[Changelog](https://supabase.com/changelog/extension-version-pinning-ignored)]
-
-- The Management API `analytics/endpoints/logs.all` endpoint is migrating to the new logs endpoint, so update any clients that query project logs. [[Changelog](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint)]
-
-- Supabase now blocks all changes to the `realtime` schema: creating, altering, or dropping objects fails with a permission error, and RLS policies on `realtime.messages` keep working. [[Changelog](https://supabase.com/changelog/realtime-schema-locked-down-against-modification)]
-
-
-
-## Made with Supabase
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (42, 23, 'v1.26.08', 'https://github.com/supabase/supabase/releases/tag/v1.26.08', '2026-08-07 13:57:57.000000', '2026-12-11 12:54:49.115258', 'Here’s everything that happened with Supabase in the last month:
+
+## Supabase Select SF 2026
+
+<img width="1200" height="486" alt="select" src="https://github.com/user-attachments/assets/45a7d284-e240-424f-ae78-3c5f301be89a" />
+
+Supabase Select returns to San Francisco on October 2, a curated day of talks, feature deep dives, and more activations. Tickets are now available by application.
+
+[Get your ticket →](https://select.supabase.com/)
+
+## Supabase Pipelines is now in public alpha
+
+<img width="1200" height="485" alt="pipelines (2)" src="https://github.com/user-attachments/assets/58787029-7894-480a-a8ac-6c95ce84e136" />
+
+Supabase Pipelines streams Postgres changes to BigQuery in near real time, a managed CDC service you configure in the Dashboard, now available on all paid plans.
+
+[Read the blog →](https://supabase.com/blog/supabase-pipelines-public-alpha)
+
+## Sign in with ChatGPT is now in beta
+
+!chatgpt.png
+
+Sign in to Supabase with your ChatGPT account, or connect Supabase to ChatGPT on desktop, web, and mobile through the ChatGPT plugins directory.
+
+[Read the blog →](https://supabase.com/blog/sign-in-with-chatgpt-beta)
+
+## Unified Logs is now in open beta
+
+<img width="2400" height="970" alt="logs" src="https://github.com/user-attachments/assets/f0d56e38-6aa2-49f7-99e9-4324104b52c3" />
+
+Unified Logs gives you one searchable view across every Supabase service, with live tail, filtering, and a timeline.
+
+[Read the blog →](https://supabase.com/blog/unified-logs-open-beta)
+
+## Observability for every project with Grafana Cloud
+
+<img width="1200" height="485" alt="grafana" src="https://github.com/user-attachments/assets/8b94a3dd-876c-429f-a291-519b35d20d3a" />
+
+Connect any Supabase project to Grafana Cloud in one click for a pre-built dashboard, alerting, and metrics, available on every plan including Free.
+
+[Read the blog →](https://supabase.com/blog/observability-for-every-supabase-project-with-grafana-cloud)
+
+## Introducing Supabase Evals
+
+<img width="1200" height="485" alt="evals" src="https://github.com/user-attachments/assets/68dcf669-0a46-42e9-814d-8e3dcb440b1c" />
+
+Supabase Evals is now open source, a benchmark that runs AI coding agents like Claude Code and Codex against real Supabase tasks and publishes the scores.
+
+[Read the blog →](https://supabase.com/blog/introducing-supabase-evals) 
+
+## Searchable field-level encryption with CipherStash
+
+<img width="1200" height="485" alt="cipherstash" src="https://github.com/user-attachments/assets/df164a2e-2779-4588-b828-7e278bfa3282" />
+
+CipherStash adds field-level encryption to Supabase with queryable ciphertext, zero-knowledge key management, and no schema changes.
+
+[Read the blog →](https://supabase.com/blog/searchable-field-level-encryption-with-cipherstash)
+
+## Quick Product Announcements
+
+- The Edge Functions overview page now shows each function''s error rates, execution time, and CPU and memory use in one place. [[Twitter](https://x.com/supabase/status/2080669559967657995)]
+- Extension version pinning is deprecated: from August 5, an explicit version in `CREATE` or `ALTER EXTENSION` is ignored and the default version installs with a warning. [[Changelog](https://supabase.com/changelog/extension-version-pinning-ignored)]
+- The Management API `analytics/endpoints/logs.all` endpoint is migrating to the new logs endpoint, so update any clients that query project logs. [[Changelog](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint)]
+- Supabase now blocks all changes to the `realtime` schema: creating, altering, or dropping objects fails with a permission error, and RLS policies on `realtime.messages` keep working. [[Changelog](https://supabase.com/changelog/realtime-schema-locked-down-against-modification)]
+
+## Made with Supabase
+
 - byTheLab GEO Score measures how visible your brand is across AI search engines like ChatGPT, Claude, Perplexi');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (43, 4, 'v1.19.0', 'https://github.com/localsend/localsend/releases/tag/v1.19.0', '2026-11-24 15:18:46.000000', '2026-12-11 12:54:49.460817', 'This release also added the rpm package for the first time (e.g. for Fedora users).
-
-Please note a breaking change in the CLI when sending files.
-
-
-
-- feat: make sending checksums opt-in (@Tienisto)
-
-- feat: format timestamps using system date and time settings (@ShlomoCode)
-
-- feat: add keyboard shortcuts to accept or decline incoming transfers (@Tienisto)
-
-- feat: restore hashtag codes for connecting to devices (@Tienisto)
-
-- feat: show an HTTPS badge in the device list tile when encryption is enabled (@Tienisto)
-
-- feat: show inbound/outbound reachability per device to help diagnose firewall issues (@Tienisto)
-
-- feat: add a copy button to the log screens (@ShlomoCode)
-
-- feat: add a Cancel button to the device name dialog (@ShlomoCode)
-
-- feat: group the changelog by release and type, and show what''s new after an update (@ShlomoCode)
-
-- feat(cli): send text using --text, including input from stdin (@Tienisto)
-
-- feat(cli)!: replace `--file` with the `send` command for sending files and directories (@otanim)
-
-- feat(cli): add builds for Alpine Linux (@julianxhokaxhiu)
-
-- feat(desktop): add an option to keep the LocalSend window above other windows (@ShlomoCode)
-
-- feat(macos): use native window restoration to keep partially off-screen windows near their saved position (@ShlomoCode)
-
-- feat(linux): support delta updates for the AppImage (@ShlomoCode)
-
-- feat(linux): add x86_64 rpm package to release workflow (@basil)
-
-- feat(linux): add software rendering toggle with automatic fallback after a rendering crash (@Tienisto)
-
-- security: limit simultaneous incoming connections to prevent resource exhaustion (@Tienisto)
-
-- security: prevent senders without a client certificate from impersonating favorite devices while sharing via link (@Tienisto)
-
-- security(cli): sanitize remote text before displaying it in the terminal (@Tienisto)
-
-- perf: reduce memory use during file transfers (@luojiyin1987)
-
-- fix: strip request URLs from HTTP client errors so the PIN is not exposed (@Tienisto)
-
-- fix: prevent a startup crash with legacy Quick Save settings (@ShlomoCode)
-
-- fix: show the real error when a file cannot be read while sending, instead of transferring it as an empty file (@leopalmieri-spec)
-
-- fix: bound inline text previews to prevent large-message freezes (@kneeyard126)
-
-- fix: rank link-local IPv6 channels after IPv4 when choosing an address to dial (@Tienisto)
-
-- fix: limit connection setup for pinned HTTP clients to 5 seconds (@Tienisto)
-
-- fix: let cancellation interrupt reading prepare-upload and upload responses (@Tienisto)
-
-- fix: stop a send session that was cancelled while prepare-upload was answering (@Tienisto)
-
-- fix: avoid directory name collisions when receiving files (@ShlomoCode)
-
-- fix: accept PINs containing special characters (@ShlomoCode)
-
-- fix: release wakelock when a transfer fails (@bunnysayzz)
-
-- fix: normalize filenames to NFC so Korean jamo display correctly on Windows (@GhagSagar23)
-
-- fix: show the actual save location path for receiving files (@ShlomoCode)
-
-- fix: allow scrolling in the edit favorites dialog (@samdelong)
-
-- fix: validate the port when adding or editing a favorite device (@ShlomoCode)
-
-- fix: show an error when web share translations fail to load (@ShlomoCode)
-
-- fix: keep device name unchanged when cancelling the dialog (@ShlomoCode)
-
-- fix: close favorite editor after confirming changes (@ShlomoCode)
-
-- fix: pressing Enter now confirms file renaming (@ShlomoCode)
-
-- fix: avoid adding a trailing dot when renaming files without an extension (@ShlomoCode)
-
-- fix: hide unsupported troubleshooting options (@ShlomoCode)
-
-- fix: apply zero-padding when numbering renamed files (@A-M-D-R-3-W)
-
-- fix: avoid division by zero on the progress page when a file fails in the millisecond the session starts (@Tienisto)
-
-- fix: keep the message input dialog usable with large text and an open keyboard (@ArtemChikolaev)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (43, 4, 'v1.19.0', 'https://github.com/localsend/localsend/releases/tag/v1.19.0', '2026-11-24 15:18:46.000000', '2026-12-11 12:54:49.460817', 'This release also added the rpm package for the first time (e.g. for Fedora users).
+Please note a breaking change in the CLI when sending files.
+
+- feat: make sending checksums opt-in (@Tienisto)
+- feat: format timestamps using system date and time settings (@ShlomoCode)
+- feat: add keyboard shortcuts to accept or decline incoming transfers (@Tienisto)
+- feat: restore hashtag codes for connecting to devices (@Tienisto)
+- feat: show an HTTPS badge in the device list tile when encryption is enabled (@Tienisto)
+- feat: show inbound/outbound reachability per device to help diagnose firewall issues (@Tienisto)
+- feat: add a copy button to the log screens (@ShlomoCode)
+- feat: add a Cancel button to the device name dialog (@ShlomoCode)
+- feat: group the changelog by release and type, and show what''s new after an update (@ShlomoCode)
+- feat(cli): send text using --text, including input from stdin (@Tienisto)
+- feat(cli)!: replace `--file` with the `send` command for sending files and directories (@otanim)
+- feat(cli): add builds for Alpine Linux (@julianxhokaxhiu)
+- feat(desktop): add an option to keep the LocalSend window above other windows (@ShlomoCode)
+- feat(macos): use native window restoration to keep partially off-screen windows near their saved position (@ShlomoCode)
+- feat(linux): support delta updates for the AppImage (@ShlomoCode)
+- feat(linux): add x86_64 rpm package to release workflow (@basil)
+- feat(linux): add software rendering toggle with automatic fallback after a rendering crash (@Tienisto)
+- security: limit simultaneous incoming connections to prevent resource exhaustion (@Tienisto)
+- security: prevent senders without a client certificate from impersonating favorite devices while sharing via link (@Tienisto)
+- security(cli): sanitize remote text before displaying it in the terminal (@Tienisto)
+- perf: reduce memory use during file transfers (@luojiyin1987)
+- fix: strip request URLs from HTTP client errors so the PIN is not exposed (@Tienisto)
+- fix: prevent a startup crash with legacy Quick Save settings (@ShlomoCode)
+- fix: show the real error when a file cannot be read while sending, instead of transferring it as an empty file (@leopalmieri-spec)
+- fix: bound inline text previews to prevent large-message freezes (@kneeyard126)
+- fix: rank link-local IPv6 channels after IPv4 when choosing an address to dial (@Tienisto)
+- fix: limit connection setup for pinned HTTP clients to 5 seconds (@Tienisto)
+- fix: let cancellation interrupt reading prepare-upload and upload responses (@Tienisto)
+- fix: stop a send session that was cancelled while prepare-upload was answering (@Tienisto)
+- fix: avoid directory name collisions when receiving files (@ShlomoCode)
+- fix: accept PINs containing special characters (@ShlomoCode)
+- fix: release wakelock when a transfer fails (@bunnysayzz)
+- fix: normalize filenames to NFC so Korean jamo display correctly on Windows (@GhagSagar23)
+- fix: show the actual save location path for receiving files (@ShlomoCode)
+- fix: allow scrolling in the edit favorites dialog (@samdelong)
+- fix: validate the port when adding or editing a favorite device (@ShlomoCode)
+- fix: show an error when web share translations fail to load (@ShlomoCode)
+- fix: keep device name unchanged when cancelling the dialog (@ShlomoCode)
+- fix: close favorite editor after confirming changes (@ShlomoCode)
+- fix: pressing Enter now confirms file renaming (@ShlomoCode)
+- fix: avoid adding a trailing dot when renaming files without an extension (@ShlomoCode)
+- fix: hide unsupported troubleshooting options (@ShlomoCode)
+- fix: apply zero-padding when numbering renamed files (@A-M-D-R-3-W)
+- fix: avoid division by zero on the progress page when a file fails in the millisecond the session starts (@Tienisto)
+- fix: keep the message input dialog usable with large text and an open keyboard (@ArtemChikolaev)
 - fix: preserve the extension case and leading dot when numbering duplicate file');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (44, 22, 'v0.48.0', 'https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0', '2026-12-09 20:37:32.000000', '2026-12-11 12:54:50.243633', '## Highlights
-
-
-
-* Ideogram 4.6
-
-* Spark attention on both Nvidia and AMD: use the "Model Sparse Attention" node.
-
-* Fast PAN2
-
-* [38 layers yue 2 finetune](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)
-
-* Direct3D-V3
-
-* Many frontend node graph UX improvements.
-
-
-
-## What''s Changed
-
-
-
-* background_removal: match BiRefNet''s training normalization and resolution by @maromri in https://github.com/Comfy-Org/ComfyUI/pull/16605
-
-* [Partner Nodes] feat(Viggle): add Video Remix nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18096
-
-* [Partner Nodes] chore(Tripo): update price badges by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18098
-
-* [Partner Nodes] feat(Bria): add Bria Upscale Exact node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18090
-
-* [Partner Nodes] feat(VEED): add Fabric H3 node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18102
-
-* [Partner Nodes] chore(HeyGen): update HeyGen Video price badges by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18103
-
-* Warn when the served frontend is too old for the agent panel by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17461
-
-* [Partner Nodes] feat(ByteDance): add Talking Avatar node with OmniHuman 2.0 by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17963
-
-* fix(assets): an EXR with no frame skips its upload preview by @synap5e in https://github.com/Comfy-Org/ComfyUI/pull/18020
-
-* chore: bump comfyui-workflow-templates to 0.11.124 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18105
-
-* Bump comfyui-frontend-package to 1.60.3 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18080
-
-* Uninstall comfyui-workflow-templates-media-assets-01 in Windows stable-release packaging to shrink portable build by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18111
-
-* Rename Bake Texture From Views output to image by @alexisrolland in https://github.com/Comfy-Org/ComfyUI/pull/18113
-
-* [Partner Nodes] feat: move Pruna and Runway nodes to Comfy Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18091
-
-* Dynamic VRAM KV caches part II - Chat with qwen LLM by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/17360
-
-* Fix potential regression with previous commit. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18137
-
-* [Partner Nodes] feat(FishAudio): add S3 Pro and Transcribe 2 Pro models by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18131
-
-* [Partner Nodes] feat(LTX): add Video Compositing node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18141
-
-* [Partner Nodes] feat(BFL): add FLUX 3.1 Image node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18145
-
-* Make ImageBlur node work with masks. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18152
-
-* Update workflow templates to v0.11.125 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18146
-
-* Preserve active dynamic models during nested loads by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/18154
-
-* Bump comfyui-frontend-package to 1.61.13 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18158
-
-* Stop reporting lazy nodes as running while they wait for inputs by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/18160
-
-* [Partner Nodes] fix(client): say rate limit, not outage, when connecting fails after 429s by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/18163
-
-* [Partner Nodes] feat(ByteDance): add 4K sizes to Seedream 5.5 by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18168
-
-* [Partner Nodes] feat(LTX): add Video Shot Edit node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18175
-
-* [Partner Nodes] fix: show comfy-api''s message for a workspace budget 402 by @simonwu-comfy in https://github.com/Comfy-Org/ComfyUI/pull/18151
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (44, 22, 'v0.48.0', 'https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0', '2026-12-09 20:37:32.000000', '2026-12-11 12:54:50.243633', '## Highlights
+
+* Ideogram 4.6
+* Spark attention on both Nvidia and AMD: use the "Model Sparse Attention" node.
+* Fast PAN2
+* [38 layers yue 2 finetune](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)
+* Direct3D-V3
+* Many frontend node graph UX improvements.
+
+## What''s Changed
+
+* background_removal: match BiRefNet''s training normalization and resolution by @maromri in https://github.com/Comfy-Org/ComfyUI/pull/16605
+* [Partner Nodes] feat(Viggle): add Video Remix nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18096
+* [Partner Nodes] chore(Tripo): update price badges by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18098
+* [Partner Nodes] feat(Bria): add Bria Upscale Exact node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18090
+* [Partner Nodes] feat(VEED): add Fabric H3 node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18102
+* [Partner Nodes] chore(HeyGen): update HeyGen Video price badges by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18103
+* Warn when the served frontend is too old for the agent panel by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/17461
+* [Partner Nodes] feat(ByteDance): add Talking Avatar node with OmniHuman 2.0 by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/17963
+* fix(assets): an EXR with no frame skips its upload preview by @synap5e in https://github.com/Comfy-Org/ComfyUI/pull/18020
+* chore: bump comfyui-workflow-templates to 0.11.124 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18105
+* Bump comfyui-frontend-package to 1.60.3 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18080
+* Uninstall comfyui-workflow-templates-media-assets-01 in Windows stable-release packaging to shrink portable build by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18111
+* Rename Bake Texture From Views output to image by @alexisrolland in https://github.com/Comfy-Org/ComfyUI/pull/18113
+* [Partner Nodes] feat: move Pruna and Runway nodes to Comfy Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18091
+* Dynamic VRAM KV caches part II - Chat with qwen LLM by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/17360
+* Fix potential regression with previous commit. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18137
+* [Partner Nodes] feat(FishAudio): add S3 Pro and Transcribe 2 Pro models by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18131
+* [Partner Nodes] feat(LTX): add Video Compositing node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18141
+* [Partner Nodes] feat(BFL): add FLUX 3.1 Image node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18145
+* Make ImageBlur node work with masks. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18152
+* Update workflow templates to v0.11.125 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18146
+* Preserve active dynamic models during nested loads by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/18154
+* Bump comfyui-frontend-package to 1.61.13 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18158
+* Stop reporting lazy nodes as running while they wait for inputs by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/18160
+* [Partner Nodes] fix(client): say rate limit, not outage, when connecting fails after 429s by @christian-byrne in https://github.com/Comfy-Org/ComfyUI/pull/18163
+* [Partner Nodes] feat(ByteDance): add 4K sizes to Seedream 5.5 by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18168
+* [Partner Nodes] feat(LTX): add Video Shot Edit node by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18175
+* [Partner Nodes] fix: show comfy-api''s message for a workspace budget 402 by @simonwu-comfy in https://github.com/Comfy-Org/ComfyUI/pull/18151
 * [Partner Nodes] feat(Google): add Gemini 3.8 text-to-speech nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (45, 3, 'v20.3.2', 'https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2', '2026-12-06 13:04:37.000000', '2026-12-11 12:54:50.626593', 'For all current downloads, package links, and platform-specific notes: [see the docs](https://super-productivity.com/docs/how-to/downloads-and-install/).
-
-
-
-## Highlights
-
-
-
-- New **Task Dependencies & Gantt** plugin (#12239)
-
-- **iOS home screen widget**, ported from Android (#12212)
-
-- Paste images as attachments when creating tasks (#11546)
-
-- Group tasks by priority in the view customizer (#11008, #12204)
-
-- New devices sync a long history faster the first time (#12098)
-
-- Desktop: new setting to start on system startup (#5572, #10780)
-
-
-
-### Tasks
-
-
-
-- Set priority inline in the task context menu (#12289) or from the add task bar (#12278)
-
-- Turn tags on and off with chips in the task context menu (#12294); the menu''s quick rows are now aligned (#12298)
-
-- Task detail shows empty links and tags as chips (#12288)
-
-- Copy a task link and open tasks through a protocol link (#9941, #11887)
-
-- Repeating tasks: after you change the tags or time of one occurrence, the app offers to apply the change to the whole series (#12274)
-
-- Starting the timer now prefers tasks already in progress (#11826)
-
-
-
-### Schedule & UI
-
-
-
-- Refreshed schedule: filled event blocks, a calmer header and view toggle, fewer icons, and the time badge no longer covers event titles (#12287, #12302, #12303, #12305)
-
-- Mobile: the bottom-bar icons have labels (#12286), and the nav drawer no longer has a close button (#12279)
-
-- Tap the status numbers on a phone to see what they mean
-
-- Shorter side nav rows for mouse users (#12284)
-
-- Settings tabs always show labels and fit at every width
-
-- Clearer empty states for Inbox, Worklog and Metrics (#12273, #12277)
-
-
-
-### Integrations & Plugins
-
-
-
-- Jira: the task deadline syncs to the Jira due date (#10197); story points are read from select and text fields (#12115)
-
-- Nicknames for iCal calendars (#11517)
-
-- Plugins can add blocks to task details (#11894); the plugin lists show as compact rows (#10942)
-
-- New community plugins: Liquid Glass UI (#11812), Dynamic Time Board (#11152), Joplin Notes Sync (#11716)
-
-- Local REST API: set task priority (#11922) and place tasks in a project''s backlog (#12168)
-
-- MCP: get, set and stop time tracking (#11860); `create_task` can file a task into a named project (#11280)
-
-- Plainspace: manage shared tasks from the project context menu (#12108), see team ownership and claim tasks (#12100)
-
-
-
-### Fixes
-
-
-
-**Sync**
-
-
-
-- "Done" and "add to Today" are no longer lost when combined with time tracking, a rename or a reminder (#12222, #12281)
-
-- CORS and TLS sync failures show their real cause (#12272)
-
-- The storage-full notice offers to free up space (#12178)
-
-- Sync now asks before skipping a repair over missing data (#12249); a repaired archive is saved (#12198); plus more sync robustness fixes (#12192)
-
-- Sync.md: a task whose row can''t be parsed is no longer dropped (#12199)
-
-
-
-**Reminders & repeating tasks**
-
-
-
-- "Done" in a notification works for overdue and not-yet-created repeat instances (#12224, #12275)
-
-- The next alarm is set for repeats that wait for completion (#12229)
-
-- Reminders for future scheduled tasks lead with Dismiss (#12154, #12169)
-
-- Across a daylight-saving change, only the real repeat instance shows (#12166)
-
-- CalDAV: recurring VTODO series are never completed or deleted (#12240); backslashes in event text are kept (#12114)
-
-
-
-**Android & iOS**
-
-
-
-- Fixed a splash-screen crash on Android 12–13, a crash from saved WebView state (#12225) and a background service issue (#12271)
-
-- iOS builds made with Xcode 27 launch correctly (#12301)
-
-
-
-**Tasks & planning**
-
-
-
-- The custom day start applies to timed deadlines (#12095), and the deadline calendar opens on that day (#12016)
-
-- Planner fixes: week range (#12270), placement of timed tasks (#11522, #12266), the date and time shortcut (#12188)
-
-- Booked end times are kept while tracking time (#11862, #11865)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (45, 3, 'v20.3.2', 'https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2', '2026-12-06 13:04:37.000000', '2026-12-11 12:54:50.626593', 'For all current downloads, package links, and platform-specific notes: [see the docs](https://super-productivity.com/docs/how-to/downloads-and-install/).
+
+## Highlights
+
+- New **Task Dependencies & Gantt** plugin (#12239)
+- **iOS home screen widget**, ported from Android (#12212)
+- Paste images as attachments when creating tasks (#11546)
+- Group tasks by priority in the view customizer (#11008, #12204)
+- New devices sync a long history faster the first time (#12098)
+- Desktop: new setting to start on system startup (#5572, #10780)
+
+### Tasks
+
+- Set priority inline in the task context menu (#12289) or from the add task bar (#12278)
+- Turn tags on and off with chips in the task context menu (#12294); the menu''s quick rows are now aligned (#12298)
+- Task detail shows empty links and tags as chips (#12288)
+- Copy a task link and open tasks through a protocol link (#9941, #11887)
+- Repeating tasks: after you change the tags or time of one occurrence, the app offers to apply the change to the whole series (#12274)
+- Starting the timer now prefers tasks already in progress (#11826)
+
+### Schedule & UI
+
+- Refreshed schedule: filled event blocks, a calmer header and view toggle, fewer icons, and the time badge no longer covers event titles (#12287, #12302, #12303, #12305)
+- Mobile: the bottom-bar icons have labels (#12286), and the nav drawer no longer has a close button (#12279)
+- Tap the status numbers on a phone to see what they mean
+- Shorter side nav rows for mouse users (#12284)
+- Settings tabs always show labels and fit at every width
+- Clearer empty states for Inbox, Worklog and Metrics (#12273, #12277)
+
+### Integrations & Plugins
+
+- Jira: the task deadline syncs to the Jira due date (#10197); story points are read from select and text fields (#12115)
+- Nicknames for iCal calendars (#11517)
+- Plugins can add blocks to task details (#11894); the plugin lists show as compact rows (#10942)
+- New community plugins: Liquid Glass UI (#11812), Dynamic Time Board (#11152), Joplin Notes Sync (#11716)
+- Local REST API: set task priority (#11922) and place tasks in a project''s backlog (#12168)
+- MCP: get, set and stop time tracking (#11860); `create_task` can file a task into a named project (#11280)
+- Plainspace: manage shared tasks from the project context menu (#12108), see team ownership and claim tasks (#12100)
+
+### Fixes
+
+**Sync**
+
+- "Done" and "add to Today" are no longer lost when combined with time tracking, a rename or a reminder (#12222, #12281)
+- CORS and TLS sync failures show their real cause (#12272)
+- The storage-full notice offers to free up space (#12178)
+- Sync now asks before skipping a repair over missing data (#12249); a repaired archive is saved (#12198); plus more sync robustness fixes (#12192)
+- Sync.md: a task whose row can''t be parsed is no longer dropped (#12199)
+
+**Reminders & repeating tasks**
+
+- "Done" in a notification works for overdue and not-yet-created repeat instances (#12224, #12275)
+- The next alarm is set for repeats that wait for completion (#12229)
+- Reminders for future scheduled tasks lead with Dismiss (#12154, #12169)
+- Across a daylight-saving change, only the real repeat instance shows (#12166)
+- CalDAV: recurring VTODO series are never completed or deleted (#12240); backslashes in event text are kept (#12114)
+
+**Android & iOS**
+
+- Fixed a splash-screen crash on Android 12–13, a crash from saved WebView state (#12225) and a background service issue (#12271)
+- iOS builds made with Xcode 27 launch correctly (#12301)
+
+**Tasks & planning**
+
+- The custom day start applies to timed deadlines (#12095), and the deadline calendar opens on that day (#12016)
+- Planner fixes: week range (#12270), placement of timed tasks (#11522, #12266), the date and time shortcut (#12188)
+- Booked end times are kept while tracking time (#11862, #11865)
 - Tag fixes for #words in titles (#12129, #12217); pasted subtasks get their total time (#12226); a typ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (46, 2, 'v8.38.0', 'https://github.com/signalapp/Signal-Desktop/releases/tag/v8.38.0', '2026-12-10 22:15:17.000000', '2026-12-11 12:54:51.289271', '- Handful of bug fixes to keep your app running smoothly. More exciting changes on the horizon!');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (47, 1, 'v4.16', 'https://github.com/pbatard/rufus/releases/tag/v4.16', '2026-11-17 13:02:46.000000', '2026-12-11 12:54:51.977832', '* Finally work around that [stupid AMI NTFS driver bug](https://github.com/pbatard/AmiNtfsBug), so that runtime UEFI media validation can work on the millions of PCs that AMI screwed up
-
-* Finally report USB 3.2+ devices (USB 3.2 = 20 Gbps, USB 4.0 = 40 Gpbs, USB 4.1 = 80 Gbps &mdash; See, USB Forum, it''s really NOT that hard!)
-
-* Fix the CA 2023 updated files not being taken into account during runtime UEFI media validation
-
-* Fix the "Silent" installation option being potentially applied even when all dependencies aren''t met (#3008)
-
-* Fix a regression where "Write as ESP" used the whole drive, instead of the expected 1 GB partition
-
-* Fix WUE timezone duplication for non English locales (#3070, #2499) and reinstate the use of dots in local usernames (#3057)
-
-* Add classic right click context menu restoration to the QoL improvements option (courtesy of @Fredolx , #3007)
-
-* Drop the ever problematic use of Group Policies when disabling the _"Do you want to format this drive?"_ prompt (#3042)
-
-* Improve raw image partition (re)mount (courtesy of @jaredhagel2, #3002)
-
-* Update embedded [GRUB](https://gitlab.com/gnu_grub/grub) to version 2.16
-
-* Update [libcdio](https://github.com/libcdio/libcdio-C) to latest
-
-* Update the official UEFI DBX URLs, since they were changed by Microsoft
-
-* Address multiple vulnerabilities, courtesy of @indep-arg, @andife, Adam Korczynski, @SilentSobs and @kasparovabi: 
-
-  - GHSA-hhx4-pjqh-499x, GHSA-hrxr-p5wv-qxm2, GHSA-6xgr-6q48-jwxr, GHSA-xh22-8phc-hw8j, GHSA-877g-r8h5-fq8p, GHSA-hcpc-vq8c-923h, GHSA-w4w7-p3x2-3p83, GHSA-j6fh-hww6-74mw, GHSA-xx6m-qq8h-8882
-
-  - #3033, #3022
-
-  - ANT-2026-QQV5VRY4, ANT-2026-A0JKMSB0, ANT-2026-85N3B2M9, ANT-2026-3CMBZ6X6, ANT-2026-1FCTXF5S, ANT-2026-0J6W5VHP
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (47, 1, 'v4.16', 'https://github.com/pbatard/rufus/releases/tag/v4.16', '2026-11-17 13:02:46.000000', '2026-12-11 12:54:51.977832', '* Finally work around that [stupid AMI NTFS driver bug](https://github.com/pbatard/AmiNtfsBug), so that runtime UEFI media validation can work on the millions of PCs that AMI screwed up
+* Finally report USB 3.2+ devices (USB 3.2 = 20 Gbps, USB 4.0 = 40 Gpbs, USB 4.1 = 80 Gbps &mdash; See, USB Forum, it''s really NOT that hard!)
+* Fix the CA 2023 updated files not being taken into account during runtime UEFI media validation
+* Fix the "Silent" installation option being potentially applied even when all dependencies aren''t met (#3008)
+* Fix a regression where "Write as ESP" used the whole drive, instead of the expected 1 GB partition
+* Fix WUE timezone duplication for non English locales (#3070, #2499) and reinstate the use of dots in local usernames (#3057)
+* Add classic right click context menu restoration to the QoL improvements option (courtesy of @Fredolx , #3007)
+* Drop the ever problematic use of Group Policies when disabling the _"Do you want to format this drive?"_ prompt (#3042)
+* Improve raw image partition (re)mount (courtesy of @jaredhagel2, #3002)
+* Update embedded [GRUB](https://gitlab.com/gnu_grub/grub) to version 2.16
+* Update [libcdio](https://github.com/libcdio/libcdio-C) to latest
+* Update the official UEFI DBX URLs, since they were changed by Microsoft
+* Address multiple vulnerabilities, courtesy of @indep-arg, @andife, Adam Korczynski, @SilentSobs and @kasparovabi: 
+  - GHSA-hhx4-pjqh-499x, GHSA-hrxr-p5wv-qxm2, GHSA-6xgr-6q48-jwxr, GHSA-xh22-8phc-hw8j, GHSA-877g-r8h5-fq8p, GHSA-hcpc-vq8c-923h, GHSA-w4w7-p3x2-3p83, GHSA-j6fh-hww6-74mw, GHSA-xx6m-qq8h-8882
+  - #3033, #3022
+  - ANT-2026-QQV5VRY4, ANT-2026-A0JKMSB0, ANT-2026-85N3B2M9, ANT-2026-3CMBZ6X6, ANT-2026-1FCTXF5S, ANT-2026-0J6W5VHP
   - It should be noted that **all** the vulnerabilities above either require an already compromised system (for local to elevated exploitation), or a malicious ISO, or a MITM/domain/GitHub compromise, in which case you are most likely already p0wned, as an attacker should avail of **much** better paths of exploitation than a Rufus exploit.');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (48, 33, 'v1.10.1', 'https://github.com/kushagrasinghx/BitChord/releases/tag/v1.10.1', '2026-11-28 00:00:00.000000', '2026-12-12 01:25:12.574503', NULL);
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (49, 34, 'v2.8.0', 'https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.8.0', '2026-12-12 00:00:00.000000', '2026-12-12 00:25:12.574503', NULL);
@@ -5780,271 +6172,142 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 - **New cards** for questions, pickers, approvals, results, artifacts and flow builds, plus a live build card while a flow is being built. (#17965, #18156, #16986)
 - **Faster flow building.** The chat builds a flow with routers in one call and batches edits. (#16985)
 - **History and models.** A history list with rename and delete, the chat title ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (333, 81, 'v2.0.1', 'https://github.com/Acly/krita-ai-diffusion/releases/tag/v2.0.1', '2026-12-13 11:25:09.000000', '2026-12-14 11:21:11.282352', '## [Download krita_ai_diffusion-2.0.1.zip](https://github.com/Acly/krita-ai-diffusion/releases/download/v2.0.1/krita_ai_diffusion-2.0.1.zip)
-
-
-
-**For Krita 6** (recommended: Krita 6.0.5 - [download from krita.org](https://krita.org/en/posts/2026/krita-5.3.5-released/#krita-605))
-
-
-
-## UI Overhaul
-
-Check the [**v2 migration guide**](https://docs.interstice.cloud/v2-migration/) for a detailed list of changes.
-
-
-
-<img width="416" height="428" alt="release-2 0 0-ui" src="https://github.com/user-attachments/assets/b8ec5d4d-022c-4da4-a59c-ef2e061122b2" />
-
-
-
-#### Context and target area preview
-
-- Located next to the "Generate" button
-
-- Shows a preview of what the AI sees and which area will be modified.
-
-- Click to tweak padding, transition zone, or supply a custom context area
-
-
-
-#### Live mode
-
-* No longer a separate workspace, click the "Live" button next to "Generate" to start
-
-* Live preview window is a separate docker (can be placed and resized freely)
-
-* Live view can now be panned, zoomed, or set to track the main canvas
-
-
-
-#### Result reel and image history
-
-- New widget for quick preview & adding outputs as layers
-
-- Click in-progress or queued thumbnails to cancel jobs
-
-- Right-click results to manage, or choose "Open History" to browse
-
-- History is a separate docker with favorites, search, filter and sorting
-
-
-
-#### Generate & Edit
-
-- Toggle between Generate and Edit via the button on top of the prompt box
-
-- Prompts are separate, but regions and reference images are shared
-
-
-
-#### Control layers and LoRA
-
-- New control layer UI with thumbnails - click to show advanced settings
-
-- LoRA can now be added from the main generation UI 
-
-- civitai.com integration for LoRA info (can be disabled in settings)
-
-
-
-## New Supported Models (experimental)
-
-
-
-* Qwen Image 2.1 (Turbo)
-
-* MOSS Image - see [discussion](https://github.com/Acly/krita-ai-diffusion/discussions/2691) for model downloads
-
-
-
-## Changes since v2.0.0-beta
-
-* Added setting to hide the preview reel - when hidden there is a simple button that shows job count and cancels them
-
-* Reduced minimum height of generation docker 
-
-* Shift+Click on the "Generate" button queues 10 jobs
-
-* Prevent preview reel from modifying the canvas while a dialog (like a filter) is open
-
-* Fixed style selection via the drop down not working in edit mode #2704
-
-* Managed server installation now downloads missing models (eg. the new PLKSR upscalers) #2694 
-
-* Custom graph: fixed assertion when using "Krita Selection" node
-
-* Lower minimum sampler step count for modern sampler presets (changed from 3/4 -> 2)
-
-
-
-## Changes since v1.54.0
-
-* Changed default upscale model to PLKSR (replaces both ESRGAN and OmniSR)
-
-* Added German translation #2186
-
-* Fixed performance issues on MacOS #2616 #2626
-
-* Fixed control layer and custom graph parameters not being loaded correctly from new documents #2621 
-
-* Fixed errors when closing the document while the plugin is active #2598
-
-* Fixed generation timestamps not being stored in documents #2651 
-
-* Fixed missing alpha support for tiled upscale
-
-* Fixed managed server installation hanging because tasks were collected before completion
-
-* Fixed various resize issues with region text boxes #2527
-
-* Fixed seed input box claming some values to 0
-
-* Show a warning when a model doesn''t support regions
-
-* **Removed** "Focus" option in custom inpaint settings
-
-* **Removed** "Live Recording" feature
-
-* **Removed** DirectML support
-
-* **Removed** "Qwen Image Layered" support
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (333, 81, 'v2.0.1', 'https://github.com/Acly/krita-ai-diffusion/releases/tag/v2.0.1', '2026-12-13 11:25:09.000000', '2026-12-14 11:21:11.282352', '## [Download krita_ai_diffusion-2.0.1.zip](https://github.com/Acly/krita-ai-diffusion/releases/download/v2.0.1/krita_ai_diffusion-2.0.1.zip)
+
+**For Krita 6** (recommended: Krita 6.0.5 - [download from krita.org](https://krita.org/en/posts/2026/krita-5.3.5-released/#krita-605))
+
+## UI Overhaul
+Check the [**v2 migration guide**](https://docs.interstice.cloud/v2-migration/) for a detailed list of changes.
+
+<img width="416" height="428" alt="release-2 0 0-ui" src="https://github.com/user-attachments/assets/b8ec5d4d-022c-4da4-a59c-ef2e061122b2" />
+
+#### Context and target area preview
+- Located next to the "Generate" button
+- Shows a preview of what the AI sees and which area will be modified.
+- Click to tweak padding, transition zone, or supply a custom context area
+
+#### Live mode
+* No longer a separate workspace, click the "Live" button next to "Generate" to start
+* Live preview window is a separate docker (can be placed and resized freely)
+* Live view can now be panned, zoomed, or set to track the main canvas
+
+#### Result reel and image history
+- New widget for quick preview & adding outputs as layers
+- Click in-progress or queued thumbnails to cancel jobs
+- Right-click results to manage, or choose "Open History" to browse
+- History is a separate docker with favorites, search, filter and sorting
+
+#### Generate & Edit
+- Toggle between Generate and Edit via the button on top of the prompt box
+- Prompts are separate, but regions and reference images are shared
+
+#### Control layers and LoRA
+- New control layer UI with thumbnails - click to show advanced settings
+- LoRA can now be added from the main generation UI 
+- civitai.com integration for LoRA info (can be disabled in settings)
+
+## New Supported Models (experimental)
+
+* Qwen Image 2.1 (Turbo)
+* MOSS Image - see [discussion](https://github.com/Acly/krita-ai-diffusion/discussions/2691) for model downloads
+
+## Changes since v2.0.0-beta
+* Added setting to hide the preview reel - when hidden there is a simple button that shows job count and cancels them
+* Reduced minimum height of generation docker 
+* Shift+Click on the "Generate" button queues 10 jobs
+* Prevent preview reel from modifying the canvas while a dialog (like a filter) is open
+* Fixed style selection via the drop down not working in edit mode #2704
+* Managed server installation now downloads missing models (eg. the new PLKSR upscalers) #2694 
+* Custom graph: fixed assertion when using "Krita Selection" node
+* Lower minimum sampler step count for modern sampler presets (changed from 3/4 -> 2)
+
+## Changes since v1.54.0
+* Changed default upscale model to PLKSR (replaces both ESRGAN and OmniSR)
+* Added German translation #2186
+* Fixed performance issues on MacOS #2616 #2626
+* Fixed control layer and custom graph parameters not being loaded correctly from new documents #2621 
+* Fixed errors when closing the document while the plugin is active #2598
+* Fixed generation timestamps not being stored in documents #2651 
+* Fixed missing alpha support for tiled upscale
+* Fixed managed server installation hanging because tasks were collected before completion
+* Fixed various resize issues with region text boxes #2527
+* Fixed seed input box claming some values to 0
+* Show a warning when a model doesn''t support regions
+* **Removed** "Focus" option in custom inpaint settings
+* **Removed** "Live Recording" feature
+* **Removed** DirectML support
+* **Removed** "Qwen Image Layered" support
 * Disabled 2-pass generation for Krea 2 models');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (334, 41, '3.1.2', 'https://github.com/zobaer53/NoFlix/releases/tag/3.1.2', '2026-12-14 12:39:21.000000', '2026-12-14 17:08:33.031458', '## What''s Changed
 * Brightness and volume sliders, ad pop-up blocking and a steadier update check by @zobaer53 in https://github.com/zobaer53/NoFlix/pull/9
 
 
 **Full Changelog**: https://github.com/zobaer53/NoFlix/compare/3.1.1...3.1.2');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (335, 95, 'v6.0.2', 'https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.2', '2026-12-14 09:33:36.000000', '2026-12-14 17:08:34.124051', '## Ultimate Vocal Remover 6.0.2
-
-
-
-Thank you all so much for the reports and ideas since v6.0.1! This update fixes everything you found this week, and adds a few things you asked for.
-
-
-
-### Fixes
-
-
-
-- **Demucs models list all of their stems** (issue #2485). htdemucs_6s showed only four stems. UVR now reads the stem names from the model file, so every Demucs model lists all of its stems, DrumSep included.
-
-- **SubRoformer models install again.** A model with a long filter (11,000) was refused as an invalid setting.
-
-- **Align Inputs stays lined up when one file runs a little faster or slower.** An official instrumental sometimes runs at a slightly different speed than the song, so the invert worked for a minute and then fell apart. UVR now follows that drift along the whole track. Ordinary pairs come out exactly the same as before.
-
-- **Roformer models show the right Overlap choices.** Only the screen was wrong. Roformer runs always used the right overlap.
-
-- **The model list highlight follows the pointer**, and the row you leave fades out softly instead of staying lit.
-
-- **Help hints wait until the pointer rests** on a control, instead of popping up the moment it passes over.
-
-- **A run that can''t start tells you why** with an error box, instead of doing nothing.
-
-- **Less work for your graphics card.** The banner draws nothing while its lines stand still, with Animate turned off, or while another program is in front (issue #2486). That includes a window you haven''t clicked into yet.
-
-- **Waveforms draw much faster** in Finished Results, Practice, AutoMashup and the range waveform, most of all at 125% and 150% display scale.
-
-- **Safer drive wake before the file box.** UVR wakes a sleeping drive with an audio file only, and notes a slow drive in the log.
-
-
-
-### New
-
-
-
-- **Type the exact time for Set In and Set Out.** Time fields sit beside the two buttons, and you can zoom into the range waveform to place a point exactly.
-
-- **10 new themes:** UVR Ultra Dark and Ultra Light, UVR Obsidian and Obsidian Light, UVR Amber and Amber Light, UVR Cobalt and Cobalt Light, UVR Emerald and Emerald Light.
-
-- **MuScriptor in the Download Center.** It shows with a Sign in tag, and clicking it shows how to get the Audio to MIDI model yourself.
-
-
-
-Everything new is in English, Spanish and French.
-
-
-
-### How to Update
-
-
-
-**Already have v6.0.0 or v6.0.1?** Download the small patch for your build and run it. Your models and settings stay as they are.
-
-
-
-**New to UVR6?** Download the full installer for your graphics card.
-
-
-
-| Build | For | Full installer | Patch |
-
-|---|---|---|---|
-
-| **UVR6** | NVIDIA GeForce GTX 900 series up to RTX 40 series, and computers with no supported graphics card | `UVR_v6.0.2_setup.exe` | `UVR_v6.0.2_patch.exe` |
-
-| **UVR6 for RTX 50 Series** | NVIDIA GeForce RTX 50 series | `UVR_v6.0.2_RTX50_setup.exe` and `UVR_v6.0.2_RTX50_setup-1.bin` | `UVR_v6.0.2_RTX50_patch.exe` |
-
-| **UVR6 for AMD Radeon** | AMD Radeon RX 7000 and RX 9000 series | `UVR_v6.0.2_AMD_setup.exe`, `UVR_v6.0.2_AMD_setup-1.bin` and `UVR_v6.0.2_AMD_setup-2.bin` | `UVR_v6.0.2_AMD_patch.exe` |
-
-| **UVR6 DirectML** | Older AMD Radeon cards and Intel Arc | `UVR_v6.0.2_DirectML_setup.exe` | `UVR_v6.0.2_DirectML_patch.exe` |
-
-
-
-- If an installer comes in more than one file, download all of its files into the same folder, then run the .exe file.
-
-- Not sure which build you have? The patch for the wrong build tells you and changes nothing.
-
-
-
-### Reporting a Problem
-
-
-
-Open Settings, go to General, and press **Save Logs for Support**. Then attach the zip file to a GitHub issue or send it on Discord.
-
-
-
-### Checksums (SHA-256)
-
-
-
-```
-
-19DE993F43BCC4A2440BE0E65E5B334CE8A4A1DE603C19B8C8244EE42D4990B0  UVR_v6.0.2_setup.exe
-
-67A5F55A1F8B714228F21E235C42267B0976E4C538BFAE6C0DE38B443D9A2082  UVR_v6.0.2_patch.exe
-
-BFB928D6C6235072845B9A26FAC4FF4991D6EF61560DDCA97836696F77FA6F76  UVR_v6.0.2_RTX50_setup.exe
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (335, 95, 'v6.0.2', 'https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.2', '2026-12-14 09:33:36.000000', '2026-12-14 17:08:34.124051', '## Ultimate Vocal Remover 6.0.2
+
+Thank you all so much for the reports and ideas since v6.0.1! This update fixes everything you found this week, and adds a few things you asked for.
+
+### Fixes
+
+- **Demucs models list all of their stems** (issue #2485). htdemucs_6s showed only four stems. UVR now reads the stem names from the model file, so every Demucs model lists all of its stems, DrumSep included.
+- **SubRoformer models install again.** A model with a long filter (11,000) was refused as an invalid setting.
+- **Align Inputs stays lined up when one file runs a little faster or slower.** An official instrumental sometimes runs at a slightly different speed than the song, so the invert worked for a minute and then fell apart. UVR now follows that drift along the whole track. Ordinary pairs come out exactly the same as before.
+- **Roformer models show the right Overlap choices.** Only the screen was wrong. Roformer runs always used the right overlap.
+- **The model list highlight follows the pointer**, and the row you leave fades out softly instead of staying lit.
+- **Help hints wait until the pointer rests** on a control, instead of popping up the moment it passes over.
+- **A run that can''t start tells you why** with an error box, instead of doing nothing.
+- **Less work for your graphics card.** The banner draws nothing while its lines stand still, with Animate turned off, or while another program is in front (issue #2486). That includes a window you haven''t clicked into yet.
+- **Waveforms draw much faster** in Finished Results, Practice, AutoMashup and the range waveform, most of all at 125% and 150% display scale.
+- **Safer drive wake before the file box.** UVR wakes a sleeping drive with an audio file only, and notes a slow drive in the log.
+
+### New
+
+- **Type the exact time for Set In and Set Out.** Time fields sit beside the two buttons, and you can zoom into the range waveform to place a point exactly.
+- **10 new themes:** UVR Ultra Dark and Ultra Light, UVR Obsidian and Obsidian Light, UVR Amber and Amber Light, UVR Cobalt and Cobalt Light, UVR Emerald and Emerald Light.
+- **MuScriptor in the Download Center.** It shows with a Sign in tag, and clicking it shows how to get the Audio to MIDI model yourself.
+
+Everything new is in English, Spanish and French.
+
+### How to Update
+
+**Already have v6.0.0 or v6.0.1?** Download the small patch for your build and run it. Your models and settings stay as they are.
+
+**New to UVR6?** Download the full installer for your graphics card.
+
+| Build | For | Full installer | Patch |
+|---|---|---|---|
+| **UVR6** | NVIDIA GeForce GTX 900 series up to RTX 40 series, and computers with no supported graphics card | `UVR_v6.0.2_setup.exe` | `UVR_v6.0.2_patch.exe` |
+| **UVR6 for RTX 50 Series** | NVIDIA GeForce RTX 50 series | `UVR_v6.0.2_RTX50_setup.exe` and `UVR_v6.0.2_RTX50_setup-1.bin` | `UVR_v6.0.2_RTX50_patch.exe` |
+| **UVR6 for AMD Radeon** | AMD Radeon RX 7000 and RX 9000 series | `UVR_v6.0.2_AMD_setup.exe`, `UVR_v6.0.2_AMD_setup-1.bin` and `UVR_v6.0.2_AMD_setup-2.bin` | `UVR_v6.0.2_AMD_patch.exe` |
+| **UVR6 DirectML** | Older AMD Radeon cards and Intel Arc | `UVR_v6.0.2_DirectML_setup.exe` | `UVR_v6.0.2_DirectML_patch.exe` |
+
+- If an installer comes in more than one file, download all of its files into the same folder, then run the .exe file.
+- Not sure which build you have? The patch for the wrong build tells you and changes nothing.
+
+### Reporting a Problem
+
+Open Settings, go to General, and press **Save Logs for Support**. Then attach the zip file to a GitHub issue or send it on Discord.
+
+### Checksums (SHA-256)
+
+```
+19DE993F43BCC4A2440BE0E65E5B334CE8A4A1DE603C19B8C8244EE42D4990B0  UVR_v6.0.2_setup.exe
+67A5F55A1F8B714228F21E235C42267B0976E4C538BFAE6C0DE38B443D9A2082  UVR_v6.0.2_patch.exe
+BFB928D6C6235072845B9A26FAC4FF4991D6EF61560DDCA97836696F77FA6F76  UVR_v6.0.2_RTX50_setup.exe
 6662EEAD9B1B9E7967ECE424509D32713A293CC19062A4294F775C123DF4');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (336, 183, '4.6.2', 'https://github.com/Kunzisoft/KeePassDX/releases/tag/4.6.2', '2026-12-13 12:18:24.000000', '2026-12-15 11:08:25.907801', ' * Fix lock button in notification #2853
-
- * Fix unwanted lock after reload or merge #2852 
-
-
-
-Build Free
-
-MD5 : 1eac15813765a88637911a314e97d908
-
-SHA1 : e0ebab180ebae9761e23c7170c1c0cf31f3fc53d
-
-SHA256 : e56623b8ae5fb618e0c8db4346879ae276391a72e8d106d785d2a10fd4d0bbe0
-
-CRC32 : dadb4a97
-
-
-
-Build Libre
-
-MD5 : fd3c5f9bbd47b70834a7b67699a2b013
-
-SHA1 : 70ceb0c283528a5939068d17339e22ea0a155e9c
-
-SHA256 : cd63cd41cb9aabc35099bdfa19b1f89c54839227e037e7251ef32609513fa4af
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (336, 183, '4.6.2', 'https://github.com/Kunzisoft/KeePassDX/releases/tag/4.6.2', '2026-12-13 12:18:24.000000', '2026-12-15 11:08:25.907801', ' * Fix lock button in notification #2853
+ * Fix unwanted lock after reload or merge #2852 
+
+Build Free
+MD5 : 1eac15813765a88637911a314e97d908
+SHA1 : e0ebab180ebae9761e23c7170c1c0cf31f3fc53d
+SHA256 : e56623b8ae5fb618e0c8db4346879ae276391a72e8d106d785d2a10fd4d0bbe0
+CRC32 : dadb4a97
+
+Build Libre
+MD5 : fd3c5f9bbd47b70834a7b67699a2b013
+SHA1 : 70ceb0c283528a5939068d17339e22ea0a155e9c
+SHA256 : cd63cd41cb9aabc35099bdfa19b1f89c54839227e037e7251ef32609513fa4af
 CRC32 : 5e627055');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (337, 37, 'player@1.59.0', 'https://github.com/nukeop/nuclear/releases/tag/player%401.59.0', '2026-12-13 01:33:30.000000', '2026-12-15 11:08:35.410953', '## What''s New in v1.59.0
 
@@ -6052,353 +6315,184 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 
 > **macOS:** If the app won''t open, run `sudo xattr -r -d com.apple.quarantine /Applications/Nuclear.app` in Terminal.
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (338, 181, 'v3.6.1', 'https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1', '2026-12-15 01:07:18.000000', '2026-12-15 11:08:38.342405', '## paperless-ngx 3.6.1
-
-
-
-### Bug Fixes
-
-
-
-- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
-
-- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
-
-- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
-
-- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
-
-- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
-
-- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
-
-
-
-### Documentation
-
-
-
-- Documentation: remove liblept\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))
-
-
-
-### Dependencies
-
-
-
-- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
-
-
-
-### All App Changes
-
-
-
-<details>
-
-<summary>9 changes</summary>
-
-
-
-- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))
-
-- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))
-
-- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
-
-- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
-
-- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
-
-- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
-
-- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
-
-- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
-
-- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
-
-</details>
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (338, 181, 'v3.6.1', 'https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1', '2026-12-15 01:07:18.000000', '2026-12-15 11:08:38.342405', '## paperless-ngx 3.6.1
+
+### Bug Fixes
+
+- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
+- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
+- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
+- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
+- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
+- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
+
+### Documentation
+
+- Documentation: remove liblept\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))
+
+### Dependencies
+
+- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
+
+### All App Changes
+
+<details>
+<summary>9 changes</summary>
+
+- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))
+- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))
+- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))
+- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))
+- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))
+- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))
+- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))
+- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))
+- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))
+</details>
 ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (339, 300, '5.22.38.0', 'https://github.com/ProtonVPN/android-app/releases/tag/5.22.38.0', '2026-12-15 09:14:17.000000', '2026-12-15 11:08:40.970817', 'What''s new
 Fixed a bug that sometimes required pressing Back twice to exit the app (Android TV)
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (340, 297, 'photos-v1.3.72', 'https://github.com/ente/ente/releases/tag/photos-v1.3.72', '2026-12-14 08:58:41.000000', '2026-12-15 11:08:44.345718', '- Redesigned the map: jump to a country or city, pull up the photos in view, and go to the nearest photos when there are none.
-
-- Added picture in picture for videos on Android.
-
-- Added picture in picture for videos on iOS.
-
-- Added post-quantum encryption to sharing and other flows.
-
-- Added "Require approval" for public album links, so the album owner and admins can review guest uploads before they appear in the album.
-
-- Improved upload review with automatic batch approval and a separate review of photos queued for rejection.
-
-- Redesigned the rows in Backup status to show each file''s progress, failure or completion more clearly.
-
-- Redesigned What''s new as a full-screen story with short demos of the main changes.
-
-- Simplified sign-up. Enter your email first, then set your password after you verify it.
-
-- Added a screen that shows your own photos while Ente gets them ready for the first time. The optional "How did you hear about Ente?" question moved here from sign-up.
-
-- See upload progress when contributing photos and videos to a shared album.
-
-- See download progress when attaching cloud videos from Ente’s Android photo picker.
-
-- Added help for subscription plans, billing, and discounts.
-
-- Redesigned the photo access screen shown when you continue without an account.
-
-- Made "Free up device space" much faster on Android 11+ and fixed it getting stuck on "Loading..." when deleting large batches.
-
-- Improved HEIC viewing for Android devices.
-
-- Large JPEG photos now open faster in the viewer.
-
-- Faster first import of large photo libraries, and faster handling of big changes to device albums. (@Wraient)
-
-- Speed up syncing changes to existing photos in large albums. (@Wraient)
-
-- Backing up large videos now uses much less memory, and running out of storage stops the upload with an error instead of leaving it stuck. (@Wraient)
-
-- Reduced local database lock stalls during sync for large photo libraries.
-
-- Photo selection actions now swipe a set at a time, and their sheet moves faster.
-
-- Selecting text in a photo now hides the viewer controls, so text near the edges is easy to select.
-
-- Ignore swipes that start in the system gesture zones, so the back and home gestures do not also change the photo, open the details sheet, or switch tabs.
-
-- Fixed large uploads encrypting the file again, and filling up device storage, when the storage provider discards a partially uploaded file.
-
-- Fixed backup uploads getting stuck after a preparation or cleanup failure.
-
-- Backup now pauses and shows the low device storage prompt when local database writes run out of space.
-
-- Downloads now report low device storage properly if decryption runs out of space.
-
-- Stopped retrying photos moved to Android''s system trash during backup.
-
-- Fixed a flash that turned thumbnails gray as uploads finished in Backup status.
-
-- Fixed local photo thumbnails and face crops occasionally staying blank when requested simultaneously.
-
-- Counted wrong app-lock PIN and password tries inside the app towards the lock-out.
-
-- Fixed the app-lock countdown after returning from the background.
-
-- Fixed App Lock forgetting its PIN or password after restarting Photos in Local Gallery.
-
-- Fixed the review shield staying out of date after turning album approval on or off.
-
-- Kept the review screen visible while guest uploads loaded and added a retry when loading failed.
-
-- Fixed a cut-off message when adding photos to a public album.
-
-- Fixed Share missing for album admins when selecting albums in the Albums tab.
-
-- Fixed the settings menu opening on its own after you log out and sign in again.
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (340, 297, 'photos-v1.3.72', 'https://github.com/ente/ente/releases/tag/photos-v1.3.72', '2026-12-14 08:58:41.000000', '2026-12-15 11:08:44.345718', '- Redesigned the map: jump to a country or city, pull up the photos in view, and go to the nearest photos when there are none.
+- Added picture in picture for videos on Android.
+- Added picture in picture for videos on iOS.
+- Added post-quantum encryption to sharing and other flows.
+- Added "Require approval" for public album links, so the album owner and admins can review guest uploads before they appear in the album.
+- Improved upload review with automatic batch approval and a separate review of photos queued for rejection.
+- Redesigned the rows in Backup status to show each file''s progress, failure or completion more clearly.
+- Redesigned What''s new as a full-screen story with short demos of the main changes.
+- Simplified sign-up. Enter your email first, then set your password after you verify it.
+- Added a screen that shows your own photos while Ente gets them ready for the first time. The optional "How did you hear about Ente?" question moved here from sign-up.
+- See upload progress when contributing photos and videos to a shared album.
+- See download progress when attaching cloud videos from Ente’s Android photo picker.
+- Added help for subscription plans, billing, and discounts.
+- Redesigned the photo access screen shown when you continue without an account.
+- Made "Free up device space" much faster on Android 11+ and fixed it getting stuck on "Loading..." when deleting large batches.
+- Improved HEIC viewing for Android devices.
+- Large JPEG photos now open faster in the viewer.
+- Faster first import of large photo libraries, and faster handling of big changes to device albums. (@Wraient)
+- Speed up syncing changes to existing photos in large albums. (@Wraient)
+- Backing up large videos now uses much less memory, and running out of storage stops the upload with an error instead of leaving it stuck. (@Wraient)
+- Reduced local database lock stalls during sync for large photo libraries.
+- Photo selection actions now swipe a set at a time, and their sheet moves faster.
+- Selecting text in a photo now hides the viewer controls, so text near the edges is easy to select.
+- Ignore swipes that start in the system gesture zones, so the back and home gestures do not also change the photo, open the details sheet, or switch tabs.
+- Fixed large uploads encrypting the file again, and filling up device storage, when the storage provider discards a partially uploaded file.
+- Fixed backup uploads getting stuck after a preparation or cleanup failure.
+- Backup now pauses and shows the low device storage prompt when local database writes run out of space.
+- Downloads now report low device storage properly if decryption runs out of space.
+- Stopped retrying photos moved to Android''s system trash during backup.
+- Fixed a flash that turned thumbnails gray as uploads finished in Backup status.
+- Fixed local photo thumbnails and face crops occasionally staying blank when requested simultaneously.
+- Counted wrong app-lock PIN and password tries inside the app towards the lock-out.
+- Fixed the app-lock countdown after returning from the background.
+- Fixed App Lock forgetting its PIN or password after restarting Photos in Local Gallery.
+- Fixed the review shield staying out of date after turning album approval on or off.
+- Kept the review screen visible while guest uploads loaded and added a retry when loading failed.
+- Fixed a cut-off message when adding photos to a public album.
+- Fixed Share missing for album admins when selecting albums in the Albums tab.
+- Fixed the settings menu opening on its own after you log out and sign in again.
 - Fixed a blank screen when swiping down on a trackpad to close a photo on iPad.');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (341, 294, 'v26.9.56.21-stable', 'https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.56.21-stable', '2026-12-14 16:26:37.000000', '2026-12-15 11:08:47.746621', NULL);
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (342, 11, 'v0.40.22', 'https://github.com/ollama/ollama/releases/tag/v0.40.22', '2026-12-05 16:41:42.000000', '2026-12-15 17:08:35.281856', '## Conversation paging
-
-
-
-Ollama''s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt.
-
-
-
-Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the [FAQ](https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache).
-
-
-
-
-
-## DeepSeek V4.1 Flash
-
-
-
-DeepSeek''s [deepseek-v4.1-flash](https://ollama.com/library/deepseek-v4.1-flash) is now supported locally in Ollama on Apple hardware. It is a multimodal mixture-of-experts model with a one-million-token context window, and requires at least 300 GB of VRAM.  (512G Mac Studio recommended)
-
-
-
-```sh
-
-ollama run deepseek-v4.1-flash
-
-```
-
-
-
-## What''s Changed
-
-
-
-- Inkling 2 Mini performance improvements on MLX
-
-- Improved concurrency performance for drafting models on MLX
-
-- MLX models now honor stop sequences, ending generation at the first match with
-
-  done reason stop
-
-- The Go SDK and desktop app report an interruption when a chat or generate
-
-  stream ends before done, instead of showing a truncated reply as complete
-
-- `ollama run` now sets thinking levels from the model''s capabilities, so Qwen4
-
-  offers off, low, high, and xhigh
-
-- `ollama launch` with Claude now uses the context size Ollama allocated for
-
-  automatically sized local models
-
-- EmbeddingGemma 2 image embeddings now use the reference 280-token budget,
-
-  improving their similarity to the original model
-
-- Malformed registry responses can no longer crash the server during pull or
-
-  push
-
-- Molmo 3 ends the turn instead of generating to the token limit when a chat
-
-  reply starts a pointing response
-
-- The desktop app''s chat sidebar opens immediately with long histories
-
-- Added B300 (sm103) support to the Windows CUDA build, and updated MLX and
-
-  llama.cpp
-
-
-
-**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (342, 11, 'v0.40.22', 'https://github.com/ollama/ollama/releases/tag/v0.40.22', '2026-12-05 16:41:42.000000', '2026-12-15 17:08:35.281856', '## Conversation paging
+
+Ollama''s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt.
+
+Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the [FAQ](https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache).
+
+
+## DeepSeek V4.1 Flash
+
+DeepSeek''s [deepseek-v4.1-flash](https://ollama.com/library/deepseek-v4.1-flash) is now supported locally in Ollama on Apple hardware. It is a multimodal mixture-of-experts model with a one-million-token context window, and requires at least 300 GB of VRAM.  (512G Mac Studio recommended)
+
+```sh
+ollama run deepseek-v4.1-flash
+```
+
+## What''s Changed
+
+- Inkling 2 Mini performance improvements on MLX
+- Improved concurrency performance for drafting models on MLX
+- MLX models now honor stop sequences, ending generation at the first match with
+  done reason stop
+- The Go SDK and desktop app report an interruption when a chat or generate
+  stream ends before done, instead of showing a truncated reply as complete
+- `ollama run` now sets thinking levels from the model''s capabilities, so Qwen4
+  offers off, low, high, and xhigh
+- `ollama launch` with Claude now uses the context size Ollama allocated for
+  automatically sized local models
+- EmbeddingGemma 2 image embeddings now use the reference 280-token budget,
+  improving their similarity to the original model
+- Malformed registry responses can no longer crash the server during pull or
+  push
+- Molmo 3 ends the turn instead of generating to the token limit when a chat
+  reply starts a pointing response
+- The desktop app''s chat sidebar opens immediately with long histories
+- Added B300 (sm103) support to the Windows CUDA build, and updated MLX and
+  llama.cpp
+
+**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (343, 29, 'v5.27.1', 'https://github.com/huggingface/transformers/releases/tag/v5.27.1', '2026-12-11 15:38:15.000000', '2026-12-15 17:08:35.630626', '# Patch release v5.27.1
-
-
-
-This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below:
-
-
-
-- Keep the Inkling 2 Loop message gates'' down_proj out of quantization (#51740) by @qgallouedec 
-
-- Move Inkling 2''s relative bias and dynamic conv into named functions (#51374) by @kashif 
-
-- Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756) by @qgallouedec 
-
-- Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation (#51449) by @Kaif10 
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (343, 29, 'v5.27.1', 'https://github.com/huggingface/transformers/releases/tag/v5.27.1', '2026-12-11 15:38:15.000000', '2026-12-15 17:08:35.630626', '# Patch release v5.27.1
+
+This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below:
+
+- Keep the Inkling 2 Loop message gates'' down_proj out of quantization (#51740) by @qgallouedec 
+- Move Inkling 2''s relative bias and dynamic conv into named functions (#51374) by @kashif 
+- Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756) by @qgallouedec 
+- Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation (#51449) by @Kaif10 
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (344, 4, 'v1.19.1', 'https://github.com/localsend/localsend/releases/tag/v1.19.1', '2026-12-12 13:22:09.000000', '2026-12-15 17:08:39.539290', 'Contains crucial bug fixes and QoL changes for Android TV.
-
-
-
-- feat: show a banner in the receive tab instead of a popup for what''s new after an update (@Tienisto)
-
-- feat(android): draw a focus ring around the focused control on TV (@Tienisto)
-
-- security: verify the saved fingerprint when sending to a favorite device (@Tienisto)
-
-- security: limit the size of JSON request bodies to prevent memory exhaustion (@Tienisto)
-
-- perf: stop the rotating logo animation when idle, covered or in background (@juanjomurillo12)
-
-- fix: show loading indicator while importing a large file selection from "Send to" or launch arguments (@zhangkom)
-
-- fix: keep multicast discovery working on old kernels without `SO_REUSEPORT` (@k6G52m4Dz75W)
-
-- fix: remove dead Ko-fi donate button (@Bittu-the-coder)
-
-- fix(cli): remove the file of an upload that did not complete (@imeerkhurram)
-
-- fix(android): navigation fixes for TV (@Tienisto)
-
-- fix(linux): drag and drop from Dolphin and other portal-based file managers adds no files (@mehmetbahadirgungor)
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (344, 4, 'v1.19.1', 'https://github.com/localsend/localsend/releases/tag/v1.19.1', '2026-12-12 13:22:09.000000', '2026-12-15 17:08:39.539290', 'Contains crucial bug fixes and QoL changes for Android TV.
+
+- feat: show a banner in the receive tab instead of a popup for what''s new after an update (@Tienisto)
+- feat(android): draw a focus ring around the focused control on TV (@Tienisto)
+- security: verify the saved fingerprint when sending to a favorite device (@Tienisto)
+- security: limit the size of JSON request bodies to prevent memory exhaustion (@Tienisto)
+- perf: stop the rotating logo animation when idle, covered or in background (@juanjomurillo12)
+- fix: show loading indicator while importing a large file selection from "Send to" or launch arguments (@zhangkom)
+- fix: keep multicast discovery working on old kernels without `SO_REUSEPORT` (@k6G52m4Dz75W)
+- fix: remove dead Ko-fi donate button (@Bittu-the-coder)
+- fix(cli): remove the file of an upload that did not complete (@imeerkhurram)
+- fix(android): navigation fixes for TV (@Tienisto)
+- fix(linux): drag and drop from Dolphin and other portal-based file managers adds no files (@mehmetbahadirgungor)
+
 [Full Changelog](https://github.com/localsend/localsend/blob/main/app/assets/CHANGELOG.md)');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (345, 22, 'v0.49.0', 'https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0', '2026-12-15 01:20:26.000000', '2026-12-15 17:08:40.242995', '## Highlights
-
-* ACE Music V1 Flash
-
-* Seemless Tiling nodes that work on many modern models to generate seemless textures. Use the "Seemless Tiling" and "Seemless Tiling (VAE)" nodes. Supported model families: Flux, Ideogram, Krea, MOSS, Qwen Image, Z image, Minimax Image.
-
-* Spark attention now works on GPUs as old as the 20 and 16 series. If you don''t know what spark attention is try the "Model Sparse Attention" node in your favourite video workflow and enjoy the speed boost at the cost of some quality.
-
-* Various fixes, improvements and optimizations.
-
-
-
-## What''s Changed
-
-* Update workflow templates to v0.11.131 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18332
-
-* Make SaveLoRA report its saved file and fix its file numbering by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18341
-
-* Temporary workaround for turing GPUs crashing in ideogram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18347
-
-* Fix lint issue. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18348
-
-* Bump comfyui-frontend-package to 1.61.17 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18239
-
-* [Partner Nodes] feat(BFL): add FLUX 3.1 Video nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18352
-
-* [Partner Nodes] feat(Meshy): add Edit Model and Rigging Check nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18312
-
-* Update workflow templates to v0.11.132 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18360
-
-* Remove accidentally included files by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18355
-
-* Free sampler step tensors earlier by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18354
-
-* Fix regression with PH3 image. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18368
-
-* Add CUDA  graphs for LTXAV, Qwen Image 2.1 and Krea2 (CORE-650) by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/17964
-
-* [Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18374
-
-* Support ACE Music V1 Flash by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18379
-
-* Update workflow templates to v0.11.133 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18380
-
-* Revert "[Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes" by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18383
-
-* Add tags to SaveLoRA output by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18382
-
-* Fix ace music crash on low vram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18385
-
-* Update workflow templates to v0.11.134 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18384
-
-* Increase loop_depth maximum from 3 to 20 in ace music nodes. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18386
-
-* [Partner Nodes] feat(Meshy): move nodes to Meshy API v2 and Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18372
-
-* Support Direct3D-V3-1.1 by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18397
-
-* Fix SAM3 Detect node not detecting faces properly by @ryukbk in https://github.com/Comfy-Org/ComfyUI/pull/18394
-
-* Avoid useless weight dequantization in some cases. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18415
-
-* Fix comfy kitchen attention crash on ace music model. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18428
-
-* Update comfy-kitchen to v0.2.44 by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18436
-
-* Revert "Temporary workaround for turing GPUs crashing in ideogram." by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18437
-
-* Require cudaMallocAsync for diffusion graphs by @0xDELUXA in https://github.com/Comfy-Org/ComfyUI/pull/18375
-
-* [Partner Nodes] feat(Meshy): add T3 Preview to the Smart Topology nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18423
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (345, 22, 'v0.49.0', 'https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0', '2026-12-15 01:20:26.000000', '2026-12-15 17:08:40.242995', '## Highlights
+* ACE Music V1 Flash
+* Seemless Tiling nodes that work on many modern models to generate seemless textures. Use the "Seemless Tiling" and "Seemless Tiling (VAE)" nodes. Supported model families: Flux, Ideogram, Krea, MOSS, Qwen Image, Z image, Minimax Image.
+* Spark attention now works on GPUs as old as the 20 and 16 series. If you don''t know what spark attention is try the "Model Sparse Attention" node in your favourite video workflow and enjoy the speed boost at the cost of some quality.
+* Various fixes, improvements and optimizations.
+
+## What''s Changed
+* Update workflow templates to v0.11.131 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18332
+* Make SaveLoRA report its saved file and fix its file numbering by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18341
+* Temporary workaround for turing GPUs crashing in ideogram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18347
+* Fix lint issue. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18348
+* Bump comfyui-frontend-package to 1.61.17 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18239
+* [Partner Nodes] feat(BFL): add FLUX 3.1 Video nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18352
+* [Partner Nodes] feat(Meshy): add Edit Model and Rigging Check nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18312
+* Update workflow templates to v0.11.132 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18360
+* Remove accidentally included files by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18355
+* Free sampler step tensors earlier by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18354
+* Fix regression with PH3 image. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18368
+* Add CUDA  graphs for LTXAV, Qwen Image 2.1 and Krea2 (CORE-650) by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/17964
+* [Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18374
+* Support ACE Music V1 Flash by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18379
+* Update workflow templates to v0.11.133 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18380
+* Revert "[Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes" by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18383
+* Add tags to SaveLoRA output by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18382
+* Fix ace music crash on low vram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18385
+* Update workflow templates to v0.11.134 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18384
+* Increase loop_depth maximum from 3 to 20 in ace music nodes. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18386
+* [Partner Nodes] feat(Meshy): move nodes to Meshy API v2 and Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18372
+* Support Direct3D-V3-1.1 by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18397
+* Fix SAM3 Detect node not detecting faces properly by @ryukbk in https://github.com/Comfy-Org/ComfyUI/pull/18394
+* Avoid useless weight dequantization in some cases. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18415
+* Fix comfy kitchen attention crash on ace music model. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18428
+* Update comfy-kitchen to v0.2.44 by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18436
+* Revert "Temporary workaround for turing GPUs crashing in ideogram." by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18437
+* Require cudaMallocAsync for diffusion graphs by @0xDELUXA in https://github.com/Comfy-Org/ComfyUI/pull/18375
+* [Partner Nodes] feat(Meshy): add T3 Preview to the Smart Topology nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18423
 * Update embedded docs to v0.5.20 by @comfyui-wiki in https:/');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (346, 108, 'v1.113.5', 'https://github.com/BerriAI/litellm/releases/tag/v1.113.5', '2026-12-15 04:05:24.000000', '2026-12-15 17:08:44.301571', '## Verify this release
 
@@ -6433,100 +6527,53 @@ Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litel
 
 Backport #57777 · Backport #58459 · Backport #58605 · Backport #58635 · [Full changelog](https://github.com/BerriAI/litellm/compare/v1.113.4...v1.113.5)
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (347, 107, 'v0.1.935-beta', 'https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta', '2026-12-15 12:08:34.000000', '2026-12-16 17:08:30.468031', 'Unsloth now supports **[DeepSeek-V4.1-Flash-1214](https://unsloth.ai/docs/models/deepseek-v4.1-flash)** fast inference with automatic MoE + engram offloading. We also have a redesigned composer `+` menu with search, custom ordering, and in-chat image generation. Also new: Assistants, multi-model group chats, Ideogram 4.6 dev, QAT distillation, DSpark drafters, and faster FLUX.3 Klein and MiniMax-H3.
-
-
-
-<img width="500" alt="new menu" src="https://unsloth.ai/docs/~gitbook/image?url=https%3A%2F%2F3215535692-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FxhOjnexMCB3dmuQFQ2Zq%252Fuploads%252FUfUSi6ktWgYxHqOFZthv%252FUnsloth-Winter-Glass-Prefilled-12s.gif%3Falt%3Dmedia%26token%3D4a41d1bd-8c89-45e5-87db-615047d0274d&width=768&dpr=3&quality=100&sign=e4221fd5f73363ee99706b8625876e37&sv=3" />
-
-
-
-## Highlights
-
-
-
-* **DeepSeek-V4.1-Flash-1214:** Run locally from 64 GB RAM + VRAM with Engram on SSD - [Guide](https://unsloth.ai/docs/models/deepseek-v4.1-flash) · [GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF)
-
-* **Redesigned composer `+` menu:** Sections, search, show/hide toggles, custom ordering, quick MCP access, `Cmd+U` file attach, and **Create image** straight from chat without switching off your active chat model.
-
-* **Assistants:** Dedicated page for reusable task helpers with templates, custom chat defaults, and preferred models.
-
-* **Ideogram 4.6 dev + faster diffusion:** FLUX.3 Klein up to 36% faster on 2xT4; MiniMax-H3-Image cold encode on RX 7900 XTX cut from 195s to 0.6s.
-
-
-
-## DeepSeek-V4.1-Flash-1214
-
-
-
-Adds parallel tool calling and desktop computer use (Terminal-Bench 4.1: 39.2 → 61.1; OSWorld V2.1: 74.9 → 83.3).
-
-
-
-* Run `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` from 64 GB RAM + VRAM and 233 GB SSD by streaming the 110 GB Engram table from disk.
-
-* Updated Ulysses support for the `transformers 5.26+` V4 compressor API with `einsum` indexer scoring.
-
-
-
-## Assistants
-
-* Build reusable task helpers with custom chat defaults on their own dedicated page.
-
-* Start quickly from the template gallery with rounded icons and one-line summaries.
-
-* Assign each assistant its own or preferred model to answer with.
-
-
-
-## Chat
-
-* **Characters:** Mix models per character in group chats, plus CCv3 macro support.
-
-* **Scheduled tasks:** Custom repeats, time zones, end dates, plus Code, Skills, and Computer use.
-
-* **Translate & Data Recipes:** Translate settings sidebar (Markdown preview, scroll sync, two-way, sampling) and an AI image block in Data Recipes.
-
-* **Memory & controls:** Prompt-cache-safe recall, cloud model memory read/edit, and **Eject** to cancel preparing loads.
-
-* **MLX & CLI:** GGUF tool-loop parity and `repo:QUANT` CLI loads without Studio.
-
-* **Reliability:** Resumable Xet downloads and Desktop updater hang fix.
-
-
-
-## Chat performance
-
-
-
-* **Qwen4 memory:** Resident KV window above 32K (`UNSLOTH_KV_RESIDENT=0` disables), prioritized expert cache on 32 GB hosts, and `f16` KV kept at 64K on ROCm.
-
-* **Windows & Vulkan:** Keeps 2 GiB free on 16 GB+ Windows CUDA cards to prevent WDDM spill; Vulkan iGPUs keep layers on GPU.
-
-* **Caching & loads:** Drafters preserve context on prompt-cache hits, alongside faster GGUF metadata and vocab loading.
-
-
-
-## Images + video
-
-
-
-* **Ideogram 4.6 dev:** `bf16`, `fp8`, and `nf4` support with reference edits and JSON caption guidance.
-
-* **FLUX.3 Klein:** Up to 36% faster renders above 1024px on 2xT4; 9% faster with 4 GiB less VRAM on AMD `gfx1151` via Auto `int8`.
-
-* **MiniMax-H3:** RX 7900 XTX cold encode down from 195s to 0.6s, 28% faster T4 VAE decode, and 2.6x faster Ref2VA staging.
-
-* **LTX-2.5 & hardware:** Streaming text encoder under Balanced, RTX Spark (`sm_121`) VAE strip decode, and Qwen-Image-2.1 INT8 attention on RX 7900 XTX / 9060 XT.
-
-
-
-## Training
-
-
-
-* **QAT & DSpark:** `qat_distill` controls in Studio, QAT-scheme exports, and post-finetune Qwen3 DSpark drafter training.
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (347, 107, 'v0.1.935-beta', 'https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta', '2026-12-15 12:08:34.000000', '2026-12-16 17:08:30.468031', 'Unsloth now supports **[DeepSeek-V4.1-Flash-1214](https://unsloth.ai/docs/models/deepseek-v4.1-flash)** fast inference with automatic MoE + engram offloading. We also have a redesigned composer `+` menu with search, custom ordering, and in-chat image generation. Also new: Assistants, multi-model group chats, Ideogram 4.6 dev, QAT distillation, DSpark drafters, and faster FLUX.3 Klein and MiniMax-H3.
+
+<img width="500" alt="new menu" src="https://unsloth.ai/docs/~gitbook/image?url=https%3A%2F%2F3215535692-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FxhOjnexMCB3dmuQFQ2Zq%252Fuploads%252FUfUSi6ktWgYxHqOFZthv%252FUnsloth-Winter-Glass-Prefilled-12s.gif%3Falt%3Dmedia%26token%3D4a41d1bd-8c89-45e5-87db-615047d0274d&width=768&dpr=3&quality=100&sign=e4221fd5f73363ee99706b8625876e37&sv=3" />
+
+## Highlights
+
+* **DeepSeek-V4.1-Flash-1214:** Run locally from 64 GB RAM + VRAM with Engram on SSD - [Guide](https://unsloth.ai/docs/models/deepseek-v4.1-flash) · [GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF)
+* **Redesigned composer `+` menu:** Sections, search, show/hide toggles, custom ordering, quick MCP access, `Cmd+U` file attach, and **Create image** straight from chat without switching off your active chat model.
+* **Assistants:** Dedicated page for reusable task helpers with templates, custom chat defaults, and preferred models.
+* **Ideogram 4.6 dev + faster diffusion:** FLUX.3 Klein up to 36% faster on 2xT4; MiniMax-H3-Image cold encode on RX 7900 XTX cut from 195s to 0.6s.
+
+## DeepSeek-V4.1-Flash-1214
+
+Adds parallel tool calling and desktop computer use (Terminal-Bench 4.1: 39.2 → 61.1; OSWorld V2.1: 74.9 → 83.3).
+
+* Run `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` from 64 GB RAM + VRAM and 233 GB SSD by streaming the 110 GB Engram table from disk.
+* Updated Ulysses support for the `transformers 5.26+` V4 compressor API with `einsum` indexer scoring.
+
+## Assistants
+* Build reusable task helpers with custom chat defaults on their own dedicated page.
+* Start quickly from the template gallery with rounded icons and one-line summaries.
+* Assign each assistant its own or preferred model to answer with.
+
+## Chat
+* **Characters:** Mix models per character in group chats, plus CCv3 macro support.
+* **Scheduled tasks:** Custom repeats, time zones, end dates, plus Code, Skills, and Computer use.
+* **Translate & Data Recipes:** Translate settings sidebar (Markdown preview, scroll sync, two-way, sampling) and an AI image block in Data Recipes.
+* **Memory & controls:** Prompt-cache-safe recall, cloud model memory read/edit, and **Eject** to cancel preparing loads.
+* **MLX & CLI:** GGUF tool-loop parity and `repo:QUANT` CLI loads without Studio.
+* **Reliability:** Resumable Xet downloads and Desktop updater hang fix.
+
+## Chat performance
+
+* **Qwen4 memory:** Resident KV window above 32K (`UNSLOTH_KV_RESIDENT=0` disables), prioritized expert cache on 32 GB hosts, and `f16` KV kept at 64K on ROCm.
+* **Windows & Vulkan:** Keeps 2 GiB free on 16 GB+ Windows CUDA cards to prevent WDDM spill; Vulkan iGPUs keep layers on GPU.
+* **Caching & loads:** Drafters preserve context on prompt-cache hits, alongside faster GGUF metadata and vocab loading.
+
+## Images + video
+
+* **Ideogram 4.6 dev:** `bf16`, `fp8`, and `nf4` support with reference edits and JSON caption guidance.
+* **FLUX.3 Klein:** Up to 36% faster renders above 1024px on 2xT4; 9% faster with 4 GiB less VRAM on AMD `gfx1151` via Auto `int8`.
+* **MiniMax-H3:** RX 7900 XTX cold encode down from 195s to 0.6s, 28% faster T4 VAE decode, and 2.6x faster Ref2VA staging.
+* **LTX-2.5 & hardware:** Streaming text encoder under Balanced, RTX Spark (`sm_121`) VAE strip decode, and Qwen-Image-2.1 INT8 attention on RX 7900 XTX / 9060 XT.
+
+## Training
+
+* **QAT & DSpark:** `qat_distill` controls in Studio, QAT-scheme exports, and post-finetune Qwen3 DSpark drafter training.
 * **INT8 LoRA & ROCm:** Fused INT8 LoRA epi');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (348, 143, 'v1.5.2', 'https://github.com/makeplane/plane/releases/tag/v1.5.2', '2026-12-15 16:20:30.000000', '2026-12-16 17:08:31.279850', '### ✨ Features
 
@@ -6607,148 +6654,78 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 * Modules - Improvements to the settings API (custom settings, watchable setting values, ability to set settings) ([#34943](https://github.com/element-hq/element-web/pull/34943)). Contributed by @MidhunSureshR.
 * Add labs flag to sanitise uploaded media ([#35639](https://github.com/element-hq/element-web/pull/35639)). Contributed by @t3chguy.
 * Show the recovery key completion screen in the encryption settings ([#35931](https://github.com/element-hq/element-web/pull/35931)). Contri');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (350, 179, 'v3.6.1', 'https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1', '2026-12-13 23:18:26.000000', '2026-12-16 17:08:32.137558', 'Quick hotfix for the following bugs:
-
-- Windows desktop printing bug
-
-- Server: OAuth/OIDC sign-ins failing with "no token received" plus better logs
-
-
-
-In case you missed the bigger release, 3.6.0 was a good one! It brought:
-
-- A brand new PDF accessibility tool to check PDFs against PDF/UA and fix and tag them right in the viewer
-
-- Team plan pricing is now $1 per user per month, so you only pay for the users you need
-
-- Completely redesigned certificate signing, with auto-placement into signature boxes and a new visible signature stamp
-
-- Advanced hardware signing with smart cards (PIV/CAC), USB security keys, macOS Keychain and the Windows certificate store
-
-- Lots of UI improvements, and much smaller Docker images (standard image down from roughly 1,075MB to 693MB compressed)
-
-
-
-Check out the full 3.6.0 release notes here
-
-https://github.com/Stirling-Tools/Stirling-PDF/releases#release-v3.6.0
-
-
-
-
-
-## What''s Changed
-
-### Bug Fixes
-
-* Fix Windows double-click printing PDFs instead of opening them (3.6.1) by @Frooodle in https://github.com/Stirling-Tools/Stirling-PDF/pull/9306
-
-* Log what the identity provider sent when an OAuth token exchange fails by @Frooodle in https://github.com/Stirling-Tools/Stirling-PDF/pull/9222
-
-
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (350, 179, 'v3.6.1', 'https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1', '2026-12-13 23:18:26.000000', '2026-12-16 17:08:32.137558', 'Quick hotfix for the following bugs:
+- Windows desktop printing bug
+- Server: OAuth/OIDC sign-ins failing with "no token received" plus better logs
+
+In case you missed the bigger release, 3.6.0 was a good one! It brought:
+- A brand new PDF accessibility tool to check PDFs against PDF/UA and fix and tag them right in the viewer
+- Team plan pricing is now $1 per user per month, so you only pay for the users you need
+- Completely redesigned certificate signing, with auto-placement into signature boxes and a new visible signature stamp
+- Advanced hardware signing with smart cards (PIV/CAC), USB security keys, macOS Keychain and the Windows certificate store
+- Lots of UI improvements, and much smaller Docker images (standard image down from roughly 1,075MB to 693MB compressed)
+
+Check out the full 3.6.0 release notes here
+https://github.com/Stirling-Tools/Stirling-PDF/releases#release-v3.6.0
+
+
+## What''s Changed
+### Bug Fixes
+* Fix Windows double-click printing PDFs instead of opening them (3.6.1) by @Frooodle in https://github.com/Stirling-Tools/Stirling-PDF/pull/9306
+* Log what the identity provider sent when an OAuth token exchange fails by @Frooodle in https://github.com/Stirling-Tools/Stirling-PDF/pull/9222
+
+
 **Full Changelog**: https://github.com/Stirling-Tools/Stirling-PDF/compare/v3.6.0...v3.6.1');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (351, 124, 'v11.7', 'https://github.com/ILIAS-eLearning/ILIAS/releases/tag/v11.7', '2026-12-15 14:24:56.000000', '2026-12-16 17:08:36.287377', 'Maintenance release for ILIAS 11.
-
-More information about the release at https://docu.ilias.de/go/pg/230470_35. This release contains security fixes. For more information, please visit the security blog at https://docu.ilias.de/go/blog/15821/966. It is recommended to update your software to the latest version.
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (351, 124, 'v11.7', 'https://github.com/ILIAS-eLearning/ILIAS/releases/tag/v11.7', '2026-12-15 14:24:56.000000', '2026-12-16 17:08:36.287377', 'Maintenance release for ILIAS 11.
+More information about the release at https://docu.ilias.de/go/pg/230470_35. This release contains security fixes. For more information, please visit the security blog at https://docu.ilias.de/go/blog/15821/966. It is recommended to update your software to the latest version.
+
 Please use only the files ILIAS-11.7.tar.gz or ILIAS-11.7.zip for download and installing ILIAS and ignore the files offered by GitHub (called ''Source Code'') to prevent problems with composer.');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (352, 33, 'v1.11', 'https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11', '2026-12-16 12:01:17.000000', '2026-12-16 17:08:39.628782', '![BitChord banner](https://raw.githubusercontent.com/kushagrasinghx/BitChord/main/Banner.png)
-
-
-
-## Top Features
-
-
-
-- Karaoke: turn the vocals down on any song and sing along, with a vocal slider in the lyrics view. The vocals are separated on your phone, and the model downloads the first time you turn Karaoke on.
-
-- Speed dial: YouTube''s Listen again as a grid at the top of Home.
-
-- Home your way: reorder or hide Home sections, YouTube Music-style category chips, and Find Your Mood shuffles on every launch, with pull to refresh.
-
-- Android Auto, rebuilt: four tabs, sharp cover grids, search and voice that find more, Shuffle for any list, moods and genres under Library > Explore, and it works offline.
-
-- Listen Together in the car: start or join a party from Android Auto, SharePlay-style.
-
-- BitChord Connect: sync playback with BitChord for PC and hand it off between your phone and computer.
-
-- Resonance scrobbling: send your listens to a Resonance server.
-
-- Full Screen Theme: choose Simple or Glassy for the full-screen player, with an optional 4:3 cover.
-
-- New languages: Persian and Swedish.
-
-
-
-## Changelog
-
-
-
-- Bluetooth: auto-play when headphones or a car connect (optional), and a suggestion to switch to LDAC when your headphones offer it but the phone chose AAC.
-
-- Dolby: AC-4 plays on Android''s own Dolby decoder and shows as Dolby Atmos.
-
-- Haptics: feedback for play, pause and track changes, with a switch to turn it off.
-
-- Now Playing: a Keep screen on setting and an option to hide the player''s handle.
-
-- Queue: redesigned header and playback controls, an AutoMix toggle, refreshed repeat icons, and clearer AutoPlay behaviour while repeating.
-
-- Player: the queue button shows shuffle and repeat, smoother lyric preview animations, and a tighter gap when the lyrics preview is off.
-
-- Addons: proxy support, plain-HTTP addons on your local network, and video audio rows resolved through installed addons.
-
-- Settings: replace videos with the fastest matching song, and an option to turn off artists'' looping videos.
-
-- Playlists: song suggestions for every playlist you can add to, and Download all gets the whole playlist.
-
-- Recommendations: Top Picks learns which artists you like and rotates.
-
-- Lyrics share: smoother line changes, an animated instrumental-break dot, a progress percentage, and better Hindi, Arabic and Hebrew rendering.
-
-- Lyrics: correct right-to-left alignment, escaped punctuation decoded, and LRC duet tags no longer shown as lyrics.
-
-- History: Remove from history works again.
-
-- Listen Together: leaving a party ends that device''s control, and remove and reorder act on the right copy of a song queued twice.
-
-- Last.fm: sign in through Last.fm''s own page, and Replay genres come from MusicBrainz.
-
-- Spotify: in-app sign-in gets past the email step again, and imports no longer drop batches of 50 songs.
-
-- Replay: top songs are ranked by time and plays, and podcasts stay off the charts.
-
-- Android TV: Explore loads when opened, and updates come from the newest release that ships a TV APK.
-
-- Updates: an in-app download keeps going through clearing the cache and can resume.
-
-- Lower memory use for AutoMix.
-
-- General stability fixes across the app.
-
-
-
-Full list of changes: https://github.com/kushagrasinghx/BitChord/pull/2408
-
-
-
-## Install
-
-
-
-**Android** (8.0 / API 26+): installs straight over v1.10.1 with the same signing key, or updates from inside the app. Not sure which APK to take? Use the universal `BitChord-v1.11.apk`. The smaller ones are `arm64-v8a` (most phones), `armeabi-v7a` (old 32-bit phones) and `x86_64` (emulators, Chromebooks).
-
-
-
-**Android TV / Google TV / Fire TV** (8.0 / API 26+): installs over v1.10.1 TV, or updates from inside the app. Use the universal `BitChordTV-v1.11.apk`, or the smaller `BitChordTV-v1.11_armeabi-v7a.apk`, which suits most TVs and streaming sticks (`arm64-v8a` for newer boxes like the Shield or Chromecast with Google TV).
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (352, 33, 'v1.11', 'https://github.com/kushagrasinghx/BitChord/releases/tag/v1.11', '2026-12-16 12:01:17.000000', '2026-12-16 17:08:39.628782', '![BitChord banner](https://raw.githubusercontent.com/kushagrasinghx/BitChord/main/Banner.png)
+
+## Top Features
+
+- Karaoke: turn the vocals down on any song and sing along, with a vocal slider in the lyrics view. The vocals are separated on your phone, and the model downloads the first time you turn Karaoke on.
+- Speed dial: YouTube''s Listen again as a grid at the top of Home.
+- Home your way: reorder or hide Home sections, YouTube Music-style category chips, and Find Your Mood shuffles on every launch, with pull to refresh.
+- Android Auto, rebuilt: four tabs, sharp cover grids, search and voice that find more, Shuffle for any list, moods and genres under Library > Explore, and it works offline.
+- Listen Together in the car: start or join a party from Android Auto, SharePlay-style.
+- BitChord Connect: sync playback with BitChord for PC and hand it off between your phone and computer.
+- Resonance scrobbling: send your listens to a Resonance server.
+- Full Screen Theme: choose Simple or Glassy for the full-screen player, with an optional 4:3 cover.
+- New languages: Persian and Swedish.
+
+## Changelog
+
+- Bluetooth: auto-play when headphones or a car connect (optional), and a suggestion to switch to LDAC when your headphones offer it but the phone chose AAC.
+- Dolby: AC-4 plays on Android''s own Dolby decoder and shows as Dolby Atmos.
+- Haptics: feedback for play, pause and track changes, with a switch to turn it off.
+- Now Playing: a Keep screen on setting and an option to hide the player''s handle.
+- Queue: redesigned header and playback controls, an AutoMix toggle, refreshed repeat icons, and clearer AutoPlay behaviour while repeating.
+- Player: the queue button shows shuffle and repeat, smoother lyric preview animations, and a tighter gap when the lyrics preview is off.
+- Addons: proxy support, plain-HTTP addons on your local network, and video audio rows resolved through installed addons.
+- Settings: replace videos with the fastest matching song, and an option to turn off artists'' looping videos.
+- Playlists: song suggestions for every playlist you can add to, and Download all gets the whole playlist.
+- Recommendations: Top Picks learns which artists you like and rotates.
+- Lyrics share: smoother line changes, an animated instrumental-break dot, a progress percentage, and better Hindi, Arabic and Hebrew rendering.
+- Lyrics: correct right-to-left alignment, escaped punctuation decoded, and LRC duet tags no longer shown as lyrics.
+- History: Remove from history works again.
+- Listen Together: leaving a party ends that device''s control, and remove and reorder act on the right copy of a song queued twice.
+- Last.fm: sign in through Last.fm''s own page, and Replay genres come from MusicBrainz.
+- Spotify: in-app sign-in gets past the email step again, and imports no longer drop batches of 50 songs.
+- Replay: top songs are ranked by time and plays, and podcasts stay off the charts.
+- Android TV: Explore loads when opened, and updates come from the newest release that ships a TV APK.
+- Updates: an in-app download keeps going through clearing the cache and can resume.
+- Lower memory use for AutoMix.
+- General stability fixes across the app.
+
+Full list of changes: https://github.com/kushagrasinghx/BitChord/pull/2408
+
+## Install
+
+**Android** (8.0 / API 26+): installs straight over v1.10.1 with the same signing key, or updates from inside the app. Not sure which APK to take? Use the universal `BitChord-v1.11.apk`. The smaller ones are `arm64-v8a` (most phones), `armeabi-v7a` (old 32-bit phones) and `x86_64` (emulators, Chromebooks).
+
+**Android TV / Google TV / Fire TV** (8.0 / API 26+): installs over v1.10.1 TV, or updates from inside the app. Use the universal `BitChordTV-v1.11.apk`, or the smaller `BitChordTV-v1.11_armeabi-v7a.apk`, which suits most TVs and streaming sticks (`arm64-v8a` for newer boxes like the Shield or Chromecast with Google TV).
+
 **Wear OS** (Wear OS 3+): the watch app ships ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (353, 123, 'v16.8.0', 'https://github.com/frappe/lms/releases/tag/v16.8.0', '2026-12-16 14:59:48.000000', '2026-12-16 17:08:41.770503', '## What''s Changed
 * fix(jobs): wrap a job card''s words whole (backport #3515) by @mergify[bot] in https://github.com/frappe/lms/pull/3517
@@ -6765,123 +6742,65 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 
 
 **Full Changelog**: https://github.com/frappe/lms/compare/v16.7.0...v16.8.0');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (354, 249, 'v0.76.0', 'https://github.com/junegunn/fzf/releases/tag/v0.76.0', '2026-12-14 13:05:08.000000', '2026-12-16 17:08:49.267000', '## Demo
-
-
-
-<img width="1240" height="600" alt="toggle-zoom" src="https://github.com/user-attachments/assets/84f2c521-a27a-441e-ac99-e715e4559883" />
-
-
-
----
-
-
-
-- Added `toggle-zoom` action to switch between the `--height` area and full screen (#4983)
-
-    - Bound to `alt-z` by default
-
-    - Uses the alternate screen, so the content of the original screen is not changed
-
-    - In a floating pane (`--popup` on tmux 3.7 or above, or on Zellij), zooms the pane to the whole window
-
-    - Does nothing in other cases
-
-- Added `--spinner=CHARS` to change the spinner animation and `--no-spinner` to hide it (#4977)
-
-    ```sh
-
-    # Moon phase spinner
-
-    fzf --bind ''start:reload:sleep 10'' --spinner 🌑🌒🌓🌔🌕🌖🌗🌘
-
-
-
-    # Hide the spinner but keep its space
-
-    fzf --bind ''start:reload:sleep 10'' --spinner '' ''
-
-
-
-    # Hide the spinner and use its space for the info
-
-    fzf --bind ''start:reload:sleep 10'' --no-spinner
-
-    ```
-
-- A query term with a precomposed character, such as `ü` or a Hangul syllable, now also matches its decomposed form (NFD), and the other way around (#3212)
-
-    - Candidates that mix both forms within the matched text may not match
-
-    - Ranking between NFC and NFD candidates may not be equal
-
-    - `--literal` disables it
-
-- Fixed `--info inline-right:PREFIX` leaving part of the previous output when the info gets shorter (#4953)
-
-- Fixed a one-line picker overwriting the line above it, e.g. `--height=~50%` with inline info and empty input (#4958) (@nhooyr)
-
-- [vim] Fixed the popup window being cropped on Windows when the first redraw after starting the terminal is delayed (#4957) (@FanXiangTM)
-
-- Fixed a character under the cursor being erased on Terminal.app when fzf starts (#4963) (@nhooyr)
-
-- [bash] Fixed CTRL-R showing the oldest history entry with an extra empty line and not removing it as a duplicate (#4962) (@GladTechInfo)
-
-- Fixed Kitty image preview showing nothing in a tmux popup when the image command is wrapped for tmux (#4972) (@jipeng6036-del)
-
-- Fixed mouse clicks selecting the wrong item in `--height` mode after a terminal resize, and mouse input being disabled after CTRL-Z (#4956)
-
-- Fixed input sometimes being echoed by the terminal instead of being read by fzf after resuming from CTRL-Z
-
-- Fixed a key sometimes being handled only after the next key was pressed
-
-- Fixed mouse input not working after a long-running `execute-silent` or `--info-command`, and mouse reporting staying on while fzf was suspended with CTRL-Z in `--height` mode
-
-- Fixed `--preview-window follow` not scrolling to the end when the new preview command takes a while to print its first line
-
-- [fish] Improved CTRL-R and fixed known issues (@bitraid)
-
-    - History is no longer automatically merged on start - shell sessions maintain separate histories
-
-    - Automatic selection/transformation of command list prefix, according to terminal size/resize
-
-    - Fixed wrong or missing syntax highlighting colors for preview and reloaded list on some systems (#4964)
-
-    - Fixed an error when the value of `$fish_color_comment` starts with `#` (#4955)
-
-    - Fixed an error when the cursor is on the first line of a multiline command when CTRL-R is pressed (#4969)
-
-    - Fixed deleted history items remaining in memory until next invocation (or history merge) (#4967)
-
-- [fish] Fixed SHIFT-TAB completion overwriting a global variable named `list` (#4970) (@nhooyr)
-
-- [fish] Fixed the option prefix (e.g. `--file=`) being dropped after a quoted argument containing ` -- ` (#4966) (@nhooyr)
-
-- [fish] Fixed SHIFT-TAB completion splitting quoted arguments before the current token (#4968) (@nhooyr)
-
-- [fish] Improved ALT-C (#4982) (@bitraid)
-
-    - Draw new prompt after changing directory
-
-    - Fixed error message position/visibility (depending on prompt) when failing to change directory
-
-    - The last command line token containing the root search path, is preserved when the directory change fails
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (354, 249, 'v0.76.0', 'https://github.com/junegunn/fzf/releases/tag/v0.76.0', '2026-12-14 13:05:08.000000', '2026-12-16 17:08:49.267000', '## Demo
+
+<img width="1240" height="600" alt="toggle-zoom" src="https://github.com/user-attachments/assets/84f2c521-a27a-441e-ac99-e715e4559883" />
+
+---
+
+- Added `toggle-zoom` action to switch between the `--height` area and full screen (#4983)
+    - Bound to `alt-z` by default
+    - Uses the alternate screen, so the content of the original screen is not changed
+    - In a floating pane (`--popup` on tmux 3.7 or above, or on Zellij), zooms the pane to the whole window
+    - Does nothing in other cases
+- Added `--spinner=CHARS` to change the spinner animation and `--no-spinner` to hide it (#4977)
+    ```sh
+    # Moon phase spinner
+    fzf --bind ''start:reload:sleep 10'' --spinner 🌑🌒🌓🌔🌕🌖🌗🌘
+
+    # Hide the spinner but keep its space
+    fzf --bind ''start:reload:sleep 10'' --spinner '' ''
+
+    # Hide the spinner and use its space for the info
+    fzf --bind ''start:reload:sleep 10'' --no-spinner
+    ```
+- A query term with a precomposed character, such as `ü` or a Hangul syllable, now also matches its decomposed form (NFD), and the other way around (#3212)
+    - Candidates that mix both forms within the matched text may not match
+    - Ranking between NFC and NFD candidates may not be equal
+    - `--literal` disables it
+- Fixed `--info inline-right:PREFIX` leaving part of the previous output when the info gets shorter (#4953)
+- Fixed a one-line picker overwriting the line above it, e.g. `--height=~50%` with inline info and empty input (#4958) (@nhooyr)
+- [vim] Fixed the popup window being cropped on Windows when the first redraw after starting the terminal is delayed (#4957) (@FanXiangTM)
+- Fixed a character under the cursor being erased on Terminal.app when fzf starts (#4963) (@nhooyr)
+- [bash] Fixed CTRL-R showing the oldest history entry with an extra empty line and not removing it as a duplicate (#4962) (@GladTechInfo)
+- Fixed Kitty image preview showing nothing in a tmux popup when the image command is wrapped for tmux (#4972) (@jipeng6036-del)
+- Fixed mouse clicks selecting the wrong item in `--height` mode after a terminal resize, and mouse input being disabled after CTRL-Z (#4956)
+- Fixed input sometimes being echoed by the terminal instead of being read by fzf after resuming from CTRL-Z
+- Fixed a key sometimes being handled only after the next key was pressed
+- Fixed mouse input not working after a long-running `execute-silent` or `--info-command`, and mouse reporting staying on while fzf was suspended with CTRL-Z in `--height` mode
+- Fixed `--preview-window follow` not scrolling to the end when the new preview command takes a while to print its first line
+- [fish] Improved CTRL-R and fixed known issues (@bitraid)
+    - History is no longer automatically merged on start - shell sessions maintain separate histories
+    - Automatic selection/transformation of command list prefix, according to terminal size/resize
+    - Fixed wrong or missing syntax highlighting colors for preview and reloaded list on some systems (#4964)
+    - Fixed an error when the value of `$fish_color_comment` starts with `#` (#4955)
+    - Fixed an error when the cursor is on the first line of a multiline command when CTRL-R is pressed (#4969)
+    - Fixed deleted history items remaining in memory until next invocation (or history merge) (#4967)
+- [fish] Fixed SHIFT-TAB completion overwriting a global variable named `list` (#4970) (@nhooyr)
+- [fish] Fixed the option prefix (e.g. `--file=`) being dropped after a quoted argument containing ` -- ` (#4966) (@nhooyr)
+- [fish] Fixed SHIFT-TAB completion splitting quoted arguments before the current token (#4968) (@nhooyr)
+- [fish] Improved ALT-C (#4982) (@bitraid)
+    - Draw new prompt after changing directory
+    - Fixed error message position/visibility (depending on prompt) when failing to change directory
+    - The last command line token containing the root search path, is preserved when the directory change fails
     - The custom command is executed in the acti');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (355, 158, 'v5.55.2', 'https://github.com/HabitRPG/habitica/releases/tag/v5.55.2', '2026-12-14 16:01:18.000000', '2026-12-16 17:08:55.087961', '## API
-
-
-
-* Fix: Corrected logic for determining how many assignable stat points should be awarded after using Fix Character Values (@SabreCat)
-
-* Chore: Locale files updated (@weblate contributors)
-
-
-
-## Client
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (355, 158, 'v5.55.2', 'https://github.com/HabitRPG/habitica/releases/tag/v5.55.2', '2026-12-14 16:01:18.000000', '2026-12-16 17:08:55.087961', '## API
+
+* Fix: Corrected logic for determining how many assignable stat points should be awarded after using Fix Character Values (@SabreCat)
+* Chore: Locale files updated (@weblate contributors)
+
+## Client
+
 * Fix: Include Reward value in new non-prop-mutating task save/load handling (@SabreCat)');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (356, 212, 'v8.38.5', 'https://github.com/signalapp/Signal-Android/releases/tag/v8.38.5', '2026-12-15 22:42:54.000000', '2026-12-16 17:08:57.318227', '★ Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it''s easy to stick with the ones you love.
 
@@ -6903,90 +6822,48 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 * release(cli): 0.5.2 (#10190)
 * fix(cli): patch minimatch in JavaScript examples (#10178)
 * chore(cli): add deprecation warning for`langgraph up` and billing notice (#10110)');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (359, 157, '2.75.0', 'https://github.com/kimai/kimai/releases/tag/2.75.0', '2026-12-14 11:58:46.000000', '2026-12-17 11:08:25.346486', '**Compatible with PHP 8.2 to 8.5**
-
-
-
-## Features
-
-
-
-- New HTML email layout (#6390)
-
-- Improved email test command (templates + language) (#6390)
-
-- Export `Projects by month, activity and user` via code (faster & less memory) (#6369)
-
-- Added Excel export for Project `Monthly report` (#6369)
-
-- Send security related emails (#6390)
-
-  - Email address was changed - thanks @xpnt0
-
-  - API Token was added
-
-  - API Token was deleted
-
-
-
-## Maintenance
-
-
-
-- Unify labels in form filter and tables: Duration, Costs, Revenue (#6369)
-
-- Update browsers title/tab upon page load (#6385) - thanks to @6801318d8d
-
-- Support datatable title and top margin (#6369)
-
-- Get rid of more macro deprecations (#6369)
-
-- Translations update from Hosted Weblate (#6365)
-
-
-
-## Bugfixes
-
-
-
-- API: Recent timesheets endpoint documented invalid default value (#6382)
-
-- API: Rates endpoints accept requests without rate and store that as zero (#6381)
-
-- API: Duplicating a project does not copy hidden activities (#6383) - thanks @kukanggg89
-
-- Unlock screen for SAML users prevented noth logout and fully re-authentication (#6369)
-
-- Multiple datatable on one page with activated "mobile" profile failed to activate context menu (#6369)
-
-- Export PDF renderer failed to revert locale to the one of the request (#6369)
-
-- Prevent negative break duration (#6369) - thanks @Dekku-researcher 
-
-
-
-## 🚨 Security
-
-
-
-- Prevent Twig Sandbox escapes (#6369) - thanks @mioso
-
-- Escape Avatar URLs (#6369) - thanks @xpnt0 
-
-- Calendar sidebar exposed another team''s project and activity (#6356) - thanks to @WojciechCiemski @joostgrunwald
-
-- Do not search in internal meta-fields (#6369) - thanks @xpnt0 
-
-
-
-You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
-
-
-
-Involved in this release: @kevinpapst, @aspopovic, @flytothehighest, Gabriel, Massimo Pissarello, Mika, @milotype, Vág Csaba and @Watchman89, @WojciechCiemski, @joostgrunwald, @6801318d8d, @kukanggg89, @Dekku-researcher, @mioso, @xpnt0 
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (359, 157, '2.75.0', 'https://github.com/kimai/kimai/releases/tag/2.75.0', '2026-12-14 11:58:46.000000', '2026-12-17 11:08:25.346486', '**Compatible with PHP 8.2 to 8.5**
+
+## Features
+
+- New HTML email layout (#6390)
+- Improved email test command (templates + language) (#6390)
+- Export `Projects by month, activity and user` via code (faster & less memory) (#6369)
+- Added Excel export for Project `Monthly report` (#6369)
+- Send security related emails (#6390)
+  - Email address was changed - thanks @xpnt0
+  - API Token was added
+  - API Token was deleted
+
+## Maintenance
+
+- Unify labels in form filter and tables: Duration, Costs, Revenue (#6369)
+- Update browsers title/tab upon page load (#6385) - thanks to @6801318d8d
+- Support datatable title and top margin (#6369)
+- Get rid of more macro deprecations (#6369)
+- Translations update from Hosted Weblate (#6365)
+
+## Bugfixes
+
+- API: Recent timesheets endpoint documented invalid default value (#6382)
+- API: Rates endpoints accept requests without rate and store that as zero (#6381)
+- API: Duplicating a project does not copy hidden activities (#6383) - thanks @kukanggg89
+- Unlock screen for SAML users prevented noth logout and fully re-authentication (#6369)
+- Multiple datatable on one page with activated "mobile" profile failed to activate context menu (#6369)
+- Export PDF renderer failed to revert locale to the one of the request (#6369)
+- Prevent negative break duration (#6369) - thanks @Dekku-researcher 
+
+## 🚨 Security
+
+- Prevent Twig Sandbox escapes (#6369) - thanks @mioso
+- Escape Avatar URLs (#6369) - thanks @xpnt0 
+- Calendar sidebar exposed another team''s project and activity (#6356) - thanks to @WojciechCiemski @joostgrunwald
+- Do not search in internal meta-fields (#6369) - thanks @xpnt0 
+
+You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
+
+Involved in this release: @kevinpapst, @aspopovic, @flytothehighest, Gabriel, Massimo Pissarello, Mika, @milotype, Vág Csaba and @Watchman89, @WojciechCiemski, @joostgrunwald, @6801318d8d, @kukanggg89, @Dekku-researcher, @mioso, @xpnt0 
+
 ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (360, 66, 'v2.6.0', 'https://github.com/anomalyco/opencode/releases/tag/v2.6.0', '2026-12-17 08:44:52.000000', '2026-12-17 11:08:28.187222', '### Highlights
 
@@ -7208,113 +7085,61 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 - 9b32190 kill every paused task run when killing an execution
 - 77d3726 block http() and subflow() i');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (365, 172, 'v32.8.8', 'https://github.com/jgraph/drawio/releases/tag/v32.8.8', '2026-12-14 17:19:28.000000', '2026-12-17 11:08:40.657401', NULL);
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (366, 208, 'v2.8.0', 'https://github.com/google/osv-scanner/releases/tag/v2.8.0', '2026-12-17 03:46:48.000000', '2026-12-17 11:08:41.458132', '# v2.8.0
-
-
-
-### Features:
-
-
-
-- [Feature #3386](https://github.com/google/osv-scanner/pull/3386) Add the `cyclonedx-1` output format (backed by `osv-scalibr`, currently CycloneDX 1.7) and deprecate `cyclonedx-1-4`, `cyclonedx-1-5`, `cyclonedx-1-6`, and `cyclonedx-1-7`, as well as `models.CycloneDXVersion` (resolves [#3366](https://github.com/google/osv-scanner/issues/3366), [#3240](https://github.com/google/osv-scanner/issues/3240), [#3238](https://github.com/google/osv-scanner/issues/3238), [#3237](https://github.com/google/osv-scanner/issues/3237), [#3236](https://github.com/google/osv-scanner/issues/3236), [#3218](https://github.com/google/osv-scanner/issues/3218)).
-
-- [Feature #3311](https://github.com/google/osv-scanner/pull/3311) Include the scanner version in HTML reports (resolves [#3228](https://github.com/google/osv-scanner/issues/3228)).
-
-- [Feature #3313](https://github.com/google/osv-scanner/pull/3313) Inline Material icons and remove unused external fonts and stylesheets in HTML reports ([#3312](https://github.com/google/osv-scanner/pull/3312)).
-
-- [Feature #3298](https://github.com/google/osv-scanner/pull/3298) Include the plugin type when reporting errors during scanning (resolves [#3270](https://github.com/google/osv-scanner/issues/3270)).
-
-- **Dependency scanning & lockfile improvements via `osv-scalibr`**:
-
-  - Stream OSV local database zip archives and avoid loading full advisories unless used to reduce offline scanning memory usage ([google/osv-scalibr#2459](https://github.com/google/osv-scalibr/pull/2459), [google/osv-scalibr#2669](https://github.com/google/osv-scalibr/pull/2669)).
-
-  - Normalize PyPI package names in `osvecosystem` and `vulnmatch/osvlocal` ([google/osv-scalibr#2651](https://github.com/google/osv-scalibr/pull/2651)).
-
-  - Extract Git commit and repository info from `Cargo.lock` when available ([google/osv-scalibr#2606](https://github.com/google/osv-scalibr/pull/2606)).
-
-  - Add dependency relations to `go/binary` extraction via call analysis ([google/osv-scalibr#2655](https://github.com/google/osv-scalibr/pull/2655)) and handle local `replace` paths in `go/gomod` and `go/binary` ([google/osv-scalibr#2692](https://github.com/google/osv-scalibr/pull/2692), [google/osv-scalibr#2693](https://github.com/google/osv-scalibr/pull/2693)).
-
-  - Support comparing `Echo` versions in semantic version matching ([google/osv-scalibr#2662](https://github.com/google/osv-scalibr/pull/2662)) and map `MinimOS`, `CleanStart`, `Alpaquita`, and `BellSoft` APK PURLs ([google/osv-scalibr#2664](https://github.com/google/osv-scalibr/pull/2664)).
-
-  - Make SPDX and CycloneDX outputs reproducible ([google/osv-scalibr#2703](https://github.com/google/osv-scalibr/pull/2703)) and include licenses, vulnerabilities, ratings, advisories, credits, and deprecation properties in CycloneDX output ([google/osv-scalibr#2619](https://github.com/google/osv-scalibr/pull/2619)).
-
-  - Migrate `runtime/asdf` and `runtime/mise` extractors to emit `pkg:generic` PURLs, normalize runtime aliases and backend prefixes, support TOML version arrays, and skip non-version specifiers ([google/osv-scalibr#2620](https://github.com/google/osv-scalibr/pull/2620), [google/osv-scalibr#2621](https://github.com/google/osv-scalibr/pull/2621)).
-
-- **New extractors, detectors, and plugin support via `osv-scalibr`**:
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (366, 208, 'v2.8.0', 'https://github.com/google/osv-scanner/releases/tag/v2.8.0', '2026-12-17 03:46:48.000000', '2026-12-17 11:08:41.458132', '# v2.8.0
+
+### Features:
+
+- [Feature #3386](https://github.com/google/osv-scanner/pull/3386) Add the `cyclonedx-1` output format (backed by `osv-scalibr`, currently CycloneDX 1.7) and deprecate `cyclonedx-1-4`, `cyclonedx-1-5`, `cyclonedx-1-6`, and `cyclonedx-1-7`, as well as `models.CycloneDXVersion` (resolves [#3366](https://github.com/google/osv-scanner/issues/3366), [#3240](https://github.com/google/osv-scanner/issues/3240), [#3238](https://github.com/google/osv-scanner/issues/3238), [#3237](https://github.com/google/osv-scanner/issues/3237), [#3236](https://github.com/google/osv-scanner/issues/3236), [#3218](https://github.com/google/osv-scanner/issues/3218)).
+- [Feature #3311](https://github.com/google/osv-scanner/pull/3311) Include the scanner version in HTML reports (resolves [#3228](https://github.com/google/osv-scanner/issues/3228)).
+- [Feature #3313](https://github.com/google/osv-scanner/pull/3313) Inline Material icons and remove unused external fonts and stylesheets in HTML reports ([#3312](https://github.com/google/osv-scanner/pull/3312)).
+- [Feature #3298](https://github.com/google/osv-scanner/pull/3298) Include the plugin type when reporting errors during scanning (resolves [#3270](https://github.com/google/osv-scanner/issues/3270)).
+- **Dependency scanning & lockfile improvements via `osv-scalibr`**:
+  - Stream OSV local database zip archives and avoid loading full advisories unless used to reduce offline scanning memory usage ([google/osv-scalibr#2459](https://github.com/google/osv-scalibr/pull/2459), [google/osv-scalibr#2669](https://github.com/google/osv-scalibr/pull/2669)).
+  - Normalize PyPI package names in `osvecosystem` and `vulnmatch/osvlocal` ([google/osv-scalibr#2651](https://github.com/google/osv-scalibr/pull/2651)).
+  - Extract Git commit and repository info from `Cargo.lock` when available ([google/osv-scalibr#2606](https://github.com/google/osv-scalibr/pull/2606)).
+  - Add dependency relations to `go/binary` extraction via call analysis ([google/osv-scalibr#2655](https://github.com/google/osv-scalibr/pull/2655)) and handle local `replace` paths in `go/gomod` and `go/binary` ([google/osv-scalibr#2692](https://github.com/google/osv-scalibr/pull/2692), [google/osv-scalibr#2693](https://github.com/google/osv-scalibr/pull/2693)).
+  - Support comparing `Echo` versions in semantic version matching ([google/osv-scalibr#2662](https://github.com/google/osv-scalibr/pull/2662)) and map `MinimOS`, `CleanStart`, `Alpaquita`, and `BellSoft` APK PURLs ([google/osv-scalibr#2664](https://github.com/google/osv-scalibr/pull/2664)).
+  - Make SPDX and CycloneDX outputs reproducible ([google/osv-scalibr#2703](https://github.com/google/osv-scalibr/pull/2703)) and include licenses, vulnerabilities, ratings, advisories, credits, and deprecation properties in CycloneDX output ([google/osv-scalibr#2619](https://github.com/google/osv-scalibr/pull/2619)).
+  - Migrate `runtime/asdf` and `runtime/mise` extractors to emit `pkg:generic` PURLs, normalize runtime aliases and backend prefixes, support TOML version arrays, and skip non-version specifiers ([google/osv-scalibr#2620](https://github.com/google/osv-scalibr/pull/2620), [google/osv-scalibr#2621](https://github.com/google/osv-scalibr/pull/2621)).
+- **New extractors, detectors, and plugin support via `osv-scalibr`**:
   - Added extractors for Clojure Leiningen (`clojure/projectclj`, [google/osv-scalibr#2549](https://github.com/google/osv-scalibr/pull/2549)), Erlang `rebar.lock` (`erlang/rebarlock`, [google/osv-scalibr#2404](https://github.com/google/osv-scalibr/pull/2404)), installed Haskell Stack packages (`haskell/stack`, [google/osv-scalibr#2492](https://github.com/google/osv-scalibr/pull/2492)), Yarn Plug''n''Play (`javascript/yarnpnp`, [google/osv-scalibr#2550](https://github.com/google/osv-scalibr/pull/2550)), Composer installed packages (`php/composerinstalled`, [google/osv-scalibr#2551](https://github.com/google/osv-scalibr/pull/2551)), Conda `environmen');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (367, 189, '5.308.0', 'https://github.com/duckduckgo/Android/releases/tag/5.308.0', '2026-12-14 14:19:07.000000', '2026-12-17 11:08:46.046140', '## What''s new:
 Bug fixes and other improvements');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (368, 152, '5.0.11', 'https://github.com/node-red/node-red/releases/tag/5.0.11', '2026-12-16 15:51:40.000000', '2026-12-17 11:08:49.895414', '## What''s Changed
-
-* Handle spurious fs events on Mac in Watch node tests by @knolleary in https://github.com/node-red/node-red/pull/6118
-
-* Harden udp port tooltip display by @knolleary in https://github.com/node-red/node-red/pull/6125
-
-* Protect tokens and creds stores from Object pollution by @knolleary in https://github.com/node-red/node-red/pull/6119
-
-* Validate flow ids to prevent prototype pollution by @knolleary in https://github.com/node-red/node-red/pull/6120
-
-* Use null objects in core nodes to prevent prototype access by @knolleary in https://github.com/node-red/node-red/pull/6121
-
-* Improve project name validation and harden against proto access by @knolleary in https://github.com/node-red/node-red/pull/6122
-
-* Replace internal map objects with null-prototype objects by @knolleary in https://github.com/node-red/node-red/pull/6123
-
-* Validate project files are not symlinks outside of the project root by @knolleary in https://github.com/node-red/node-red/pull/6124
-
-* Validate package name when installing via url and allowList is enabled by @knolleary in https://github.com/node-red/node-red/pull/6126
-
-* Validate object lengths in debug sidebar by @knolleary in https://github.com/node-red/node-red/pull/6127
-
-* Avoid ghost sessions in multiplayer mode by @knolleary in https://github.com/node-red/node-red/pull/6131
-
-* Fix missing default label for Function nodes by @knolleary in https://github.com/node-red/node-red/pull/6129
-
-* Do not allow override if telemetry is opted out via cli by @knolleary in https://github.com/node-red/node-red/pull/6132
-
-* Sanitize library content in diagnostics endpoint by @knolleary in https://github.com/node-red/node-red/pull/6162
-
-* Fix editor property handling by @knolleary in https://github.com/node-red/node-red/pull/6163
-
-* Sanitize http headers on redirect regardless of case by @knolleary in https://github.com/node-red/node-red/pull/6165
-
-* Fix login rate limits by @knolleary in https://github.com/node-red/node-red/pull/6166
-
-* Fix module allow list handling by @knolleary in https://github.com/node-red/node-red/pull/6167
-
-* Fix projects init by @knolleary in https://github.com/node-red/node-red/pull/6168
-
-* Fix unhandled exception paths by @knolleary in https://github.com/node-red/node-red/pull/6169
-
-* Update tar to latest by @knolleary in https://github.com/node-red/node-red/pull/6196
-
-* Fix Join node retaining extra properties from previous messages in accumulate mode by @IsaacMartins12 in https://github.com/node-red/node-red/pull/6160
-
-* Ensure credentials remain encrypted when duplicate api deploys occur by @knolleary in https://github.com/node-red/node-red/pull/6206
-
-* Update contributing and security docs by @knolleary in https://github.com/node-red/node-red/pull/6208
-
-* Add flow context menu to Explorer sidebar by @Aaqu in https://github.com/node-red/node-red/pull/6041
-
-* Count only error markers in function node editor error count by @CTGControls in https://github.com/node-red/node-red/pull/6136
-
-* Remove deprecated --unsafe-perm flag from README install commands by @mkranjcic in https://github.com/node-red/node-red/pull/6199
-
-* Fix transparent monaco context menu by @Steve-Mcl in https://github.com/node-red/node-red/pull/6211
-
-* Fix comms origin check by @knolleary in https://github.com/node-red/node-red/pull/6161
-
-* Keep the search popover clear of the workspace scrollbar by @oceanoazul-mkt-e-vendas in https://github.com/node-red/node-red/pull/6197
-
-* Ensure all runtime written files are owner-access only by @knolleary in https://github.com/node-red/node-red/pull/6164
-
-* Update cheerio to latest by @knolleary in https://github.com/node-red/node-red/pull/6213
-
-* Keep remapped output ports numeric to prevent duplicate wires by @Solarboaters in https://github.com/node-red/node-red/pull/6151
-
-* Guard undefined node.z in diff conflict radio changeHandler by @mkranjcic in https://github.com/node-red/node-red/pull/6201
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (368, 152, '5.0.11', 'https://github.com/node-red/node-red/releases/tag/5.0.11', '2026-12-16 15:51:40.000000', '2026-12-17 11:08:49.895414', '## What''s Changed
+* Handle spurious fs events on Mac in Watch node tests by @knolleary in https://github.com/node-red/node-red/pull/6118
+* Harden udp port tooltip display by @knolleary in https://github.com/node-red/node-red/pull/6125
+* Protect tokens and creds stores from Object pollution by @knolleary in https://github.com/node-red/node-red/pull/6119
+* Validate flow ids to prevent prototype pollution by @knolleary in https://github.com/node-red/node-red/pull/6120
+* Use null objects in core nodes to prevent prototype access by @knolleary in https://github.com/node-red/node-red/pull/6121
+* Improve project name validation and harden against proto access by @knolleary in https://github.com/node-red/node-red/pull/6122
+* Replace internal map objects with null-prototype objects by @knolleary in https://github.com/node-red/node-red/pull/6123
+* Validate project files are not symlinks outside of the project root by @knolleary in https://github.com/node-red/node-red/pull/6124
+* Validate package name when installing via url and allowList is enabled by @knolleary in https://github.com/node-red/node-red/pull/6126
+* Validate object lengths in debug sidebar by @knolleary in https://github.com/node-red/node-red/pull/6127
+* Avoid ghost sessions in multiplayer mode by @knolleary in https://github.com/node-red/node-red/pull/6131
+* Fix missing default label for Function nodes by @knolleary in https://github.com/node-red/node-red/pull/6129
+* Do not allow override if telemetry is opted out via cli by @knolleary in https://github.com/node-red/node-red/pull/6132
+* Sanitize library content in diagnostics endpoint by @knolleary in https://github.com/node-red/node-red/pull/6162
+* Fix editor property handling by @knolleary in https://github.com/node-red/node-red/pull/6163
+* Sanitize http headers on redirect regardless of case by @knolleary in https://github.com/node-red/node-red/pull/6165
+* Fix login rate limits by @knolleary in https://github.com/node-red/node-red/pull/6166
+* Fix module allow list handling by @knolleary in https://github.com/node-red/node-red/pull/6167
+* Fix projects init by @knolleary in https://github.com/node-red/node-red/pull/6168
+* Fix unhandled exception paths by @knolleary in https://github.com/node-red/node-red/pull/6169
+* Update tar to latest by @knolleary in https://github.com/node-red/node-red/pull/6196
+* Fix Join node retaining extra properties from previous messages in accumulate mode by @IsaacMartins12 in https://github.com/node-red/node-red/pull/6160
+* Ensure credentials remain encrypted when duplicate api deploys occur by @knolleary in https://github.com/node-red/node-red/pull/6206
+* Update contributing and security docs by @knolleary in https://github.com/node-red/node-red/pull/6208
+* Add flow context menu to Explorer sidebar by @Aaqu in https://github.com/node-red/node-red/pull/6041
+* Count only error markers in function node editor error count by @CTGControls in https://github.com/node-red/node-red/pull/6136
+* Remove deprecated --unsafe-perm flag from README install commands by @mkranjcic in https://github.com/node-red/node-red/pull/6199
+* Fix transparent monaco context menu by @Steve-Mcl in https://github.com/node-red/node-red/pull/6211
+* Fix comms origin check by @knolleary in https://github.com/node-red/node-red/pull/6161
+* Keep the search popover clear of the workspace scrollbar by @oceanoazul-mkt-e-vendas in https://github.com/node-red/node-red/pull/6197
+* Ensure all runtime written files are owner-access only by @knolleary in https://github.com/node-red/node-red/pull/6164
+* Update cheerio to latest by @knolleary in https://github.com/node-red/node-red/pull/6213
+* Keep remapped output ports numeric to prevent duplicate wires by @Solarboaters in https://github.com/node-red/node-red/pull/6151
+* Guard undefined node.z in diff conflict radio changeHandler by @mkranjcic in https://github.com/node-red/node-red/pull/6201
 * Ignore Alt/Option character-entry keystrokes inside editable f');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (369, 97, 'langchain-core==1.9.5', 'https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.5', '2026-12-14 21:09:50.000000', '2026-12-17 11:08:53.471609', 'Changes since langchain-core==1.9.4
 
@@ -7338,22 +7163,14 @@ INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_ur
 - **Import/export — requests over the rate limit get an answer (#8670).** Requests over `importExportRateLimiting` were never answered: Etherpad''s custom rate limit handler logged a warning but sent nothing, replacing express-rate-limit''s default reply, so those requests stayed open until the client gave up. They now get 429, "Too many requests, please try again later."
 - **Plugins — the installed plugin list works with a read-only `var/` (#8681).** Startup and plugin installs wrote `var/installed_plugins.json`, and that write failed when `var/` was read-only, so the server could not start and installing a plugin failed. With a read-only `var/` and the database stored elsewhere, the list of installed plugins is now kept in `src/plugin_packages` instead. `var/js` still has to exist already; startup fails without it.
 ');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (371, 150, 'v3.4.3', 'https://github.com/immich-app/immich/releases/tag/v3.4.3', '2026-12-16 17:30:38.000000', '2026-12-17 17:08:31.192459', 'A critical CVE that allows RCE through exiftool when uploading files has been fixed. We urge people to update quickly. 
-
-
-
-## What''s Changed
-
-### 🐛 Bug fixes
-
-* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33480
-
-* fix(server): ignore exiftool json tags by @jrasm91 in https://github.com/immich-app/immich/pull/34126
-
-
-
-**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.2...v3.4.3
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (371, 150, 'v3.4.3', 'https://github.com/immich-app/immich/releases/tag/v3.4.3', '2026-12-16 17:30:38.000000', '2026-12-17 17:08:31.192459', 'A critical CVE that allows RCE through exiftool when uploading files has been fixed. We urge people to update quickly. 
+
+## What''s Changed
+### 🐛 Bug fixes
+* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33480
+* fix(server): ignore exiftool json tags by @jrasm91 in https://github.com/immich-app/immich/pull/34126
+
+**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.2...v3.4.3
 ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (372, 186, 'v1.101.66', 'https://github.com/brave/brave-browser/releases/tag/v1.101.66', '2026-12-16 06:05:07.000000', '2026-12-17 17:08:31.998282', 'Release v1.101.66 (Chromium 159.0.8154.107)
 
@@ -7389,93 +7206,50 @@ Windows 10 and above are supported as per https://support.brave.app/hc/en-us/art
 
  - Fixed an issue where third-party iframes could register Device Bound Session Credentials (DBSC) that persisted across sites which bypassed storage partitioning as reported on HackerOne by syarif07. ([#62211](https://github.com/brave/brave-browser/issues/62211))
  - Upgraded Chromium to 159.0.8154.107. ([#62859](https://github.com/brave/brave-browser/issues/62859)) ([Changelog for 159.0.8154.107](https://chromium.googlesource.com/chromium/src/+log/159.0.8154.59..159.0.8154.107?pretty=fuller&n=1000))');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (373, 131, '10.0.9', 'https://github.com/KiCad/kicad-source-mirror/releases/tag/10.0.9', '2026-12-15 16:52:11.000000', '2026-12-17 17:08:36.645855', 'The KiCad project is proud to announce the version 10.0.9 bug fix release.
-
-This release contains bug fixes and other minor improvements since the previous release.
-
-
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (373, 131, '10.0.9', 'https://github.com/KiCad/kicad-source-mirror/releases/tag/10.0.9', '2026-12-15 16:52:11.000000', '2026-12-17 17:08:36.645855', 'The KiCad project is proud to announce the version 10.0.9 bug fix release.
+This release contains bug fixes and other minor improvements since the previous release.
+
 [Click here to learn more about the new version](https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/)');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (374, 239, '26.12.13', 'https://github.com/ChrisTitusTech/winutil/releases/tag/26.12.13', '2026-12-13 20:06:59.000000', '2026-12-17 17:08:38.828832', '## Changes
-
-
-
-- fix(apps): mark Nilesoft Shell as FOSS @daguov6-beep (#5316)
-
-- updated job queue button background for consistent ui @arg387 (#5266)
-
-- chore(deps): bump astro from 7.4.3 to 7.4.12 in /docs @[dependabot[bot]](https://github.com/apps/dependabot) (#5252)
-
-- chore(deps): bump dompurify from 3.4.17 to 3.5.1 in /docs @[dependabot[bot]](https://github.com/apps/dependabot) (#5324)
-
-- fix(ci): unblock dependency updates and validate docs builds @ChrisTitusTech (#5325)
-
-- chore(deps): bump astral-sh/setup-uv from 10.3.3 to 10.4.2 @[dependabot[bot]](https://github.com/apps/dependabot) (#5322)
-
-- Render Mermaid diagrams in the docs @seanh1995 (#5261)
-
-- Add a Docs Changelog page @seanh1995 (#5264)
-
-- chore(gh): repo prettifying @FluffyPunk (#5260)
-
-- docs(tweaks): say the Services tweak keeps changed startup types @malinfossum (#5258)
-
-- chore(gh): WinOneShot addressation @FluffyPunk (#5257)
-
-
-
-## Features
-
-
-
-- feat(apps): re-add WinDirStat to Install catalog @techkayacodes (#5320)
-
-- feat(app): Adding back Krita @FluffyPunk (#5265)
-
-
-
-## Bug Fixes
-
-
-
-- fix(install): update the BlurAutoClicker website link @Golden007-prog (#5305)
-
-- fix(logging): show the log path for job warnings and errors @dani3lsamir (#5286)
-
-- fix(tweaks): restore folder views on Explorer Auto Discovery undo @sqlinjected (#5282)
-
-- fix(apps): update OpenCode WinGet ID to Anomaly.OpenCode @NotAFlightRisk (#5270)
-
-- fix(apps): mark SyncTrayzor as FOSS @jscgh (#5279)
-
-- fix(ui): prevent PowerShell 5.1 header clipping @mewclouds (#5299)
-
-- fix(ui): center tab button labels @mewclouds (#5300)
-
-- fix(tweaks): block every Store catalog db, not only store.db @malinfossum (#5243)
-
-- fix(tweaks): update classic context menu registry workaround @sqlinjected (#5253)
-
-- fix(ui): state the wait limit in the close prompt @katsugtgz (#5259)
-
-- fix(tweaks): skip missing Explorer view keys in Automatic Folder Discovery @malinfossum (#5241)
-
-- fix: prevent FOSS badges from clipping @sqlinjected (#5251)
-
-
-
-## Slop cleaning
-
-
-
-- fix(ci): run unit tests on pull requests @ChrisTitusTech (#5326)
-
-
-
-
-
-![GitHub Downloads (specific asset, specific tag)](https://img.shields.io/github/downloads/ChrisTitusTech/winutil/26.12.13/winutil.ps1)
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (374, 239, '26.12.13', 'https://github.com/ChrisTitusTech/winutil/releases/tag/26.12.13', '2026-12-13 20:06:59.000000', '2026-12-17 17:08:38.828832', '## Changes
+
+- fix(apps): mark Nilesoft Shell as FOSS @daguov6-beep (#5316)
+- updated job queue button background for consistent ui @arg387 (#5266)
+- chore(deps): bump astro from 7.4.3 to 7.4.12 in /docs @[dependabot[bot]](https://github.com/apps/dependabot) (#5252)
+- chore(deps): bump dompurify from 3.4.17 to 3.5.1 in /docs @[dependabot[bot]](https://github.com/apps/dependabot) (#5324)
+- fix(ci): unblock dependency updates and validate docs builds @ChrisTitusTech (#5325)
+- chore(deps): bump astral-sh/setup-uv from 10.3.3 to 10.4.2 @[dependabot[bot]](https://github.com/apps/dependabot) (#5322)
+- Render Mermaid diagrams in the docs @seanh1995 (#5261)
+- Add a Docs Changelog page @seanh1995 (#5264)
+- chore(gh): repo prettifying @FluffyPunk (#5260)
+- docs(tweaks): say the Services tweak keeps changed startup types @malinfossum (#5258)
+- chore(gh): WinOneShot addressation @FluffyPunk (#5257)
+
+## Features
+
+- feat(apps): re-add WinDirStat to Install catalog @techkayacodes (#5320)
+- feat(app): Adding back Krita @FluffyPunk (#5265)
+
+## Bug Fixes
+
+- fix(install): update the BlurAutoClicker website link @Golden007-prog (#5305)
+- fix(logging): show the log path for job warnings and errors @dani3lsamir (#5286)
+- fix(tweaks): restore folder views on Explorer Auto Discovery undo @sqlinjected (#5282)
+- fix(apps): update OpenCode WinGet ID to Anomaly.OpenCode @NotAFlightRisk (#5270)
+- fix(apps): mark SyncTrayzor as FOSS @jscgh (#5279)
+- fix(ui): prevent PowerShell 5.1 header clipping @mewclouds (#5299)
+- fix(ui): center tab button labels @mewclouds (#5300)
+- fix(tweaks): block every Store catalog db, not only store.db @malinfossum (#5243)
+- fix(tweaks): update classic context menu registry workaround @sqlinjected (#5253)
+- fix(ui): state the wait limit in the close prompt @katsugtgz (#5259)
+- fix(tweaks): skip missing Explorer view keys in Automatic Folder Discovery @malinfossum (#5241)
+- fix: prevent FOSS badges from clipping @sqlinjected (#5251)
+
+## Slop cleaning
+
+- fix(ci): run unit tests on pull requests @ChrisTitusTech (#5326)
+
+
+![GitHub Downloads (specific asset, specific tag)](https://img.shields.io/github/downloads/ChrisTitusTech/winutil/26.12.13/winutil.ps1)
 ');
 INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (375, 286, '0.13.17', 'https://github.com/astral-sh/uv/releases/tag/0.13.17', '2026-12-16 21:39:26.000000', '2026-12-17 17:08:39.930967', '## Release Notes
 
@@ -7524,69 +7298,119 @@ curl --proto ''=https'' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/rel
 ```
 
 ### Install prebuilt binaries via powershell s');
-INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (376, 76, 'v1.2.0', 'https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0', '2026-12-16 10:52:54.000000', '2026-12-17 17:08:41.379866', '## Overview
-
-
-
-llama.cpp v1.2.0 adds clef-2, Cohere Transcribe 2.0, NVIDIA Nemotron 3.5 Decision 8B BF16 and DSpark drafts for Spark 2.5, renames Kolibri to Bienenelfe, and extends the MoE cache with in-graph expert lookup, pipelined direct I/O and reuse of the prefill scratch space during decode. It shares a draft context''s compute buffers with its target, adds `llama-server` service mode with a `.sock` control endpoint and `llama service`, adds `--no-chat-input-special` and `/models/unload?wait=1`, moves multi-modal image decoding to Wuffs with new Reverb, Phonon and Fish Audio TTS models, reworks Llama Chat (MCP as a built-in extension, sidebar and settings redesign, tool permission modes, auto-compaction, Hugging Face sign-in), and updates `ggml` to v1.3.0.
-
-
-
-### API changes
-
-
-
-- llama.h: add `llama_model_n_layer_swa()` ([#33578](https://github.com/ggml-org/llama.cpp/pull/33578))
-
-- llama.h: `llama_detokenize()` returns `INT32_MIN` when the result overflows `int32_t` ([#33802](https://github.com/ggml-org/llama.cpp/pull/33802))
-
-- mtmd.h: add `MTMD_GEN_AUDIO_TYPE_REVERB` ([#34638](https://github.com/ggml-org/llama.cpp/pull/34638))
-
-- server: add service mode with `--service-sock`, `llama service` commands and `/service/*` routes ([#31489](https://github.com/ggml-org/llama.cpp/pull/31489))
-
-- server: add `--chat-input-special`/`--no-chat-input-special` ([#32033](https://github.com/ggml-org/llama.cpp/pull/32033))
-
-- server: add `/models/unload?wait=1`, and make service mode respect `--models-max`/`--models-memory-margin` ([#34351](https://github.com/ggml-org/llama.cpp/pull/34351), [#34328](https://github.com/ggml-org/llama.cpp/pull/34328))
-
-- server: reject RANK pooling on `/embeddings` and `/v1/embeddings` ([#30068](https://github.com/ggml-org/llama.cpp/pull/30068))
-
-- server: `/v1/responses` reports limit stops as `incomplete` and emits `function_call_arguments.done` ([#31638](https://github.com/ggml-org/llama.cpp/pull/31638))
-
-- server: named tools for the Anthropic API and single text block normalization for prompt caching ([#33931](https://github.com/ggml-org/llama.cpp/pull/33931), [#33948](https://github.com/ggml-org/llama.cpp/pull/33948))
-
-- server: `--ui-agent` is deprecated and ignored; browser tools and MCP work on any llama-server ([#34107](https://github.com/ggml-org/llama.cpp/pull/34107), [#34112](https://github.com/ggml-org/llama.cpp/pull/34112))
-
-
-
-### New models
-
-
-
-- clef-2: Cloudflare decision model on the clef graph, with a new `build_qsa_sel_no_mem` ([#34533](https://github.com/ggml-org/llama.cpp/pull/34533))
-
-- Cohere Transcribe 2.0: encoder-decoder ASR model ([#34034](https://github.com/ggml-org/llama.cpp/pull/34034))
-
-- NVIDIA Nemotron 3.5 Decision 8B BF16: choice, boolean and ordinal questions via `/v1/systemone` ([#33620](https://github.com/ggml-org/llama.cpp/pull/33620))
-
-- DSpark draft support for Spark 2.5 ([#34316](https://github.com/ggml-org/llama.cpp/pull/34316))
-
-- rename Kolibri to Bienenelfe, still accepting `LLM_ARCH_KOLIBRI1` ([#34301](https://github.com/ggml-org/llama.cpp/pull/34301))
-
-
-
-### Core changes
-
-
-
-- MoE cache: look up and fill the cache within the graph for small ubatches ([#33963](https://github.com/ggml-org/llama.cpp/pull/33963))
-
-- MoE cache: reuse the large prefill scratch space as the cache during decode ([#33473](https://github.com/ggml-org/llama.cpp/pull/33473))
-
-- MoE cache: pipelined direct I/O reads, pinned host experts with `-lm auto`, direct I/O on iOS/macOS ([#33698](https://github.com/ggml-org/llama.cpp/pull/33698), [#33612](https://github.com/ggml-org/llama.cpp/pull/33612), [#34038](https://github.com/ggml-org/llama.cpp/pull/34038), [#34226](https://github.com/ggml-org/llama.cpp/pull/34226), [#33966](https://github.com/ggml-org/llama.cpp/pull/33966))
-
-- MoE cache: support experts in CPU buffers that are not host memory ([#34635](https://github.com/ggml-org/llama.cpp/pull/34635))
-
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (376, 76, 'v1.2.0', 'https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0', '2026-12-16 10:52:54.000000', '2026-12-17 17:08:41.379866', '## Overview
+
+llama.cpp v1.2.0 adds clef-2, Cohere Transcribe 2.0, NVIDIA Nemotron 3.5 Decision 8B BF16 and DSpark drafts for Spark 2.5, renames Kolibri to Bienenelfe, and extends the MoE cache with in-graph expert lookup, pipelined direct I/O and reuse of the prefill scratch space during decode. It shares a draft context''s compute buffers with its target, adds `llama-server` service mode with a `.sock` control endpoint and `llama service`, adds `--no-chat-input-special` and `/models/unload?wait=1`, moves multi-modal image decoding to Wuffs with new Reverb, Phonon and Fish Audio TTS models, reworks Llama Chat (MCP as a built-in extension, sidebar and settings redesign, tool permission modes, auto-compaction, Hugging Face sign-in), and updates `ggml` to v1.3.0.
+
+### API changes
+
+- llama.h: add `llama_model_n_layer_swa()` ([#33578](https://github.com/ggml-org/llama.cpp/pull/33578))
+- llama.h: `llama_detokenize()` returns `INT32_MIN` when the result overflows `int32_t` ([#33802](https://github.com/ggml-org/llama.cpp/pull/33802))
+- mtmd.h: add `MTMD_GEN_AUDIO_TYPE_REVERB` ([#34638](https://github.com/ggml-org/llama.cpp/pull/34638))
+- server: add service mode with `--service-sock`, `llama service` commands and `/service/*` routes ([#31489](https://github.com/ggml-org/llama.cpp/pull/31489))
+- server: add `--chat-input-special`/`--no-chat-input-special` ([#32033](https://github.com/ggml-org/llama.cpp/pull/32033))
+- server: add `/models/unload?wait=1`, and make service mode respect `--models-max`/`--models-memory-margin` ([#34351](https://github.com/ggml-org/llama.cpp/pull/34351), [#34328](https://github.com/ggml-org/llama.cpp/pull/34328))
+- server: reject RANK pooling on `/embeddings` and `/v1/embeddings` ([#30068](https://github.com/ggml-org/llama.cpp/pull/30068))
+- server: `/v1/responses` reports limit stops as `incomplete` and emits `function_call_arguments.done` ([#31638](https://github.com/ggml-org/llama.cpp/pull/31638))
+- server: named tools for the Anthropic API and single text block normalization for prompt caching ([#33931](https://github.com/ggml-org/llama.cpp/pull/33931), [#33948](https://github.com/ggml-org/llama.cpp/pull/33948))
+- server: `--ui-agent` is deprecated and ignored; browser tools and MCP work on any llama-server ([#34107](https://github.com/ggml-org/llama.cpp/pull/34107), [#34112](https://github.com/ggml-org/llama.cpp/pull/34112))
+
+### New models
+
+- clef-2: Cloudflare decision model on the clef graph, with a new `build_qsa_sel_no_mem` ([#34533](https://github.com/ggml-org/llama.cpp/pull/34533))
+- Cohere Transcribe 2.0: encoder-decoder ASR model ([#34034](https://github.com/ggml-org/llama.cpp/pull/34034))
+- NVIDIA Nemotron 3.5 Decision 8B BF16: choice, boolean and ordinal questions via `/v1/systemone` ([#33620](https://github.com/ggml-org/llama.cpp/pull/33620))
+- DSpark draft support for Spark 2.5 ([#34316](https://github.com/ggml-org/llama.cpp/pull/34316))
+- rename Kolibri to Bienenelfe, still accepting `LLM_ARCH_KOLIBRI1` ([#34301](https://github.com/ggml-org/llama.cpp/pull/34301))
+
+### Core changes
+
+- MoE cache: look up and fill the cache within the graph for small ubatches ([#33963](https://github.com/ggml-org/llama.cpp/pull/33963))
+- MoE cache: reuse the large prefill scratch space as the cache during decode ([#33473](https://github.com/ggml-org/llama.cpp/pull/33473))
+- MoE cache: pipelined direct I/O reads, pinned host experts with `-lm auto`, direct I/O on iOS/macOS ([#33698](https://github.com/ggml-org/llama.cpp/pull/33698), [#33612](https://github.com/ggml-org/llama.cpp/pull/33612), [#34038](https://github.com/ggml-org/llama.cpp/pull/34038), [#34226](https://github.com/ggml-org/llama.cpp/pull/34226), [#33966](https://github.com/ggml-org/llama.cpp/pull/33966))
+- MoE cache: support experts in CPU buffers that are not host memory ([#34635](https://github.com/ggml-org/llama.cpp/pull/34635))
 - share a draft context''s compute buffers with its target ([#34202](https://github.com');
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (377, 316, 'v0.15.0', 'https://github.com/piskelapp/piskel/releases/tag/v0.15.0', '2018-11-25 00:00:00.000000', '2026-12-24 08:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (378, 317, 'Rolling release', 'https://play2048.co/', '2024-10-24 00:00:00.000000', '2026-12-24 07:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (379, 318, 'Rolling release', 'https://ncase.me/trust/', '2025-12-29 00:00:00.000000', '2026-12-24 06:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (380, 319, 'before-beta-2026-12-24', 'https://github.com/dunkean/magna-urbis/releases/tag/before-beta-2026-12-24', '2026-12-24 00:00:00.000000', '2026-12-24 05:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (381, 320, 'v2.1', 'https://github.com/Privex-chat/audyn/releases/tag/v2.1', '2026-08-25 00:00:00.000000', '2026-12-24 04:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (382, 321, 'Rolling release', 'https://shehjadnoor.github.io/send-them-a-mission/', '2026-12-24 00:00:00.000000', '2026-12-24 03:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (383, 322, 'Rolling release', 'https://losadgm.github.io/squash-arena/', '2026-10-10 00:00:00.000000', '2026-12-24 02:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (384, 323, 'Rolling release', 'https://pose-dino-jump.vercel.app/', '2026-05-13 00:00:00.000000', '2026-12-24 01:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (385, 324, 'v1.0', 'https://github.com/michaelchadwick/raffler/releases/tag/v1.0', '2019-07-22 00:00:00.000000', '2026-12-24 00:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (386, 325, 'v1.53.8', 'https://github.com/bartekmp/osmosmjerka/releases/tag/v1.53.8', '2026-12-22 00:00:00.000000', '2026-12-24 17:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (387, 326, 'Rolling release', 'https://imposter.adatepe.dev/', '2026-01-06 00:00:00.000000', '2026-12-24 16:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (388, 327, 'v1.3.0', 'https://github.com/guptarakshit/the14-0challenge/releases/tag/v1.3.0', '2026-06-10 00:00:00.000000', '2026-12-24 15:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (389, 328, 'Rolling release', 'https://trivia.gamedirection.net/', '2026-08-18 00:00:00.000000', '2026-12-24 14:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (390, 329, 'v1.1.0', 'https://github.com/Hearthlight/hearthlight.github.io/releases/tag/v1.1.0', '2026-09-29 00:00:00.000000', '2026-12-24 13:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (391, 330, 'Rolling release', 'https://robustagile.com/yacht/', '2026-12-20 00:00:00.000000', '2026-12-24 12:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (392, 331, 'v0.6.0', 'https://github.com/leodiegues/typepper/releases/tag/v0.6.0', '2026-10-25 00:00:00.000000', '2026-12-24 11:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (393, 332, 'Rolling release', 'https://waterrmalann.github.io/ninja-name/', '2022-11-28 00:00:00.000000', '2026-12-24 10:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (394, 333, 'Rolling release', 'https://pixelpass.iromoto.dev/', '2026-11-19 00:00:00.000000', '2026-12-24 09:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (395, 334, 'v3.3.0', 'https://github.com/enabled404/ascii-studio/releases/tag/v3.3.0', '2026-12-11 00:00:00.000000', '2026-12-24 08:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (396, 335, 'v2.84.0', 'https://github.com/mxchristian17/cota/releases/tag/v2.84.0', '2026-12-23 00:00:00.000000', '2026-12-24 07:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (397, 336, 'Rolling release', 'https://jakiestfu.github.io/joy-ride/', '2026-12-13 00:00:00.000000', '2026-12-24 06:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (398, 337, 'v2.22.16', 'https://github.com/processing/p5.js-web-editor/releases/tag/v2.22.16', '2026-12-16 00:00:00.000000', '2026-12-24 05:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (399, 338, 'Rolling release', 'https://sia-archer.github.io/little-toys/', '2026-12-24 00:00:00.000000', '2026-12-24 04:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (400, 339, 'Rolling release', 'https://cybercity.carino.systems/', '2026-12-24 00:00:00.000000', '2026-12-24 03:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (401, 340, 'joya-2026', 'https://github.com/billpwchan/sakura-fantasy/releases/tag/joya-2026', '2026-12-24 00:00:00.000000', '2026-12-24 02:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (402, 341, 'v1.0.0', 'https://github.com/billpwchan/utsuroi/releases/tag/v1.0.0', '2026-11-09 00:00:00.000000', '2026-12-24 01:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (403, 342, 'v1.0.0', 'https://github.com/billpwchan/neon-zenith/releases/tag/v1.0.0', '2026-11-09 00:00:00.000000', '2026-12-24 00:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (404, 343, 'v1.5.0', 'https://github.com/zz-plant/stims/releases/tag/v1.5.0', '2026-11-04 00:00:00.000000', '2026-12-24 17:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (405, 344, 'Rolling release', 'https://music.ujjawalsaini.com/', '2026-12-24 00:00:00.000000', '2026-12-24 16:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (406, 345, 'Rolling release', 'https://h0neyp0t-466.github.io/LumaWeave/', '2026-12-24 00:00:00.000000', '2026-12-24 15:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (407, 346, 'Rolling release', 'https://bernhardbrugger.github.io/swarm/', '2026-12-24 00:00:00.000000', '2026-12-24 14:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (408, 347, 'Rolling release', 'https://john.hartnup.uk/eigengrau/', '2026-12-24 00:00:00.000000', '2026-12-24 13:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (409, 348, 'giraffe-2026-12-21', 'https://github.com/Klaboukes/Landskip/releases/tag/giraffe-2026-12-21', '2026-12-21 00:00:00.000000', '2026-12-24 12:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (410, 349, 'Rolling release', 'https://theplanetthinks.com/', '2026-12-24 00:00:00.000000', '2026-12-24 11:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (411, 350, 'v0.4.2', 'https://github.com/Hayato1031/asobi/releases/tag/v0.4.2', '2026-12-24 00:00:00.000000', '2026-12-24 10:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (412, 351, 'v1.2.2', 'https://github.com/TrebuchetDynamics/fractal-forge/releases/tag/v1.2.2', '2026-12-22 00:00:00.000000', '2026-12-24 09:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (413, 352, 'Rolling release', 'https://nagisasano.github.io/Internet-junk-drawer/', '2026-12-24 00:00:00.000000', '2026-12-24 08:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (414, 353, 'Rolling release', 'https://www.kubai.design/pro-threads/', '2026-11-05 00:00:00.000000', '2026-12-24 07:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (415, 354, 'Rolling release', 'https://winchxyz.github.io/afterglyph/', '2026-11-15 00:00:00.000000', '2026-12-24 06:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (416, 355, 'Rolling release', 'https://souranyp-stack.github.io/koi-pond-garden/', '2026-09-27 00:00:00.000000', '2026-12-24 05:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (417, 356, 'Rolling release', 'https://wangxj26.github.io/starlit-christmas-tree/', '2026-12-24 00:00:00.000000', '2026-12-24 04:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (418, 357, 'Rolling release', 'https://axtonliu.github.io/moyun/', '2026-09-24 00:00:00.000000', '2026-12-24 03:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (419, 358, 'Rolling release', 'https://adamjsturrock.github.io/AstrobotanyJS/', '2026-12-23 00:00:00.000000', '2026-12-24 02:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (420, 359, 'Rolling release', 'https://ovidiuvio.github.io/worldsmith/', '2026-12-22 00:00:00.000000', '2026-12-24 01:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (421, 360, 'v1.2.0', 'https://github.com/dogum/procedural-art/releases/tag/v1.2.0', '2026-09-26 00:00:00.000000', '2026-12-24 00:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (422, 361, 'deploy', 'https://github.com/mitchivin/te-op1-field/releases/tag/deploy', '2026-12-19 00:00:00.000000', '2026-12-24 17:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (423, 362, 'deploy', 'https://github.com/mitchivin/te-opxy/releases/tag/deploy', '2026-12-19 00:00:00.000000', '2026-12-24 16:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (424, 363, 'Rolling release', 'https://yarn.krisyang.dev/', '2026-11-01 00:00:00.000000', '2026-12-24 15:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (425, 364, 'Rolling release', 'https://component.clyune.com/', '2026-11-03 00:00:00.000000', '2026-12-24 14:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (426, 365, 'Rolling release', 'https://globes-nine.vercel.app/', '2026-10-20 00:00:00.000000', '2026-12-24 13:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (427, 366, 'Rolling release', 'https://gitropolis.dev/', '2026-12-23 00:00:00.000000', '2026-12-24 12:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (428, 367, 'Rolling release', 'https://playground.tensorflow.org/', '2022-06-06 00:00:00.000000', '2026-12-24 11:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (429, 368, 'Rolling release', 'https://ncase.me/loopy/', '2019-04-17 00:00:00.000000', '2026-12-24 10:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (430, 369, 'Rolling release', 'https://algorithm-visualizer.org/', '2023-11-18 00:00:00.000000', '2026-12-24 09:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (431, 370, 'Rolling release', 'https://github.com/karpathy/micrograd', '2026-08-03 00:00:00.000000', '2026-12-24 08:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (432, 371, 'v1.0.0', 'https://github.com/Tauseef666-ctrl/pyquest/releases/tag/v1.0.0', '2026-07-11 00:00:00.000000', '2026-12-24 07:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (433, 372, 'Rolling release', 'https://apex.manishkhadka.info.np/', '2026-12-05 00:00:00.000000', '2026-12-24 06:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (434, 373, 'Rolling release', 'https://machinelearning101.com/', '2026-11-01 00:00:00.000000', '2026-12-24 05:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (435, 374, 'archive/thi-131-auth-mvp-wip', 'https://github.com/thierryvm/TerminalLearning/releases/tag/archive%2Fthi-131-auth-mvp-wip', '2026-05-16 00:00:00.000000', '2026-12-24 04:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (436, 375, 'Rolling release', 'https://kubelearn.joesabbagh.com/', '2026-12-24 00:00:00.000000', '2026-12-24 03:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (437, 376, 'Rolling release', 'https://math.alsatian.co/', '2026-11-29 00:00:00.000000', '2026-12-24 02:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (438, 377, 'v3.0', 'https://github.com/OliverDevsCode/Computle/releases/tag/v3.0', '2025-03-30 00:00:00.000000', '2026-12-24 01:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (439, 378, 'Rolling release', 'https://www.antennasim.com/', '2026-11-16 00:00:00.000000', '2026-12-24 00:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (440, 379, 'v1.1.0', 'https://github.com/FelixderAndere/Radioactive-Decay-Visualisation/releases/tag/v1.1.0', '2026-07-01 00:00:00.000000', '2026-12-24 17:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (441, 380, 'Rolling release', 'https://607011.github.io/percosim/', '2026-07-10 00:00:00.000000', '2026-12-24 16:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (442, 381, 'Rolling release', 'https://dirck.dev/gravity-sim/', '2026-02-07 00:00:00.000000', '2026-12-24 15:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (443, 382, 'Rolling release', 'https://dev48v.github.io/spring-request-flow/', '2026-06-25 00:00:00.000000', '2026-12-24 14:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (444, 383, 'Rolling release', 'https://iascqc.pages.dev/', '2026-10-16 00:00:00.000000', '2026-12-24 13:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (445, 384, 'Rolling release', 'https://stain-patel.github.io/', '2026-10-14 00:00:00.000000', '2026-12-24 12:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (446, 385, 'Rolling release', 'https://vcjm15.github.io/world-of-electricity/', '2026-10-09 00:00:00.000000', '2026-12-24 11:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (447, 386, 'V1.0.5', 'https://github.com/sidhant947/LearnMath/releases/tag/V1.0.5', '2026-10-27 00:00:00.000000', '2026-12-24 10:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (448, 387, 'v1.1.0', 'https://github.com/wixette/jacquard-loom-simulator/releases/tag/v1.1.0', '2026-10-28 00:00:00.000000', '2026-12-24 09:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (449, 388, 'Rolling release', 'https://air.pla.ne/', '2026-10-12 00:00:00.000000', '2026-12-24 08:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (450, 389, 'Rolling release', 'https://whatmakesittick.github.io/', '2026-12-24 00:00:00.000000', '2026-12-24 07:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (451, 390, 'Rolling release', 'https://dhanushnehru.github.io/algorithm-zoo/', '2026-10-28 00:00:00.000000', '2026-12-24 06:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (452, 391, 'v1.1.0', 'https://github.com/p10node/scene/releases/tag/v1.1.0', '2026-12-06 00:00:00.000000', '2026-12-24 05:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (453, 392, 'Rolling release', 'https://www.airsup.ai/lab', '2026-09-28 00:00:00.000000', '2026-12-24 04:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (454, 393, 'silinx-avr-gcc-v0.3.0', 'https://github.com/pmnmalo/Silinx/releases/tag/silinx-avr-gcc-v0.3.0', '2026-12-24 00:00:00.000000', '2026-12-24 03:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (455, 394, 'v1.5.4', 'https://github.com/wirely-app/wirely-app.github.io/releases/tag/v1.5.4', '2026-10-29 00:00:00.000000', '2026-12-24 02:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (456, 395, 'spikes/look-and-feel-v1', 'https://github.com/tkjaer/how-the-internet-works/releases/tag/spikes%2Flook-and-feel-v1', '2026-09-28 00:00:00.000000', '2026-12-24 01:30:34.900908', NULL);
+INSERT OR IGNORE INTO "releases" ("id", "application_id", "version", "release_url", "published_at", "fetched_at", "notes") VALUES (457, 396, 'Rolling release', 'https://lights.martonpaulo.com/', '2026-12-24 00:00:00.000000', '2026-12-24 17:30:34.900908', NULL);
 
 -- installer_assets: 133 rows
 INSERT OR IGNORE INTO "installer_assets" ("id", "application_id", "platform", "architecture", "version", "file_name", "official_url", "mirror_url", "storage", "release_tag", "size_bytes", "sha256", "content_type", "license_policy", "redistribution_approved", "status", "verified_at", "notes", "created_at", "updated_at") VALUES (1, 1, 'windows', 'universal', 'v4.16', 'rufus-4.16.exe', 'https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe', 'https://github.com/yasinsk23/freevault/releases/download/mirror-rufus-v4.16-windows-universal/rufus-4.16.exe', 'github', 'mirror-rufus-v4.16-windows-universal', 1985016, '8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc', 'application/vnd.microsoft.portable-executable', 'mirror-allowed', 1, 'available', '2026-12-14 07:02:23.303253', 'Discovered from https://github.com/pbatard/rufus/releases/tag/v4.16. Pending administrator approval for redistribution.', '2026-12-14 02:59:22.044818', '2026-12-14 07:02:23.309512');
@@ -7723,7 +7547,7 @@ INSERT OR IGNORE INTO "installer_assets" ("id", "application_id", "platform", "a
 INSERT OR IGNORE INTO "installer_assets" ("id", "application_id", "platform", "architecture", "version", "file_name", "official_url", "mirror_url", "storage", "release_tag", "size_bytes", "sha256", "content_type", "license_policy", "redistribution_approved", "status", "verified_at", "notes", "created_at", "updated_at") VALUES (133, 308, 'windows', 'universal', 'v1.7.7', 'OpenBoard_Installer_1.7.7.exe', 'https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/OpenBoard_Installer_1.7.7.exe', 'https://github.com/yasinsk23/freevault/releases/download/mirror-openboard-v1.7.7-windows-universal/OpenBoard_Installer_1.7.7.exe', 'github', 'mirror-openboard-v1.7.7-windows-universal', 206493686, '0b3e703f5d2971ca2ce68bf7203428d74426d4eb7c1447c728f590b4efaafac9', 'application/octet-stream', 'mirror-allowed', 1, 'available', '2026-12-15 07:48:28.676655', 'Discovered from https://github.com/OpenBoard-org/OpenBoard/releases/tag/v1.7.7. Pending administrator approval for redistribution. Approved for the all-app store upload after a successful size and SHA-256 check.', '2026-12-15 07:48:28.666179', '2026-12-15 07:48:28.677097');
 INSERT OR IGNORE INTO "installer_assets" ("id", "application_id", "platform", "architecture", "version", "file_name", "official_url", "mirror_url", "storage", "release_tag", "size_bytes", "sha256", "content_type", "license_policy", "redistribution_approved", "status", "verified_at", "notes", "created_at", "updated_at") VALUES (134, 297, 'android', 'universal', 'photos-v1.3.72', 'ente-photos-v1.3.72.apk', 'https://github.com/ente/ente/releases/download/photos-v1.3.72/ente-photos-v1.3.72.apk', 'https://github.com/yasinsk23/freevault/releases/download/mirror-ente-auth-photos-v1.3.72-android-universal/ente-photos-v1.3.72.apk', 'github', 'mirror-ente-auth-photos-v1.3.72-android-universal', 312535061, 'cbf51cac788bb313249029ee9ed4bd282673cc2013c5dc83d94235ba57436696', 'application/vnd.android.package-archive', 'mirror-allowed', 1, 'available', '2026-12-15 07:49:40.911783', 'Discovered from https://github.com/ente/ente/releases/tag/photos-v1.3.72. Pending administrator approval for redistribution. Approved for the all-app store upload after a successful size and SHA-256 check.', '2026-12-15 07:49:40.905675', '2026-12-15 07:49:40.912447');
 
--- audit_logs: 1601 rows
+-- audit_logs: 1763 rows
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1, 1, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/pbatard/rufus", "platforms": ["Windows"]}', '2026-12-09 18:09:44.328255');
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (2, 1, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-09 18:09:44.328255');
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (3, 2, NULL, 'initial_review', 'published', '{"license": "AGPL-3.0-only", "source": "https://github.com/signalapp/Signal-Desktop", "platforms": ["Windows", "macOS", "Linux", "Android", "iOS"]}', '2026-12-08 17:09:44.328255');
@@ -9325,6 +9149,168 @@ INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_typ
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1599, 39, NULL, 'release_check', 'current', '{"version": "v0.5.10", "release_date": "2024-09-01 15:22:41+00:00"}', '2026-12-17 17:08:46.417314');
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1600, 57, NULL, 'release_check', 'current', '{"version": "v2.4.9", "release_date": "2026-11-28 03:18:13+00:00"}', '2026-12-17 17:08:46.771257');
 INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1601, 75, NULL, 'release_check', 'rate_limited', 'GitHub API rate limit reached (resets at epoch 1797528599)', '2026-12-17 17:08:46.822206');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1602, 316, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/piskelapp/piskel", "platforms": ["Web"]}', '2026-12-24 19:29:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1603, 316, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1604, 317, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/gabrielecirulli/2048", "platforms": ["Web"]}', '2026-12-24 19:28:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1605, 317, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1606, 318, NULL, 'initial_review', 'published', '{"license": "CC0-1.0", "source": "https://github.com/ncase/trust", "platforms": ["Web"]}', '2026-12-24 19:27:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1607, 318, NULL, 'license_check', 'eligible', '{"spdx_id": "CC0-1.0"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1608, 319, NULL, 'initial_review', 'published', '{"license": "AGPL-3.0-only", "source": "https://github.com/dunkean/magna-urbis", "platforms": ["Web"]}', '2026-12-24 19:26:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1609, 319, NULL, 'license_check', 'eligible', '{"spdx_id": "AGPL-3.0-only"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1610, 320, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Privex-chat/audyn", "platforms": ["Web"]}', '2026-12-24 19:25:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1611, 320, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1612, 321, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/shehjadnoor/send-them-a-mission", "platforms": ["Web"]}', '2026-12-24 19:24:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1613, 321, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1614, 322, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/losadgm/squash-arena", "platforms": ["Web"]}', '2026-12-24 19:23:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1615, 322, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1616, 323, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/CS0059/pose-dino-jump", "platforms": ["Web"]}', '2026-12-24 19:22:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1617, 323, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1618, 324, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/michaelchadwick/raffler", "platforms": ["Web"]}', '2026-12-24 19:21:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1619, 324, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1620, 325, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/bartekmp/osmosmjerka", "platforms": ["Web"]}', '2026-12-24 19:20:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1621, 325, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1622, 326, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/noluyorAbi/imposter", "platforms": ["Web"]}', '2026-12-24 19:19:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1623, 326, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1624, 327, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/guptarakshit/the14-0challenge", "platforms": ["Web"]}', '2026-12-24 19:18:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1625, 327, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1626, 328, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/Gamedirection/Open-Trivia", "platforms": ["Web"]}', '2026-12-24 19:17:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1627, 328, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1628, 329, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Hearthlight/hearthlight.github.io", "platforms": ["Web"]}', '2026-12-24 19:16:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1629, 329, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1630, 330, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/nikolaygekht/yacht5dice", "platforms": ["Web"]}', '2026-12-24 19:15:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1631, 330, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1632, 331, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/leodiegues/typepper", "platforms": ["Web"]}', '2026-12-24 19:14:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1633, 331, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1634, 332, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/waterrmalann/ninja-name", "platforms": ["Web"]}', '2026-12-24 19:13:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1635, 332, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1636, 333, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/iromoto-dev/pixelpass", "platforms": ["Web"]}', '2026-12-24 19:12:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1637, 333, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1638, 334, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/enabled404/ascii-studio", "platforms": ["Web"]}', '2026-12-24 19:11:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1639, 334, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1640, 335, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/mxchristian17/cota", "platforms": ["Web"]}', '2026-12-24 19:10:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1641, 335, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1642, 336, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/jakiestfu/joy-ride", "platforms": ["Web"]}', '2026-12-24 19:09:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1643, 336, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1644, 337, NULL, 'initial_review', 'published', '{"license": "LGPL-2.1-only", "source": "https://github.com/processing/p5.js-web-editor", "platforms": ["Web"]}', '2026-12-24 19:08:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1645, 337, NULL, 'license_check', 'eligible', '{"spdx_id": "LGPL-2.1-only"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1646, 338, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Sia-Archer/little-toys", "platforms": ["Web"]}', '2026-12-24 19:07:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1647, 338, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1648, 339, NULL, 'initial_review', 'published', '{"license": "AGPL-3.0-only", "source": "https://github.com/MiguelCarino/CyberCity", "platforms": ["Web"]}', '2026-12-24 19:06:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1649, 339, NULL, 'license_check', 'eligible', '{"spdx_id": "AGPL-3.0-only"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1650, 340, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/billpwchan/sakura-fantasy", "platforms": ["Web"]}', '2026-12-24 19:05:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1651, 340, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1652, 341, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/billpwchan/utsuroi", "platforms": ["Web"]}', '2026-12-24 19:04:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1653, 341, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1654, 342, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/billpwchan/neon-zenith", "platforms": ["Web"]}', '2026-12-24 19:03:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1655, 342, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1656, 343, NULL, 'initial_review', 'published', '{"license": "Unlicense", "source": "https://github.com/zz-plant/stims", "platforms": ["Web"]}', '2026-12-24 19:02:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1657, 343, NULL, 'license_check', 'eligible', '{"spdx_id": "Unlicense"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1658, 344, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/spignelon/driftmusic", "platforms": ["Web"]}', '2026-12-24 19:01:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1659, 344, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1660, 345, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/H0NEYP0T-466/LumaWeave", "platforms": ["Web"]}', '2026-12-24 19:00:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1661, 345, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1662, 346, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/bernhardbrugger/swarm", "platforms": ["Web"]}', '2026-12-24 18:59:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1663, 346, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1664, 347, NULL, 'initial_review', 'published', '{"license": "Unlicense", "source": "https://github.com/ukslim/eigengrau", "platforms": ["Web"]}', '2026-12-24 18:58:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1665, 347, NULL, 'license_check', 'eligible', '{"spdx_id": "Unlicense"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1666, 348, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/Klaboukes/Landskip", "platforms": ["Web"]}', '2026-12-24 18:57:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1667, 348, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1668, 349, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/alekcac/the-planet-thinks", "platforms": ["Web"]}', '2026-12-24 18:56:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1669, 349, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1670, 350, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Hayato1031/asobi", "platforms": ["Web"]}', '2026-12-24 18:55:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1671, 350, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1672, 351, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/TrebuchetDynamics/fractal-forge", "platforms": ["Web"]}', '2026-12-24 18:54:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1673, 351, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1674, 352, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/NagisaSano/Internet-junk-drawer", "platforms": ["Web"]}', '2026-12-24 18:53:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1675, 352, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1676, 353, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/kubai087/pro-threads", "platforms": ["Web"]}', '2026-12-24 18:52:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1677, 353, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1678, 354, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/winchxyz/afterglyph", "platforms": ["Web"]}', '2026-12-24 18:51:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1679, 354, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1680, 355, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/souranyp-stack/koi-pond-garden", "platforms": ["Web"]}', '2026-12-24 18:50:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1681, 355, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1682, 356, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/wangxj26/starlit-christmas-tree", "platforms": ["Web"]}', '2026-12-24 18:49:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1683, 356, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1684, 357, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/axtonliu/moyun", "platforms": ["Web"]}', '2026-12-24 18:48:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1685, 357, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1686, 358, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/AdamJSturrock/AstrobotanyJS", "platforms": ["Web"]}', '2026-12-24 18:47:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1687, 358, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1688, 359, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/ovidiuvio/worldsmith", "platforms": ["Web"]}', '2026-12-24 18:46:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1689, 359, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1690, 360, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/dogum/procedural-art", "platforms": ["Web"]}', '2026-12-24 18:45:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1691, 360, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1692, 361, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/mitchivin/te-op1-field", "platforms": ["Web"]}', '2026-12-24 18:44:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1693, 361, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1694, 362, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/mitchivin/te-opxy", "platforms": ["Web"]}', '2026-12-24 18:43:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1695, 362, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1696, 363, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/krisyangdev/yarn-world", "platforms": ["Web"]}', '2026-12-24 18:42:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1697, 363, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1698, 364, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/tianszpochika-cmd/clyune-component", "platforms": ["Web"]}', '2026-12-24 18:41:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1699, 364, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1700, 365, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/willwaltz/globes", "platforms": ["Web"]}', '2026-12-24 18:40:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1701, 365, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1702, 366, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Fengzdadi/gitropolis", "platforms": ["Web"]}', '2026-12-24 18:39:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1703, 366, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1704, 367, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/tensorflow/playground", "platforms": ["Web"]}', '2026-12-24 18:38:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1705, 367, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1706, 368, NULL, 'initial_review', 'published', '{"license": "CC0-1.0", "source": "https://github.com/ncase/loopy", "platforms": ["Web"]}', '2026-12-24 18:37:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1707, 368, NULL, 'license_check', 'eligible', '{"spdx_id": "CC0-1.0"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1708, 369, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/algorithm-visualizer/algorithm-visualizer", "platforms": ["Web"]}', '2026-12-24 18:36:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1709, 369, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1710, 370, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/karpathy/micrograd", "platforms": ["Windows", "macOS", "Linux"]}', '2026-12-24 18:35:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1711, 370, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1712, 371, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Tauseef666-ctrl/pyquest", "platforms": ["Web"]}', '2026-12-24 18:34:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1713, 371, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1714, 372, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/penpalabs/apex", "platforms": ["Web"]}', '2026-12-24 18:33:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1715, 372, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1716, 373, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/marvelefe/machinelearning101", "platforms": ["Web"]}', '2026-12-24 18:32:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1717, 373, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1718, 374, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/thierryvm/TerminalLearning", "platforms": ["Web"]}', '2026-12-24 18:31:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1719, 374, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1720, 375, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/joesabbagh1/kubelearn", "platforms": ["Web"]}', '2026-12-24 18:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1721, 375, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1722, 376, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/alsatianco/meadowmath", "platforms": ["Web"]}', '2026-12-24 18:29:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1723, 376, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1724, 377, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/OliverDevsCode/Computle", "platforms": ["Web"]}', '2026-12-24 18:28:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1725, 377, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1726, 378, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/rotemTsafrir/antenna_sim", "platforms": ["Web"]}', '2026-12-24 18:27:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1727, 378, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1728, 379, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/FelixderAndere/Radioactive-Decay-Visualisation", "platforms": ["Web"]}', '2026-12-24 18:26:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1729, 379, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1730, 380, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/607011/percosim", "platforms": ["Web"]}', '2026-12-24 18:25:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1731, 380, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1732, 381, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/dirckvdende/gravity-sim", "platforms": ["Web"]}', '2026-12-24 18:24:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1733, 381, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1734, 382, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/dev48v/spring-request-flow", "platforms": ["Web"]}', '2026-12-24 18:23:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1735, 382, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1736, 383, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/saadbhattii/iascqc", "platforms": ["Web"]}', '2026-12-24 18:22:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1737, 383, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1738, 384, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Stain-Patel/OrbitLab", "platforms": ["Web"]}', '2026-12-24 18:21:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1739, 384, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1740, 385, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/Vcjm15/world-of-electricity", "platforms": ["Web"]}', '2026-12-24 18:20:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1741, 385, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1742, 386, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/sidhant947/LearnMath", "platforms": ["Web"]}', '2026-12-24 18:19:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1743, 386, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1744, 387, NULL, 'initial_review', 'published', '{"license": "Apache-2.0", "source": "https://github.com/wixette/jacquard-loom-simulator", "platforms": ["Web"]}', '2026-12-24 18:18:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1745, 387, NULL, 'license_check', 'eligible', '{"spdx_id": "Apache-2.0"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1746, 388, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/entity/pla.ne", "platforms": ["Web"]}', '2026-12-24 18:17:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1747, 388, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1748, 389, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/whatmakesittick/whatmakesittick.github.io", "platforms": ["Web"]}', '2026-12-24 18:16:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1749, 389, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1750, 390, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/DhanushNehru/algorithm-zoo", "platforms": ["Web"]}', '2026-12-24 18:15:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1751, 390, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1752, 391, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/p10node/scene", "platforms": ["Web"]}', '2026-12-24 18:14:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1753, 391, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1754, 392, NULL, 'initial_review', 'published', '{"license": "MIT", "source": "https://github.com/AirsupHQ/airsup-lab", "platforms": ["Web"]}', '2026-12-24 18:13:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1755, 392, NULL, 'license_check', 'eligible', '{"spdx_id": "MIT"}', '2026-12-20 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1756, 393, NULL, 'initial_review', 'published', '{"license": "AGPL-3.0-only", "source": "https://github.com/pmnmalo/Silinx", "platforms": ["Web"]}', '2026-12-24 18:12:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1757, 393, NULL, 'license_check', 'eligible', '{"spdx_id": "AGPL-3.0-only"}', '2026-12-23 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1758, 394, NULL, 'initial_review', 'published', '{"license": "GPL-3.0-only", "source": "https://github.com/wirely-app/wirely-app.github.io", "platforms": ["Web"]}', '2026-12-24 18:11:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1759, 394, NULL, 'license_check', 'eligible', '{"spdx_id": "GPL-3.0-only"}', '2026-12-22 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1760, 395, NULL, 'initial_review', 'published', '{"license": "AGPL-3.0-only", "source": "https://github.com/tkjaer/how-the-internet-works", "platforms": ["Web"]}', '2026-12-24 18:10:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1761, 395, NULL, 'license_check', 'eligible', '{"spdx_id": "AGPL-3.0-only"}', '2026-12-21 19:30:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1762, 396, NULL, 'initial_review', 'quarantined', '{"license": "CC-BY-4.0", "source": "https://github.com/martonpaulo/lights", "platforms": ["Web"], "reason": "License is not on FreeVault''s reviewed OSI-approved allowlist."}', '2026-12-24 18:56:34.900908');
+INSERT OR IGNORE INTO "audit_logs" ("id", "application_id", "job_id", "check_type", "result", "details", "checked_at") VALUES (1763, 396, NULL, 'license_check', 'quarantine', '{"spdx_id": "CC-BY-4.0", "allowed": false}', '2026-12-23 19:30:34.900908');
 
 -- suggestions: 1 rows
 INSERT OR IGNORE INTO "suggestions" ("id", "repository_url", "repository_full_name", "note", "status", "reason", "application_id", "created_at") VALUES (1, 'https://github.com/pbatard/rufus', 'pbatard/rufus', NULL, 'duplicate', 'This project is already listed as Rufus.', 1, '2026-12-11 12:57:20.440468');

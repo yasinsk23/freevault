@@ -7,13 +7,13 @@
 
 FreeVault is a beginner-friendly catalog of genuinely free and open-source software. Every published app has an open-source license that passes a deterministic policy check, a working source repository, and an official download or website link. Listings are written in plain English and never hide the trade-offs.
 
-The catalog ships with 315 curated applications across 9 categories, a full discovery-and-review pipeline, protected admin APIs, scheduled monitoring, and a responsive dark interface. Production runs entirely on Cloudflare: the frontend on Cloudflare Pages, the API on a Cloudflare Worker, and application data in Cloudflare D1.
+The seeded catalog ships with 395 curated applications across 11 categories, a full discovery-and-review pipeline, protected admin APIs, scheduled monitoring, and a responsive dark interface. Production runs entirely on Cloudflare: the frontend on Cloudflare Pages, the API on a Cloudflare Worker, and application data in Cloudflare D1.
 
 ---
 
 ## Highlights
 
-- **Curated, not scraped blindly.** 315 real applications, 9 categories, 6 platforms, and 17 licenses are stored in D1 and seeded from the curated catalog.
+- **Curated, not scraped blindly.** 395 curated applications, 11 categories, 6 platforms, and 17 allowlisted licenses are seeded into D1. Entries outside the license allowlist are kept as quarantined audit records and never published.
 - **Deterministic verification.** A license allowlist and repository-evidence policy decide what can be published. AI is never part of an approval decision, and uncertain projects stay unpublished.
 - **Beginner-first detail pages.** Plain-language summaries, features, limitations, install notes, license explanations, release history, and official links.
 - **GitHub release guide.** When a download opens a GitHub release page, the download button opens a plain-English walkthrough of Releases, Assets, platform-specific file types, and the difference between app files and source code.
@@ -321,11 +321,11 @@ Worker cron triggers run in UTC when `SCHEDULER_ENABLED=true`:
 
 | Job | Cron | Schedule | Work |
 | --- | --- | --- | --- |
-| Daily discovery | `15 3 * * *` | 03:15 UTC | Search all 9 website sections on GitHub, verify, and publish/quarantine new apps |
+| Daily discovery | `15 3 * * *` | 03:15 UTC | Search all 11 website sections on GitHub, verify, and publish/quarantine new apps |
 | Weekly verification start | `0 3 * * SUN` | Sundays 03:00 UTC | Snapshot all published apps into a verification/update run |
 | Weekly verification tick | `2-59/5 * * * *` | Every 5 minutes | Advance the active run by one safe batch; start a catch-up run if none started in 7 days |
 
-Daily discovery maps a saved GitHub search to every website section (including Books & Reading), alternates between configured search variants, and rotates through result pages so it does not repeatedly read the same top-starred repositories. Each run checks at most 18 new repositories (2 results per section by default) and stops cleanly if the budget is reached; the next run resumes from the same page. Eligible apps are published into their matching section automatically after deterministic license, repository, and platform checks. Uncertain or ineligible projects are stored as quarantined or rejected and stay hidden from public listings.
+Daily discovery maps a saved GitHub search to every website section (including Books & Reading, Games & Play, and Creative Experiments), alternates between configured search variants, and rotates through result pages so it does not repeatedly read the same top-starred repositories. Each run checks at most 18 new repositories (2 results per section by default) and stops cleanly if the budget is reached; the next run resumes from the same page. Eligible apps are published into their matching section automatically after deterministic license, repository, and platform checks. Uncertain or ineligible projects are stored as quarantined or rejected and stay hidden from public listings.
 
 Each weekly run refreshes releases for every published app, then audits repository health, license evidence, and official links. It runs in safe per-invocation batches and completes automatically without manual steps. Quarantined or rejected listings stay hidden until manual review; the run never restores them automatically.
 

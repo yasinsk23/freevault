@@ -30,7 +30,7 @@ describe("weekly verification orchestration", () => {
     });
     expect(first.created).toBe(true);
     expect(first.run.status).toBe("running");
-    expect(first.run.total_apps).toBe(315);
+    expect(first.run.total_apps).toBe(395);
 
     const second = await startMaintenanceRun(testEnv.DB, testEnv, {
       triggeredBy: "test",
@@ -200,7 +200,7 @@ describe("MCP endpoint", () => {
     };
     const slugs = (data.categories ?? []).map((category) => category.slug);
     expect(slugs).toContain("books-reading");
-    expect(slugs).toHaveLength(9);
+    expect(slugs).toHaveLength(11);
     expect(
       (data.categories ?? []).every((category) => category.configured_queries.length > 0),
     ).toBe(true);

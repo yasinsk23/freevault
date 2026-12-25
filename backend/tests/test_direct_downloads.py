@@ -140,6 +140,7 @@ def test_prune_downloads_prefers_universal_and_drops_extra_arm64_splits():
 
 
 def test_catalog_covers_the_whole_seeded_catalog():
+    from app.seed_curated import CURATED_APPS
     from app.seed_data import APPS
     from app.seed_extra import EXTRA_APPS
 
@@ -149,8 +150,8 @@ def test_catalog_covers_the_whole_seeded_catalog():
     finally:
         direct_downloads._catalog.cache_clear()
 
-    slugs = {item["slug"] for item in [*APPS, *EXTRA_APPS]}
-    assert len(slugs) == 315
+    slugs = {item["slug"] for item in [*APPS, *EXTRA_APPS, *CURATED_APPS]}
+    assert len(slugs) == 395
     assert slugs <= set(catalog)
     assert all(catalog.values())
 

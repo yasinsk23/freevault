@@ -39,6 +39,9 @@ DEFAULT_QUERIES: list[dict[str, str]] = [
     {"query": "topic:privacy archived:false fork:false stars:>300", "category": "privacy-security"},
     {"query": "topic:education archived:false fork:false stars:>100", "category": "education"},
     {"query": "topic:utilities archived:false fork:false stars:>300", "category": "utilities"},
+    {"query": "topic:ebook archived:false fork:false stars:>50", "category": "books-reading"},
+    {"query": "topic:game archived:false fork:false stars:>100", "category": "games-play"},
+    {"query": "topic:creative-coding archived:false fork:false stars:>100", "category": "creative-experiments"},
 ]
 
 PLATFORM_MARKERS: dict[str, tuple[str, ...]] = {
@@ -59,6 +62,9 @@ CATEGORY_MARKERS: dict[str, tuple[str, ...]] = {
     "privacy-security": ("privacy", "security", "password", "encryption", "vpn", "messenger", "secure"),
     "education": ("education", "learning", "study", "flashcard", "school", "language", "science"),
     "utilities": ("utility", "file", "sync", "archive", "download", "usb", "system", "tool"),
+    "books-reading": ("book", "books", "ebook", "ebooks", "epub", "reader", "reading", "comic", "comics", "audiobook", "audiobooks"),
+    "games-play": ("game", "games", "arcade", "puzzle", "trivia", "dice", "board game", "playable"),
+    "creative-experiments": ("creative", "generative", "art", "experiment", "visual", "canvas", "ambient", "demoscene"),
 }
 
 
